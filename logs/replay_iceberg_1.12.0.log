@@ -1,0 +1,35 @@
+# started 2026-12-13T07:48:59Z
+jvm spark java <tools>/Java_Temurin-Hotspot_jdk/21.0.13-9.0.LTS/arm64
+spark 4.0.1 iceberg 1.12.0
+FINDING iceberg-1.12.0 ti10k partition_value(-2147483648) got 2147477296 want -2147490000
+FINDING detail 1.12.0 ti10k truncate(10000, i) value -2147483648 partition 2147477296 spec -2147490000
+FINDING iceberg-1.12.0 ti10k partition_value(-2147483647) got 2147477296 want -2147490000
+FINDING detail 1.12.0 ti10k truncate(10000, i) value -2147483647 partition 2147477296 spec -2147490000
+FINDING iceberg-1.12.0 ti10k partition_value(-2147483639) got 2147477296 want -2147490000
+FINDING detail 1.12.0 ti10k truncate(10000, i) value -2147483639 partition 2147477296 spec -2147490000
+FINDING iceberg-1.12.0 ti10k i>=-2147483648 count got 5 want 10
+FINDING iceberg-1.12.0 timax partition_value(9999) got -2147483647 want 0
+FINDING detail 1.12.0 timax truncate(2147483647, i) value 9999 partition -2147483647 spec 0
+FINDING iceberg-1.12.0 timax partition_value(2147483646) got -2147483647 want 0
+FINDING detail 1.12.0 timax truncate(2147483647, i) value 2147483646 partition -2147483647 spec 0
+FINDING iceberg-1.12.0 timax partition_value(-2147483648) got 2 want -4294967294
+FINDING detail 1.12.0 timax truncate(2147483647, i) value -2147483648 partition 2 spec -4294967294
+FINDING iceberg-1.12.0 timax partition_value(1) got 2 want 0
+FINDING detail 1.12.0 timax truncate(2147483647, i) value 1 partition 2 spec 0
+FINDING iceberg-1.12.0 timax i>=-2147483648 count got 3 want 10
+FINDING iceberg-1.12.0 tl10 partition_value(-9223372036854775808) got 9223372036854775806 want -9223372036854775810
+FINDING detail 1.12.0 tl10 truncate(10, l) value -9223372036854775808 partition 9223372036854775806 spec -9223372036854775810
+FINDING iceberg-1.12.0 tl10 partition_value(-9223372036854775807) got 9223372036854775806 want -9223372036854775810
+FINDING detail 1.12.0 tl10 truncate(10, l) value -9223372036854775807 partition 9223372036854775806 spec -9223372036854775810
+FINDING iceberg-1.12.0 tl10 l>=-9223372036854775808 count got 2 want 8
+FINDING iceberg-1.12.0 hts partition_value(7826683622400000000) got -2120888512 want 2174078784
+FINDING detail 1.12.0 hts hours(ts) value 7826683622400000000 partition -2120888512 spec 2174078784
+FINDING iceberg-1.12.0 hts ts>epoch count got 1 want 2
+table 1.12.0 parquet null_value_counts {'x': 3, 'y': 4, 'z': 4, 'w': 3} truth {'x': 3, 'y': 4, 'z': 4, 'w': 3}
+table 1.12.0 orc null_value_counts {'x': 3, 'y': 4, 'z': 4, 'w': 3} truth {'x': 3, 'y': 4, 'z': 4, 'w': 3}
+SUMMARY checks 63 wrong 14 errors 0 setup_fail 0
+SUMMARY group iceberg-1.12.0 hts 2 partition_value(7826683622400000000),ts>epoch count
+SUMMARY group iceberg-1.12.0 ti10k 4 partition_value(-2147483648),partition_value(-2147483647),partition_value(-2147483639),i>=-2147483648 count
+SUMMARY group iceberg-1.12.0 timax 5 partition_value(9999),partition_value(2147483646),partition_value(-2147483648),partition_value(1),i>=-2147483648 count
+SUMMARY group iceberg-1.12.0 tl10 3 partition_value(-9223372036854775808),partition_value(-9223372036854775807),l>=-9223372036854775808 count
+done

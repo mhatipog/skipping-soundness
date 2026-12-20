@@ -1,0 +1,138 @@
+python corpus/verify.py
+Locations Counter({'open': 227, 'native': 112, 'runtime': 25})
+2026 235
+Known in-window cases, initial and additional screens 5 4
+screened.jsonl inclusion 0.71 (608/708 agree)
+clause 0.68 (171/240 agree)
+cross-project 0.70 (210/240 agree)
+seam 0.58 (185/240 agree)
+side 0.54 (214/240 agree)
+screened2.jsonl inclusion 0.73 (645/678 agree)
+clause 0.64 (35/51 agree)
+cross-project 0.22 (30/51 agree)
+seam 0.31 (28/51 agree)
+side 0.80 (46/51 agree)
+open 95 / 227 41.9%
+C1-C7 85 / 153 55.6%
+combined omission ['ClickHouse/ClickHouse', 'apache/datafusion', 'apache/iceberg'] 57 / 143 39.9%
+open-format projects with X 23
+X or M 116
+Counting all unresolved as X 97 / 227
+Included in both passes 84 / 187 44.9%
+First pass X votes 101 / 227
+Second pass X votes 87 / 227
+projects 28 [('ClickHouse/ClickHouse', 33), ('apache/datafusion', 30), ('apache/iceberg', 21), ('apache/hudi', 12)]
+Seams Counter({'L': 109, 'X': 95, 'M': 21, 'U': 2})
+AI labels 48
+Excluding flagged metadata cases 88 / 215 40.9%
+Resolved only 95 / 225 42.2%
+Without any AI tags 88 / 216 40.7%
+Before 2024 25 / 72 34.7%
+Since 2024 70 / 155 45.2%
+Before 2026 41 / 115 35.7%
+Reader 66 / 177 37.3%
+C1 Counter({'X': 12, 'L': 4, 'M': 1}) native 12
+C2 Counter({'L': 8, 'X': 5, 'M': 3}) native 7
+C3 Counter({'X': 6, 'L': 4, 'M': 2}) native 3
+C4 Counter({'X': 26, 'L': 5, 'M': 3}) native 9
+C5 Counter({'L': 12, 'X': 8, 'M': 1}) native 10
+C6 Counter({'X': 15, 'L': 5, 'M': 2}) native 7
+C7 Counter({'L': 16, 'X': 13, 'M': 2}) native 3
+C8 Counter({'L': 11}) native 30
+other Counter({'L': 14, 'X': 5, 'U': 2, 'M': 2}) native 23
+plumbing Counter({'L': 30, 'X': 5, 'M': 5}) native 8
+2018 5 / 12 41.7%
+2019 1 / 8 12.5%
+2020 3 / 8 37.5%
+2021 6 / 13 46.2%
+2022 3 / 13 23.1%
+2023 7 / 18 38.9%
+2024 10 / 21 47.6%
+2025 6 / 22 27.3%
+2026 54 / 112 48.2%
+first 71 / 173 41.0%
+widened 24 / 54 44.4%
+writer 29 / 50 58.0%
+Cross-project votes on final open set Counter({0: 103, 2: 64, 1: 60})
+Both X 64 either X 124
+Omit one project (0.3917525773195876, 'ClickHouse/ClickHouse', 76, 194) (0.42790697674418604, 'apache/hudi', 92, 215)
+all open 44 closed 183 median days 10 Counter({'completed': 139, 'Fixed': 30, 'not_planned': 11, 'Duplicate': 1, 'Invalid': 1, 'Cannot Reproduce': 1})
+2026 still open 32 / 112
+X open 25 closed 70 median days 13.0 Counter({'completed': 57, 'Fixed': 9, 'not_planned': 2, 'Invalid': 1, 'Cannot Reproduce': 1})
+2026 still open 18 / 54
+others open 19 closed 113 median days 10 Counter({'completed': 82, 'Fixed': 21, 'not_planned': 9, 'Duplicate': 1})
+2026 still open 14 / 58
+Completed or fixed 169 median days 10
+
+python corpus/location.py
+all                                open     n= 227  cross-project  95 ( 42%)  cross-component 116 ( 51%)
+all                                runtime  n=  25  cross-project   5 ( 20%)  cross-component   6 ( 24%)
+all                                native   n= 112  cross-project   0 (  0%)  cross-component   0 (  0%)
+contract clauses only              open     n= 153  cross-project  85 ( 56%)  cross-component  99 ( 65%)
+contract clauses only              runtime  n=   7  cross-project   3 ( 43%)  cross-component   3 ( 43%)
+contract clauses only              native   n=  51  cross-project   0 (  0%)  cross-component   0 (  0%)
+excluding ai_* reports             open     n= 216  cross-project  88 ( 41%)  cross-component 109 ( 50%)
+excluding ai_* reports             runtime  n=  25  cross-project   5 ( 20%)  cross-component   6 ( 24%)
+excluding ai_* reports             native   n=  75  cross-project   0 (  0%)  cross-component   0 (  0%)
+created before 2026                open     n= 115  cross-project  41 ( 36%)  cross-component  57 ( 50%)
+created before 2026                runtime  n=   6  cross-project   2 ( 33%)  cross-component   3 ( 50%)
+created before 2026                native   n=   8  cross-project   0 (  0%)  cross-component   0 (  0%)
+clauses open [('plumbing', 40), ('C4', 34), ('C7', 31), ('other', 23), ('C6', 22), ('C5', 21), ('C1', 17), ('C2', 16), ('C3', 12), ('C8', 11)]
+clauses native [('C8', 30), ('other', 23), ('C1', 12), ('C5', 10), ('C4', 9), ('plumbing', 8), ('C2', 7), ('C6', 7), ('C3', 3), ('C7', 3)]
+projects 28 total 364
+
+python corpus/o9_coverage.py
+0 | gh:delta-io/delta#7444 | P1 | implemented | 
+16 | gh:apache/arrow-rs#9451 | - | not-covered | reader-library API reports a missing count as 0; the file is correct
+25 | gh:ClickHouse/ClickHouse#118930 | P5 | in-principle | 
+30 | gh:ClickHouse/ClickHouse#118905 | P5 | in-principle | 
+43 | gh:duckdb/duckdb-iceberg#1047 | P5 | in-principle | 
+63 | gh:apache/iceberg#17558 | P2 | implemented | 
+68 | gh:delta-io/delta#5249 | P1 | implemented | 
+76 | gh:apache/arrow#42346 | P1 | implemented | 
+89 | gh:duckdb/duckdb#23504 | P5 | replay-not-reproduced (duckdb 1.5.5) | 
+94 | gh:pola-rs/polars#29640 | P1 | implemented | 
+108 | gh:ClickHouse/ClickHouse#119576 | P3 | implemented | 
+123 | gh:apache/hudi#18755 | P2 | in-principle | 
+126 | gh:apache/hudi#18754 | P1 | in-principle | 
+138 | gh:apache/iceberg#9767 | P3 | replay-detected (generic edge values) | 
+139 | gh:apache/iceberg#9713 | P3 | replay-detected (generic edge values) | 
+141 | gh:apache/iceberg#15128 | P5 | in-principle | 
+148 | gh:delta-io/delta-kernel-rs#3060 | P6 | in-principle | 
+194 | gh:trinodb/trino#19052 | P1 | implemented | 
+266 | jira:ORC-370 | P1 | in-principle | 
+267 | jira:ORC-1024 | P4 | in-principle | 
+288 | gh:apache/arrow-rs#10822 | P1 | in-principle | 
+338 | gh:apache/hudi#7032 | P5 | in-principle | 
+351 | jira:IMPALA-6527 | P1 | implemented | 
+354 | gh:apache/iceberg#17561 | P2 | replay-not-reproduced (Spark write path counts correctly) | 
+372 | gh:delta-io/delta-kernel-rs#2664 | P6 | in-principle | 
+412 | gh:duckdb/duckdb#22676 | P1 | implemented | 
+415 | gh:duckdb/duckdb-iceberg#1325 | P3 | implemented | 
+532 | jira:PARQUET-1246 | P1 | implemented | 
+613 | gh:apache/datafusion-comet#6138 | P3 | implemented | 
+702 | jira:PARQUET-2090 | - | not-covered | wrong column-chunk file_offset: layout metadata, not a value summary
+1006 | gh:ClickHouse/ClickHouse#105852 | P3 | implemented | 
+1071 | gh:apache/arrow#15042 | P1 | replay-detected (bug data) | 
+1076 | gh:apache/arrow#21645 | P1 | implemented | 
+1114 | gh:apache/arrow#51626 | P2 | in-principle | 
+1119 | gh:apache/arrow-rs#10860 | P1 | implemented | 
+1122 | gh:apache/arrow-rs#11073 | P1 | implemented | 
+1125 | gh:apache/arrow-rs#1532 | P1 | implemented | 
+1128 | gh:apache/arrow-rs#2046 | P2 | implemented | 
+1130 | gh:apache/arrow-rs#306 | P2 | implemented | 
+1140 | gh:apache/arrow-rs#641 | P1 | implemented | 
+1294 | gh:apache/iceberg#18111 | P3 | replay-detected (generic edge values) | 
+1302 | gh:apache/iceberg#4513 | - | not-covered | delete files dropped by sequence-number bookkeeping, not a value summary
+1373 | gh:delta-io/delta-rs#1670 | P1 | replay-not-reproduced (Python deltalake 0.11.0) | 
+1465 | gh:pola-rs/polars#15323 | P1 | replay-detected (generic and bug data) | 
+1548 | gh:pola-rs/polars#25965 | P1 | replay-detected (bug data; generic table has no Int128) | 
+1561 | gh:pola-rs/polars#29347 | P1 | replay-detected (bug data) | 
+1588 | gh:pola-rs/polars#7842 | P1 | replay-detected (bug data; generic input unreadable by polars 0.16) | 
+1637 | jira:ORC-1151 | P1 | in-principle | 
+1639 | jira:ORC-517 | P1 | in-principle | 
+1640 | jira:ORC-611 | P1 | in-principle | 
+
+producer-side open-format bugs: 50; a property of the check applies to 47 (94%)
+status: {'implemented': 20, 'not-covered': 3, 'in-principle': 16, 'replay-not-reproduced (duckdb 1.5.5)': 1, 'replay-detected (generic edge values)': 3, 'replay-not-reproduced (Spark write path counts correctly)': 1, 'replay-detected (bug data)': 2, 'replay-not-reproduced (Python deltalake 0.11.0)': 1, 'replay-detected (generic and bug data)': 1, 'replay-detected (bug data; generic table has no Int128)': 1, 'replay-detected (bug data; generic input unreadable by polars 0.16)': 1}
+by property: {'P1': 25, '-': 3, 'P5': 6, 'P2': 6, 'P3': 7, 'P6': 2, 'P4': 1}

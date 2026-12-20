@@ -1,0 +1,21 @@
+# started 2026-12-13T07:47:27Z
+table delta-rs#1670 replaying deltalake 0.11.0 released 2023-09-26 fix 2023-09-27
+table delta-rs#1670 generic writer -
+SETUP_FAIL delta-rs#1670 generic write: ImportError: numpy.core.multiarray failed to import
+table delta-rs#1670 targeted writer -
+SETUP_FAIL delta-rs#1670 targeted write: ImportError: numpy.core.multiarray failed to import
+table duckdb#23504 replaying duckdb 1.5.5 released 2026-07-22 fix 2026-07-28
+table duckdb#23504 generic writer WROTE {"dropped": []}
+table duckdb#23504/generic created_by DuckDB version v1.5.5 (build d8cdaa33fd) row_groups 1 cols 23
+table duckdb#23504/generic coverage {'exact_flags': 42, 'col_index': 0, 'bloom': 4, 'distinct': 4}
+table duckdb#23504/generic return_stats {"cols": ["filename", "count", "file_size_bytes", "footer_size_bytes", "column_statistics", "partition_keys"], "rows": [["<tmp>/replay_pq/duckdb_23504_generic.parquet", "6000", "747642", "3540", "{'\"b\"': {'column_size_bytes': '1308', 'max': '1', 'min': '0', 'null_count': '300', 'num_values': '6000'}, '\"bin\"': {'column_size_bytes': '57038', 'max': 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF', 'min': 'FDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF
+table duckdb#23504 targeted writer WROTE {"dropped": []}
+table duckdb#23504/targeted created_by DuckDB version v1.5.5 (build d8cdaa33fd) row_groups 3 cols 2
+table duckdb#23504/targeted coverage {'exact_flags': 12, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+table duckdb#23504/targeted return_stats {"cols": ["filename", "count", "file_size_bytes", "footer_size_bytes", "column_statistics", "partition_keys"], "rows": [["<tmp>/replay_pq/duckdb_23504_targeted.parquet", "300000", "1428469", "738", "{'\"d\"': {'column_size_bytes': '226231', 'max': '5.0000000000', 'min': '-123456789.0123456789', 'null_count': '0', 'num_values': '300000'}, '\"i\"': {'column_size_bytes': '1201488', 'max': '299999', 'min': '0', 'null_count': '0', 'num_values': '300000'}}", "None"]]}
+SUMMARY replay delta-rs#1670 deltalake 0.11.0 write-fail write-fail
+SUMMARY replay duckdb#23504 duckdb 1.5.5 clean clean
+SUMMARY checks 182 wrong 0 errors 0 setup_fail 2
+SUMMARY setup_fail delta-rs#1670 generic write: ImportError: numpy.core.multiarray failed to import
+SUMMARY setup_fail delta-rs#1670 targeted write: ImportError: numpy.core.multiarray failed to import
+done

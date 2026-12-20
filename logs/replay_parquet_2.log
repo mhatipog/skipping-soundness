@@ -1,0 +1,59 @@
+# started 2026-12-13T07:39:39Z
+table polars#7842 replaying polars 0.16.16 released 2023-03-25 fix 2023-03-29
+table polars#7842 generic writer -
+SETUP_FAIL polars#7842 generic write: exceptions.ArrowErrorException: ExternalFormat("File out of specification: Invalid thrift: bad data")
+table polars#7842 targeted writer WROTE {"dropped": []}
+table polars#7842/targeted created_by Arrow2 - Native Rust implementation of Arrow row_groups 1 cols 1
+FINDING polars#7842/targeted polars#7842/targeted/rg0/c max_encloses got False want True
+FINDING detail polars#7842/targeted/rg0/c max_value 116508 true_max 150000
+table polars#7842/targeted coverage {'exact_flags': 0, 'col_index': 1, 'bloom': 0, 'distinct': 0}
+table polars#25965 replaying polars 1.36.1 released 2025-12-10 fix 2026-01-08
+table polars#25965 generic writer WROTE {"dropped": []}
+table polars#25965/generic created_by Polars row_groups 3 cols 23
+FINDING polars#25965/generic polars#25965/generic/rg0/f64/p0 null_page got True want False
+FINDING polars#25965/generic polars#25965/generic/rg0/f32/p0 null_page got True want False
+FINDING polars#25965/generic polars#25965/generic/rg1/f64/p0 null_page got True want False
+FINDING polars#25965/generic polars#25965/generic/rg1/f32/p0 null_page got True want False
+table polars#25965/generic coverage {'exact_flags': 0, 'col_index': 69, 'bloom': 0, 'distinct': 0}
+table polars#25965 targeted writer WROTE {"dropped": []}
+table polars#25965/targeted i128 stats fffffff0000000000000000000000000 00000010000000000000000000000000
+FINDING polars polars#25965/targeted x.min_encloses_bytewise got False want True
+FINDING detail polars#25965/targeted x min fffffff0000000000000000000000000 true min encoding 00000000000000000000000000000001
+FINDING polars polars#25965/targeted x.max_encloses_bytewise got False want True
+FINDING detail polars#25965/targeted x max 00000010000000000000000000000000 true max encoding ffffffffffffffffffffffffffffffff
+table arrow#15042 replaying pyarrow 10.0.1 released 2022-11-22 fix 2023-01-11
+table arrow#15042 generic writer WROTE {"dropped": ["f16", "ts_ns"]}
+table arrow#15042/generic created_by parquet-cpp-arrow version 10.0.1 row_groups 3 cols 21
+table arrow#15042/generic coverage {'exact_flags': 0, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+table arrow#15042 targeted writer WROTE {"dropped": []}
+table arrow#15042/targeted created_by parquet-cpp-arrow version 10.0.1 row_groups 1 cols 1
+FINDING arrow#15042/targeted arrow#15042/targeted/rg0/f max_encloses got False want True
+FINDING detail arrow#15042/targeted/rg0/f max_value b'sean' true_max b'zzz'
+table arrow#15042/targeted coverage {'exact_flags': 0, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+table delta-rs#1670 replaying deltalake 0.11.0 released 2023-09-26 fix 2023-09-27
+SETUP_FAIL delta-rs#1670: install deltalake==0.11.0: pip: ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+table duckdb#23504 replaying duckdb 1.5.5 released 2026-07-22 fix 2026-07-28
+table duckdb#23504 generic writer WROTE {"dropped": []}
+table duckdb#23504/generic created_by DuckDB version v1.5.5 (build d8cdaa33fd) row_groups 1 cols 23
+table duckdb#23504/generic coverage {'exact_flags': 42, 'col_index': 0, 'bloom': 4, 'distinct': 4}
+table duckdb#23504/generic return_stats {"cols": ["filename", "count", "file_size_bytes", "footer_size_bytes", "column_statistics", "partition_keys"], "rows": [["<tmp>/replay_pq/duckdb_23504_generic.parquet", "6000", "747642", "3540", "{'\"b\"': {'column_size_bytes': '1308', 'max': '1', 'min': '0', 'null_count': '300', 'num_values': '6000'}, '\"bin\"': {'column_size_bytes': '57038', 'max': 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF', 'min': 'FDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF
+table duckdb#23504 targeted writer WROTE {"dropped": []}
+table duckdb#23504/targeted created_by DuckDB version v1.5.5 (build d8cdaa33fd) row_groups 3 cols 2
+table duckdb#23504/targeted coverage {'exact_flags': 12, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+table duckdb#23504/targeted return_stats {"cols": ["filename", "count", "file_size_bytes", "footer_size_bytes", "column_statistics", "partition_keys"], "rows": [["<tmp>/replay_pq/duckdb_23504_targeted.parquet", "300000", "1429917", "738", "{'\"d\"': {'column_size_bytes': '227679', 'max': '5.0000000000', 'min': '-123456789.0123456789', 'null_count': '0', 'num_values': '300000'}, '\"i\"': {'column_size_bytes': '1201488', 'max': '299999', 'min': '0', 'null_count': '0', 'num_values': '300000'}}", "None"]]}
+SUMMARY replay polars#7842 polars 0.16.16 write-fail DETECTED
+SUMMARY replay polars#25965 polars 1.36.1 DETECTED DETECTED
+SUMMARY replay arrow#15042 pyarrow 10.0.1 clean DETECTED
+SUMMARY replay delta-rs#1670 deltalake 0.11.0 install-fail install-fail
+SUMMARY replay duckdb#23504 duckdb 1.5.5 clean clean
+SUMMARY checks 988 wrong 8 errors 0 setup_fail 2
+SUMMARY group arrow#15042/targeted arrow#15042/targeted/rg0/f 1 max_encloses
+SUMMARY group polars polars#25965/targeted 2 x.min_encloses_bytewise,x.max_encloses_bytewise
+SUMMARY group polars#25965/generic polars#25965/generic/rg0/f32/p0 1 null_page
+SUMMARY group polars#25965/generic polars#25965/generic/rg0/f64/p0 1 null_page
+SUMMARY group polars#25965/generic polars#25965/generic/rg1/f32/p0 1 null_page
+SUMMARY group polars#25965/generic polars#25965/generic/rg1/f64/p0 1 null_page
+SUMMARY group polars#7842/targeted polars#7842/targeted/rg0/c 1 max_encloses
+SUMMARY setup_fail polars#7842 generic write: exceptions.ArrowErrorException: ExternalFormat("File out of specification: Invalid thrift: bad data")
+SUMMARY setup_fail delta-rs#1670: install deltalake==0.11.0: pip: ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+done

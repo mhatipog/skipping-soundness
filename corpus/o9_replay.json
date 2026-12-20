@@ -1,0 +1,11 @@
+{"1588": "replay-detected (bug data; generic input unreadable by polars 0.16)",
+ "1465": "replay-detected (generic and bug data)",
+ "1548": "replay-detected (bug data; generic table has no Int128)",
+ "1561": "replay-detected (bug data)",
+ "1071": "replay-detected (bug data)",
+ "138": "replay-detected (generic edge values)",
+ "139": "replay-detected (generic edge values)",
+ "1294": "replay-detected (generic edge values)",
+ "89": "replay-not-reproduced (duckdb 1.5.5)",
+ "1373": "replay-not-reproduced (Python deltalake 0.11.0)",
+ "354": "replay-not-reproduced (Spark write path counts correctly)"}

@@ -1,0 +1,136 @@
+{"idx": 1000, "project": "ClickHouse/ClickHouse", "labels": ["bug"]}
+{"idx": 1001, "project": "ClickHouse/ClickHouse", "labels": ["unexpected behaviour"]}
+{"idx": 1002, "project": "ClickHouse/ClickHouse", "labels": ["bug"]}
+{"idx": 1003, "project": "ClickHouse/ClickHouse", "labels": ["bug"]}
+{"idx": 1004, "project": "ClickHouse/ClickHouse", "labels": ["comp-query-optimizer", "external"]}
+{"idx": 1005, "project": "ClickHouse/ClickHouse", "labels": []}
+{"idx": 1006, "project": "ClickHouse/ClickHouse", "labels": ["unexpected behaviour", "fuzz", "potential bug", "comp-datalake"]}
+{"idx": 1007, "project": "ClickHouse/ClickHouse", "labels": []}
+{"idx": 1008, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-skip-index", "comp-datatype-wrapper"]}
+{"idx": 1009, "project": "ClickHouse/ClickHouse", "labels": ["comp-joins", "flaky test"]}
+{"idx": 1010, "project": "ClickHouse/ClickHouse", "labels": ["potential bug"]}
+{"idx": 1011, "project": "ClickHouse/ClickHouse", "labels": []}
+{"idx": 1012, "project": "ClickHouse/ClickHouse", "labels": ["potential bug"]}
+{"idx": 1013, "project": "ClickHouse/ClickHouse", "labels": ["comp-key-condition"]}
+{"idx": 1014, "project": "ClickHouse/ClickHouse", "labels": ["ai_p2"]}
+{"idx": 1015, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-query-optimizer", "comp-projections"]}
+{"idx": 1016, "project": "ClickHouse/ClickHouse", "labels": ["bug"]}
+{"idx": 1017, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-geo"]}
+{"idx": 1018, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-datalake"]}
+{"idx": 1019, "project": "ClickHouse/ClickHouse", "labels": ["minor", "comp-query-optimizer", "potential bug", "comp-mergetree"]}
+{"idx": 1020, "project": "ClickHouse/ClickHouse", "labels": ["comp-mutations", "minor", "potential bug", "comp-mergetree"]}
+{"idx": 1021, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-datalake"]}
+{"idx": 1022, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-query-optimizer", "comp-mergetree"]}
+{"idx": 1023, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-mutations", "comp-replication"]}
+{"idx": 1024, "project": "ClickHouse/ClickHouse", "labels": ["comp-mutations"]}
+{"idx": 1025, "project": "ClickHouse/ClickHouse", "labels": ["minor", "comp-query-optimizer", "potential bug", "comp-mergetree"]}
+{"idx": 1026, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-query-execution", "ai_p2"]}
+{"idx": 1027, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-joins", "comp-query-optimizer"]}
+{"idx": 1028, "project": "ClickHouse/ClickHouse", "labels": ["comp-functions"]}
+{"idx": 1029, "project": "ClickHouse/ClickHouse", "labels": ["comp-regular-function", "ai_p2"]}
+{"idx": 1030, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-mergetree", "ai_p3"]}
+{"idx": 1031, "project": "ClickHouse/ClickHouse", "labels": ["comp-datetime", "ai_p2"]}
+{"idx": 1032, "project": "ClickHouse/ClickHouse", "labels": ["ai_p1", "comp-delta-lake"]}
+{"idx": 1033, "project": "ClickHouse/ClickHouse", "labels": ["comp-filesystem-cache", "ai_p2"]}
+{"idx": 1034, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-ttl", "comp-mergetree", "ai_p2"]}
+{"idx": 1035, "project": "ClickHouse/ClickHouse", "labels": ["comp-query-analyzer", "ai_p2"]}
+{"idx": 1036, "project": "ClickHouse/ClickHouse", "labels": ["ai_p2", "comp-iceberg"]}
+{"idx": 1037, "project": "ClickHouse/ClickHouse", "labels": ["comp-sql-syntax", "ai_p2"]}
+{"idx": 1038, "project": "ClickHouse/ClickHouse", "labels": ["unexpected behaviour", "comp-aggregate-functions", "external"]}
+{"idx": 1039, "project": "ClickHouse/ClickHouse", "labels": ["fuzz"]}
+{"idx": 1040, "project": "ClickHouse/ClickHouse", "labels": ["usability", "comp-skip-index", "external"]}
+{"idx": 1041, "project": "ClickHouse/ClickHouse", "labels": ["experimental feature"]}
+{"idx": 1042, "project": "ClickHouse/ClickHouse", "labels": ["bug", "minor"]}
+{"idx": 1043, "project": "ClickHouse/ClickHouse", "labels": ["duplicate", "minor", "unexpected behaviour"]}
+{"idx": 1044, "project": "ClickHouse/ClickHouse", "labels": ["bug"]}
+{"idx": 1045, "project": "ClickHouse/ClickHouse", "labels": ["development"]}
+{"idx": 1046, "project": "ClickHouse/ClickHouse", "labels": ["comp-skip-index", "unfinished code", "external"]}
+{"idx": 1047, "project": "ClickHouse/ClickHouse", "labels": ["unfinished code"]}
+{"idx": 1048, "project": "ClickHouse/ClickHouse", "labels": ["potential bug", "analyzer"]}
+{"idx": 1049, "project": "ClickHouse/ClickHouse", "labels": ["help wanted", "experimental feature"]}
+{"idx": 1050, "project": "ClickHouse/ClickHouse", "labels": ["testing", "flaky test"]}
+{"idx": 1051, "project": "ClickHouse/ClickHouse", "labels": ["testing", "flaky test", "comp-database-engines"]}
+{"idx": 1052, "project": "ClickHouse/ClickHouse", "labels": ["testing", "flaky test"]}
+{"idx": 1053, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 1054, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 1055, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 1056, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 1057, "project": "StarRocks/starrocks", "labels": ["type/feature-request", "no-issue-activity", "X-stale"]}
+{"idx": 1058, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 1059, "project": "StarRocks/starrocks", "labels": ["type/bug", "no-issue-activity", "X-stale"]}
+{"idx": 1060, "project": "StarRocks/starrocks", "labels": ["type/bug", "no-issue-activity", "X-stale"]}
+{"idx": 1061, "project": "StarRocks/starrocks", "labels": ["type/enhancement", "no-issue-activity", "X-stale"]}
+{"idx": 1062, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 1063, "project": "StarRocks/starrocks", "labels": ["type/enhancement"]}
+{"idx": 1064, "project": "StarRocks/starrocks", "labels": ["type/feature-request", "no-issue-activity", "X-stale"]}
+{"idx": 1065, "project": "StarRocks/starrocks", "labels": []}
+{"idx": 1066, "project": "StarRocks/starrocks", "labels": ["type/feature-request"]}
+{"idx": 1067, "project": "StarRocks/starrocks", "labels": []}
+{"idx": 1068, "project": "StarRocks/starrocks", "labels": []}
+{"idx": 1069, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 1070, "project": "StarRocks/starrocks", "labels": []}
+{"idx": 1071, "project": "apache/arrow", "labels": ["Type: bug", "Component: Parquet", "Component: C++", "Component: Python", "Priority: Blocker", "Critical Fix"]}
+{"idx": 1072, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Parquet", "Component: C++"]}
+{"idx": 1073, "project": "apache/arrow", "labels": ["Type: bug", "Component: C++", "Component: Python"]}
+{"idx": 1074, "project": "apache/arrow", "labels": ["Type: bug", "Component: Go"]}
+{"idx": 1075, "project": "apache/arrow", "labels": ["Type: bug", "Component: Python"]}
+{"idx": 1076, "project": "apache/arrow", "labels": ["Type: bug", "Component: C++", "Component: Python"]}
+{"idx": 1077, "project": "apache/arrow", "labels": ["Type: bug", "Component: R", "Component: C++"]}
+{"idx": 1078, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: C++"]}
+{"idx": 1079, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: C++"]}
+{"idx": 1080, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Python"]}
+{"idx": 1081, "project": "apache/arrow", "labels": ["Type: bug", "Component: Python"]}
+{"idx": 1082, "project": "apache/arrow", "labels": ["Type: bug", "Component: Rust"]}
+{"idx": 1083, "project": "apache/arrow", "labels": ["Type: bug", "Component: C++"]}
+{"idx": 1084, "project": "apache/arrow", "labels": ["Type: bug", "Component: Rust - DataFusion"]}
+{"idx": 1085, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Rust - DataFusion"]}
+{"idx": 1086, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: C++"]}
+{"idx": 1087, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: C++"]}
+{"idx": 1088, "project": "apache/arrow", "labels": ["Type: bug", "Component: Python"]}
+{"idx": 1089, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: R", "Status: stale-warning"]}
+{"idx": 1090, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Parquet", "Component: Python"]}
+{"idx": 1091, "project": "apache/arrow", "labels": ["Type: bug", "Component: Parquet", "Component: C++"]}
+{"idx": 1092, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: C++", "Status: stale-warning"]}
+{"idx": 1093, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Go"]}
+{"idx": 1094, "project": "apache/arrow", "labels": ["Type: bug", "Component: C++", "Priority: Blocker"]}
+{"idx": 1095, "project": "apache/arrow", "labels": ["Type: bug", "Priority: Blocker"]}
+{"idx": 1096, "project": "apache/arrow", "labels": ["Type: bug", "Component: Python", "Status: confirmed"]}
+{"idx": 1097, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Python", "Status: stale-warning"]}
+{"idx": 1098, "project": "apache/arrow", "labels": ["Type: bug", "Component: C++", "Critical Fix"]}
+{"idx": 1099, "project": "apache/arrow", "labels": ["Type: bug", "Component: Python"]}
+{"idx": 1100, "project": "apache/arrow", "labels": ["Type: bug", "Component: C++"]}
+{"idx": 1101, "project": "apache/arrow", "labels": ["Component: Python", "Type: usage"]}
+{"idx": 1102, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Parquet", "Component: C++", "Priority: Major", "Status: stale-warning"]}
+{"idx": 1103, "project": "apache/arrow", "labels": ["Type: bug", "Component: Python"]}
+{"idx": 1104, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Parquet", "Component: C++", "Status: stale-warning"]}
+{"idx": 1105, "project": "apache/arrow", "labels": ["Type: bug", "Component: Parquet", "Component: C++", "Component: Python", "Status: confirmed"]}
+{"idx": 1106, "project": "apache/arrow", "labels": ["Type: bug", "Component: C++"]}
+{"idx": 1107, "project": "apache/arrow", "labels": ["Type: bug", "Component: C#"]}
+{"idx": 1108, "project": "apache/arrow", "labels": ["Type: bug", "Component: Parquet", "Component: C++", "Critical Fix"]}
+{"idx": 1109, "project": "apache/arrow", "labels": ["Type: bug", "Component: Python"]}
+{"idx": 1110, "project": "apache/arrow", "labels": ["Type: bug", "Component: Parquet", "Component: C++"]}
+{"idx": 1111, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Python"]}
+{"idx": 1112, "project": "apache/arrow", "labels": ["Component: C++"]}
+{"idx": 1113, "project": "apache/arrow", "labels": ["Component: Parquet", "Component: C++"]}
+{"idx": 1114, "project": "apache/arrow", "labels": ["Type: bug", "Component: Parquet", "Component: C++"]}
+{"idx": 1115, "project": "apache/arrow-go", "labels": []}
+{"idx": 1116, "project": "apache/arrow-go", "labels": ["Type: bug"]}
+{"idx": 1117, "project": "apache/arrow-go", "labels": ["Type: bug"]}
+{"idx": 1118, "project": "apache/arrow-rs", "labels": []}
+{"idx": 1119, "project": "apache/arrow-rs", "labels": ["bug"]}
+{"idx": 1120, "project": "apache/arrow-rs", "labels": []}
+{"idx": 1121, "project": "apache/arrow-rs", "labels": []}
+{"idx": 1122, "project": "apache/arrow-rs", "labels": ["bug"]}
+{"idx": 1123, "project": "apache/arrow-rs", "labels": ["bug"]}
+{"idx": 1124, "project": "apache/arrow-rs", "labels": []}
+{"idx": 1125, "project": "apache/arrow-rs", "labels": ["bug"]}
+{"idx": 1126, "project": "apache/arrow-rs", "labels": ["good first issue", "bug", "help wanted"]}
+{"idx": 1127, "project": "apache/arrow-rs", "labels": ["parquet"]}
+{"idx": 1128, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1129, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1130, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1131, "project": "apache/arrow-rs", "labels": ["bug"]}
+{"idx": 1132, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1133, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1134, "project": "apache/arrow-rs", "labels": ["arrow", "bug"]}
+{"idx": 1135, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}

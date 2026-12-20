@@ -1,0 +1,231 @@
+{"idx": 2, "kind": "code", "project": "apache/iceberg", "c1": ["C6", "X", "C"], "c2": ["C1", "X", "C"], "c2_why": "Iceberg reads parquet-mr NaN-dropped stats as all-null", "c2_conf": "low"}
+{"idx": 4, "kind": "code", "project": "SPARK", "c1": ["C1", "L", "C"], "c2": ["C1", "L", "P"], "c2_why": "Cached batch stats built with IEEE order, NaN never widens max", "c2_conf": "low"}
+{"idx": 5, "kind": "code", "project": "IMPALA", "c1": ["C4", "X", "C"], "c2": ["other", "X", "C"], "c2_why": "Decimal widening decodes file stats at table width", "c2_conf": "high"}
+{"idx": 6, "kind": "code", "project": "delta-io/delta-kernel-rs", "c1": ["C5", "M", "C"], "c2": ["C5", "L", "C"], "c2_why": "NULL literal junction evaluated as false prunes all row groups", "c2_conf": "low"}
+{"idx": 9, "kind": "code", "project": "apache/datafusion", "c1": ["C4", "X", "C"], "c2": ["other", "X", "C"], "c2_why": "Bloom filter probe uses wrong byte width for FLBA decimal", "c2_conf": "high"}
+{"idx": 12, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C7", "X", "C"], "c2": ["other", "X", "C"], "c2_why": "Inverted partition summary bounds trusted, manifest pruned", "c2_conf": "low"}
+{"idx": 15, "kind": "incl", "project": "apache/arrow-rs", "c1": null, "c2": ["other", "X", "P"], "c2_why": "parquet-rs page index read by parquet-mr gives 0 rows, cause unclear", "c2_conf": "low"}
+{"idx": 16, "kind": "code", "project": "apache/arrow-rs", "c1": ["C6", "M", "P"], "c2": ["C6", "X", "P"], "c2_why": "Missing null_count decoded as Some(0)", "c2_conf": "high"}
+{"idx": 20, "kind": "code", "project": "apache/datafusion", "c1": ["other", "M", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "Wrong column statistics used due to column lookup", "c2_conf": "high"}
+{"idx": 21, "kind": "code", "project": "duckdb/duckdb-iceberg", "c1": ["C5", "X", "C"], "c2": ["C6", "X", "C"], "c2_why": "NULL manifest null/value counts read as no nulls", "c2_conf": "low"}
+{"idx": 25, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C7", "X", "P"], "c2": ["C6", "X", "P"], "c2_why": "Writer emits null partition summary bounds with contains_null false", "c2_conf": "high"}
+{"idx": 27, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C4", "X", "C"], "c2": ["other", "X", "C"], "c2_why": "Inverted delete-file bounds skip deletes, rows resurface", "c2_conf": "low"}
+{"idx": 28, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["other", "X", "C"], "c2_why": "inverted manifest bounds unchecked, file pruned", "c2_conf": "low"}
+{"idx": 30, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C7", "X", "P"], "c2": ["C6", "X", "P"], "c2_why": "Null partition summary bounds for transforms, readers prune", "c2_conf": "high"}
+{"idx": 31, "kind": "code", "project": "apache/hudi", "c1": ["C6", "M", "C"], "c2": ["C6", "L", "C"], "c2_why": "Unknown null count treated as zero for IS NULL", "c2_conf": "low"}
+{"idx": 34, "kind": "incl", "project": "apache/iceberg", "c1": ["C7", "M", "C"], "c2": null, "c2_why": "whitespace values differ; not a skipping wrong answer", "c2_conf": "low"}
+{"idx": 35, "kind": "code", "project": "apache/iceberg", "c1": ["C7", "M", "C"], "c2": ["C2", "M", "C"], "c2_why": "decimal trailing zeros in Hive-to-Iceberg partition filter", "c2_conf": "high"}
+{"idx": 38, "kind": "incl", "project": "apache/datafusion", "c1": null, "c2": ["other", "M", "C"], "c2_why": "filter cast to table schema, pruned against differing file schema", "c2_conf": "low"}
+{"idx": 40, "kind": "incl", "project": "duckdb/duckdb", "c1": ["C4", "X", "C"], "c2": null, "c2_why": "pushed equality wrong in scan decoding, no summary", "c2_conf": "low"}
+{"idx": 41, "kind": "code", "project": "duckdb/duckdb", "c1": ["plumbing", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "RowGroupPruner truncates scan for OFFSET without LIMIT", "c2_conf": "low"}
+{"idx": 43, "kind": "code", "project": "duckdb/duckdb-iceberg", "c1": ["C7", "X", "P"], "c2": ["C4", "X", "P"], "c2_why": "Truncated partition summary upper bound not rounded up", "c2_conf": "high"}
+{"idx": 44, "kind": "incl", "project": "trinodb/trino", "c1": ["C2", "X", "C"], "c2": null, "c2_why": "investigation only, no wrong answer shown", "c2_conf": "low"}
+{"idx": 48, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": null, "c2_why": "filter pushed below window; optimizer movement out of scope", "c2_conf": "low"}
+{"idx": 49, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C2", "X", "C"], "c2": ["C8", "X", "C"], "c2_why": "Non-injective schema-hint decode, pushdown compares raw values", "c2_conf": "high"}
+{"idx": 53, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": ["C5", "L", "C"], "c2": null, "c2_why": "performance only, results correct", "c2_conf": "high"}
+{"idx": 54, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C3", "L", "C"], "c2": ["C3", "L", "P"], "c2_why": "Timezone-only ALTER leaves persisted key values in old zone", "c2_conf": "high"}
+{"idx": 55, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C7", "X", "C"], "c2": ["C7", "M", "C"], "c2_why": "Old writer partition long misconverted by new reader", "c2_conf": "high"}
+{"idx": 56, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C2", "X", "C"], "c2": ["C2", "L", "C"], "c2_why": "Rounded-bound compensation overflows for Decimal(38,38)", "c2_conf": "high"}
+{"idx": 57, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "Nested coalesce rewrite RPN over-prunes skip index", "c2_conf": "low"}
+{"idx": 58, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "Partition pruning bound frozen before sync, update skips rows", "c2_conf": "high"}
+{"idx": 59, "kind": "code", "project": "apache/hudi", "c1": ["other", "X", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "Pushdown resolves columns by stale metastore ordinals", "c2_conf": "low"}
+{"idx": 60, "kind": "code", "project": "facebookincubator/velox", "c1": ["other", "X", "C"], "c2": ["other", "L", "C"], "c2_why": "Metadata filter leaf evaluated alone breaks boolean logic", "c2_conf": "high"}
+{"idx": 61, "kind": "incl", "project": "HIVE", "c1": null, "c2": ["C6", "M", "P"], "c2_why": "Stats autogather wrong numRows may yield wrong answers", "c2_conf": "low"}
+{"idx": 62, "kind": "incl", "project": "apache/iceberg", "c1": ["plumbing", "M", "C"], "c2": null, "c2_why": "improvement, no wrong answer shown", "c2_conf": "low"}
+{"idx": 63, "kind": "code", "project": "apache/iceberg", "c1": ["C6", "X", "C"], "c2": ["C6", "X", "P"], "c2_why": "Parquet -1 null count summed into Iceberg metrics", "c2_conf": "high"}
+{"idx": 65, "kind": "incl", "project": "apache/iceberg-python", "c1": ["C2", "X", "P"], "c2": null, "c2_why": "serialization bug, no skipping wrong answer shown", "c2_conf": "low"}
+{"idx": 72, "kind": "incl", "project": "delta-io/delta-kernel-rs", "c1": ["C3", "X", "C"], "c2": null, "c2_why": "pruning lost silently, not a wrong answer", "c2_conf": "low"}
+{"idx": 76, "kind": "code", "project": "apache/arrow", "c1": ["C1", "X", "C"], "c2": ["C1", "X", "P"], "c2_why": "NaN poisons parquet-cpp min/max stats", "c2_conf": "low"}
+{"idx": 78, "kind": "incl", "project": "apache/arrow", "c1": ["C7", "L", "C"], "c2": null, "c2_why": "IndexError crash, not wrong answer", "c2_conf": "high"}
+{"idx": 79, "kind": "incl", "project": "apache/datafusion", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "Dynamic filter pushed to same-named wrong column", "c2_conf": "high"}
+{"idx": 81, "kind": "code", "project": "apache/datafusion", "c1": ["plumbing", "L", "C"], "c2": ["C5", "L", "C"], "c2_why": "Typed null wins MIN, dynamic filter prunes true min file", "c2_conf": "high"}
+{"idx": 86, "kind": "code", "project": "apache/datafusion", "c1": ["C5", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "!= pruning predicate logic incorrect", "c2_conf": "low"}
+{"idx": 89, "kind": "code", "project": "duckdb/duckdb", "c1": ["C4", "M", "P"], "c2": ["other", "X", "P"], "c2_why": "RETURN_STATS file min/max wrong for INT128 decimals", "c2_conf": "low"}
+{"idx": 94, "kind": "code", "project": "pola-rs/polars", "c1": ["C1", "X", "C"], "c2": ["C1", "L", "P"], "c2_why": "NaN drops page min/max, row-group stats understate range", "c2_conf": "high"}
+{"idx": 96, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C5", "X", "C"], "c2": ["other", "X", "C"], "c2_why": "NOT predicate translation to delta-kernel prunes all files", "c2_conf": "low"}
+{"idx": 97, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C5", "X", "C"], "c2": ["C5", "L", "C"], "c2_why": "bloom filter ignores NULL-as-default conversion", "c2_conf": "high"}
+{"idx": 98, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C1", "X", "C"], "c2": ["C1", "L", "C"], "c2_why": "Negated float predicate pruned ignoring NaN", "c2_conf": "high"}
+{"idx": 100, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "Stale stats of pending-renamed column used for pruning", "c2_conf": "high"}
+{"idx": 102, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "P"], "c2": null, "c2_why": "statistics dropped, estimates degrade, results correct", "c2_conf": "high"}
+{"idx": 105, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "M", "C"], "c2_why": "toUnixTimestamp falsely monotone, PK pruning drops rows", "c2_conf": "high"}
+{"idx": 106, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C7", "L", "C"], "c2_why": "Partition key moduloLegacy vs signed modulo predicate", "c2_conf": "high"}
+{"idx": 107, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C4", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "Bloom filter hashes FixedString with wrong length", "c2_conf": "high"}
+{"idx": 108, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C7", "X", "P"], "c2": ["C7", "M", "P"], "c2_why": "icebergTruncate wrong for negatives, wrong partition values", "c2_conf": "high"}
+{"idx": 110, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["other", "L", "P"], "c2_why": "Legacy toTime persisted key values reinterpreted after upgrade", "c2_conf": "low"}
+{"idx": 112, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C4", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "Text/ngram index tokenizes FixedString padding", "c2_conf": "high"}
+{"idx": 113, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "Mutation pruning evaluates IN set at submission time", "c2_conf": "high"}
+{"idx": 114, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["plumbing", "L", "C"], "c2": ["C6", "L", "C"], "c2_why": "TopK minmax ignores lightweight-delete mask", "c2_conf": "high"}
+{"idx": 115, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C4", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "Bloom filter hashes FixedString padding", "c2_conf": "high"}
+{"idx": 116, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["C8", "L", "C"], "c2_why": "Non-deterministic ALIAS folded at mutation submission", "c2_conf": "low"}
+{"idx": 119, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C6", "L", "C"], "c2": ["C5", "L", "C"], "c2_why": "Minmax projection returns NULL bound as max", "c2_conf": "high"}
+{"idx": 121, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "Skip index misresolves JSON path as map subcolumn", "c2_conf": "high"}
+{"idx": 122, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["other", "M", "C"], "c2_why": "JSONAllPaths index vs matcher disagree on typed paths", "c2_conf": "high"}
+{"idx": 123, "kind": "code", "project": "apache/hudi", "c1": ["C6", "M", "P"], "c2": ["C6", "X", "P"], "c2_why": "absent parquet stats recorded as all-null in col-stats", "c2_conf": "high"}
+{"idx": 125, "kind": "code", "project": "apache/hudi", "c1": ["C7", "M", "C"], "c2": ["C7", "L", "C"], "c2_why": "Transformed partition value read as exact timestamp", "c2_conf": "high"}
+{"idx": 128, "kind": "code", "project": "apache/doris", "c1": ["C8", "L", "C"], "c2": ["C7", "L", "C"], "c2_why": "date_trunc partition expression pruning drops row", "c2_conf": "low"}
+{"idx": 131, "kind": "code", "project": "SPARK", "c1": ["C2", "X", "C"], "c2": ["other", "X", "C"], "c2_why": "Overflow in row-group filter for upcast long", "c2_conf": "high"}
+{"idx": 133, "kind": "code", "project": "ORC", "c1": ["C3", "M", "C"], "c2": ["C3", "L", "C"], "c2_why": "Hybrid to proleptic conversion in row-group pruning", "c2_conf": "low"}
+{"idx": 134, "kind": "code", "project": "IMPALA", "c1": ["C2", "L", "C"], "c2": ["C8", "L", "C"], "c2_why": "Cast of min/max stat to NULL during filtering", "c2_conf": "high"}
+{"idx": 135, "kind": "code", "project": "apache/iceberg", "c1": ["C5", "M", "C"], "c2": ["C5", "L", "C"], "c2_why": "Dictionary filter ignores nulls for notStartsWith", "c2_conf": "high"}
+{"idx": 136, "kind": "code", "project": "apache/iceberg", "c1": ["C1", "M", "C"], "c2": ["C1", "L", "C"], "c2_why": "Aggregate pushdown from metrics wrong with NaN", "c2_conf": "high"}
+{"idx": 138, "kind": "code", "project": "apache/iceberg", "c1": ["C7", "M", "P"], "c2": ["C7", "L", "P"], "c2_why": "Truncate transform underflow breaks order", "c2_conf": "high"}
+{"idx": 139, "kind": "code", "project": "apache/iceberg", "c1": ["C7", "M", "P"], "c2": ["C7", "L", "P"], "c2_why": "Hour transform overflow breaks order", "c2_conf": "high"}
+{"idx": 140, "kind": "code", "project": "apache/iceberg", "c1": ["C4", "X", "C"], "c2": ["other", "X", "C"], "c2_why": "Spark reads Trino-written bloom filters wrongly", "c2_conf": "low"}
+{"idx": 141, "kind": "code", "project": "apache/iceberg", "c1": ["other", "M", "C"], "c2": ["C4", "L", "P"], "c2_why": "Binary partition bounds computed wrongly after delete", "c2_conf": "high"}
+{"idx": 142, "kind": "code", "project": "apache/iceberg", "c1": ["C7", "M", "C"], "c2": ["other", "L", "C"], "c2_why": "residual cache reused across partitions, delete no-op", "c2_conf": "high"}
+{"idx": 143, "kind": "code", "project": "apache/iceberg", "c1": ["C5", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "negated filter on manifests table prunes everything", "c2_conf": "high"}
+{"idx": 146, "kind": "incl", "project": "delta-io/delta-rs", "c1": ["C6", "L", "P"], "c2": null, "c2_why": "metadata API stats wrong, no query wrong answer", "c2_conf": "low"}
+{"idx": 147, "kind": "incl", "project": "delta-io/delta-kernel-rs", "c1": null, "c2": ["C5", "L", "C"], "c2_why": "AND([NULL]) evaluated false prunes all row groups", "c2_conf": "low"}
+{"idx": 148, "kind": "code", "project": "delta-io/delta-kernel-rs", "c1": ["C6", "M", "P"], "c2": ["C6", "L", "P"], "c2_why": "DV restore keeps stale bounds, may skip file", "c2_conf": "low"}
+{"idx": 150, "kind": "code", "project": "apache/arrow", "c1": ["C1", "X", "C"], "c2": ["C1", "L", "C"], "c2_why": "Row-group stats drop NaN rows for != predicates", "c2_conf": "high"}
+{"idx": 154, "kind": "incl", "project": "apache/datafusion", "c1": ["C5", "L", "C"], "c2": null, "c2_why": "no wrong answer, test concern", "c2_conf": "high"}
+{"idx": 155, "kind": "code", "project": "apache/datafusion", "c1": ["other", "L", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "Pushed get_field predicate never applied", "c2_conf": "high"}
+{"idx": 156, "kind": "incl", "project": "apache/datafusion", "c1": ["plumbing", "L", "C"], "c2": null, "c2_why": "equivalence properties misuse, optimizer not skipping", "c2_conf": "low"}
+{"idx": 161, "kind": "code", "project": "apache/datafusion", "c1": ["C7", "L", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "Partition-column filter never applied with pushdown", "c2_conf": "high"}
+{"idx": 165, "kind": "code", "project": "apache/datafusion", "c1": ["C6", "L", "C"], "c2": ["C6", "X", "C"], "c2_why": "Missing column stats read as no nulls", "c2_conf": "high"}
+{"idx": 168, "kind": "code", "project": "apache/datafusion", "c1": ["C6", "L", "C"], "c2": ["C6", "M", "C"], "c2_why": "aggregate answered from collected stats returns null", "c2_conf": "low"}
+{"idx": 169, "kind": "code", "project": "apache/datafusion", "c1": ["C4", "X", "C"], "c2": ["other", "X", "C"], "c2_why": "bloom filter hashing of small ints mismatched", "c2_conf": "high"}
+{"idx": 172, "kind": "code", "project": "apache/datafusion-comet", "c1": ["plumbing", "M", "C"], "c2": ["plumbing", "X", "C"], "c2_why": "Comet evaluates unrewritten Spark DPP subquery; rows lost", "c2_conf": "low"}
+{"idx": 173, "kind": "code", "project": "apache/datafusion-comet", "c1": ["C4", "X", "C"], "c2": ["other", "X", "C"], "c2_why": "bloom filter layout mismatch Spark 4.1 vs Comet might_contain", "c2_conf": "low"}
+{"idx": 177, "kind": "incl", "project": "duckdb/duckdb", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "pushed table filters dropped for in/out functions; unfiltered rows", "c2_conf": "low"}
+{"idx": 178, "kind": "code", "project": "duckdb/duckdb", "c1": ["other", "L", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "union_by_name pushdown maps filter to wrong column", "c2_conf": "high"}
+{"idx": 180, "kind": "incl", "project": "duckdb/duckdb", "c1": null, "c2": ["C4", "L", "C"], "c2_why": "BLOB equality returns 0 rows, suspected row-group stats skipping", "c2_conf": "low"}
+{"idx": 192, "kind": "code", "project": "trinodb/trino", "c1": ["C4", "X", "C"], "c2": ["C4", "M", "C"], "c2_why": "dynamic filtering on UUID column in Iceberg Parquet gives wrong rows", "c2_conf": "low"}
+{"idx": 194, "kind": "code", "project": "trinodb/trino", "c1": ["C4", "X", "P"], "c2": ["C6", "M", "P"], "c2_why": "writer derives file min/max ignoring row groups without stats", "c2_conf": "high"}
+{"idx": 204, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "PREWHERE over mixed-schema Iceberg files maps wrong columns in DELETE", "c2_conf": "low"}
+{"idx": 209, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C4", "X", "C"], "c2": ["C4", "L", "C"], "c2_why": "padded FLBA stats/bloom vs trimmed String values", "c2_conf": "high"}
+{"idx": 214, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "L", "P"], "c2_why": "wide int to DateTime wraps; false monotonicity claim", "c2_conf": "high"}
+{"idx": 216, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "M", "C"], "c2_why": "toLastDayOf* wraps but claims monotone", "c2_conf": "high"}
+{"idx": 217, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["other", "L", "P"], "c2_why": "stale skip index files under new index definition after ATTACH", "c2_conf": "high"}
+{"idx": 221, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "stored column confused with key expression name in pruning", "c2_conf": "low"}
+{"idx": 222, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": ["C1", "L", "C"], "c2": null, "c2_why": "redundant comparison optimizer, not skipping", "c2_conf": "high"}
+{"idx": 224, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "L", "P"], "c2_why": "toStartOfInterval Date32 wraps despite monotonicity claim", "c2_conf": "high"}
+{"idx": 225, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "JSON skip index matched to wrong resolved column", "c2_conf": "high"}
+{"idx": 226, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["C2", "L", "P"], "c2_why": "partition value from pre-lossy-codec data disagrees with stored", "c2_conf": "high"}
+{"idx": 228, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C5", "L", "C"], "c2_why": "NULL constant not UNKNOWN in set index; granules pruned", "c2_conf": "low"}
+{"idx": 229, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C3", "L", "C"], "c2_why": "timezone mismatch rendering CAST String key vs constant", "c2_conf": "high"}
+{"idx": 231, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "M", "C"], "c2_why": "intDiv by negative treated as increasing", "c2_conf": "high"}
+{"idx": 232, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "combined skip index AND/OR merge prunes all granules", "c2_conf": "high"}
+{"idx": 234, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "L", "P"], "c2_why": "toDayOfWeek mode 2/3 false monotonicity claim", "c2_conf": "high"}
+{"idx": 235, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "M", "C"], "c2_why": "regex fixed-prefix extraction wrong for flag group", "c2_conf": "high"}
+{"idx": 236, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C2", "L", "C"], "c2_why": "indexHint constant narrowed to UInt8, prunes all", "c2_conf": "high"}
+{"idx": 237, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "L", "P"], "c2_why": "toWeek mode 8 wrong values falsify monotonicity", "c2_conf": "low"}
+{"idx": 238, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["other", "L", "P"], "c2_why": "text index granule pruning drops data, thin", "c2_conf": "low"}
+{"idx": 240, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["other", "L", "P"], "c2_why": "JSON minmax extremes wrong; automated finding", "c2_conf": "low"}
+{"idx": 242, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["plumbing", "M", "C"], "c2_why": "condition cache poisoned with other workers' row groups", "c2_conf": "high"}
+{"idx": 243, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C4", "L", "C"], "c2": ["C2", "L", "C"], "c2_why": "Date literal hashed as seconds in bloom index", "c2_conf": "high"}
+{"idx": 244, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["other", "L", "P"], "c2_why": "new index pruned with old index files during pending mutation", "c2_conf": "high"}
+{"idx": 246, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "empty hive listing cached, partition filters drop rows", "c2_conf": "high"}
+{"idx": 247, "kind": "incl", "project": "apache/hudi", "c1": null, "c2": ["other", "L", "C"], "c2_why": "rt view pushdown on base file ignores merged log records", "c2_conf": "low"}
+{"idx": 248, "kind": "incl", "project": "apache/hudi", "c1": ["plumbing", "M", "C"], "c2": null, "c2_why": "duplicate", "c2_conf": "high"}
+{"idx": 250, "kind": "incl", "project": "apache/hudi", "c1": ["C4", "M", "P"], "c2": null, "c2_why": "pruning effectiveness only", "c2_conf": "high"}
+{"idx": 257, "kind": "incl", "project": "StarRocks/starrocks", "c1": ["C6", "L", "P"], "c2": null, "c2_why": "zone map row count semantics, no wrong answer shown", "c2_conf": "low"}
+{"idx": 258, "kind": "incl", "project": "StarRocks/starrocks", "c1": null, "c2": ["plumbing", "M", "C"], "c2_why": "column pruned after GIN index filter still needed", "c2_conf": "low"}
+{"idx": 259, "kind": "code", "project": "StarRocks/starrocks", "c1": ["C7", "L", "C"], "c2": ["C8", "L", "C"], "c2_why": "date_trunc hour vs day partition pruning wrong", "c2_conf": "high"}
+{"idx": 263, "kind": "code", "project": "facebookincubator/velox", "c1": ["other", "X", "C"], "c2": ["other", "L", "C"], "c2_why": "type widening with pushed filter returns wrong results", "c2_conf": "low"}
+{"idx": 264, "kind": "code", "project": "facebookincubator/velox", "c1": ["other", "X", "C"], "c2": ["other", "L", "C"], "c2_why": "NOT negates undetermined metadata filter bits, skips row group", "c2_conf": "high"}
+{"idx": 266, "kind": "code", "project": "ORC", "c1": ["C3", "L", "P"], "c2": ["C3", "L", "C"], "c2_why": "Date stats compared via java.sql.Date timezone dependent", "c2_conf": "high"}
+{"idx": 267, "kind": "code", "project": "ORC", "c1": ["C4", "M", "P"], "c2": ["other", "M", "C"], "c2_why": "bloom filter hash differs Java vs C++ ORC reader", "c2_conf": "high"}
+{"idx": 271, "kind": "incl", "project": "HIVE", "c1": null, "c2": ["plumbing", "M", "C"], "c2_why": "pushdown skipped but storage handler assumed to enforce predicate", "c2_conf": "low"}
+{"idx": 273, "kind": "code", "project": "IMPALA", "c1": ["C2", "L", "C"], "c2": ["C2", "X", "C"], "c2_why": "runtime min-max filters on decimal pushed to Kudu wrong", "c2_conf": "low"}
+{"idx": 274, "kind": "code", "project": "IMPALA", "c1": ["other", "M", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "runtime filters on partitions with Iceberg delete files", "c2_conf": "high"}
+{"idx": 277, "kind": "code", "project": "apache/iceberg", "c1": ["C5", "L", "C"], "c2": ["C8", "L", "C"], "c2_why": "non-injective content mapping breaks negated manifest pruning", "c2_conf": "high"}
+{"idx": 278, "kind": "code", "project": "apache/iceberg", "c1": ["C4", "M", "C"], "c2": ["other", "L", "C"], "c2_why": "Parquet bloom filter prunes all files on Linux", "c2_conf": "low"}
+{"idx": 280, "kind": "code", "project": "apache/iceberg-rust", "c1": ["C4", "X", "C"], "c2": ["C4", "L", "C"], "c2_why": "decimal page bounds typed Int/Long, compare None prunes", "c2_conf": "high"}
+{"idx": 284, "kind": "code", "project": "delta-io/delta-rs", "c1": ["C6", "L", "C"], "c2": ["C6", "L", "P"], "c2_why": "missing stats with struct fields still prune files", "c2_conf": "low"}
+{"idx": 288, "kind": "incl", "project": "apache/arrow-rs", "c1": null, "c2": ["other", "L", "P"], "c2_why": "geospatial statistics wrong bbox for Triangle WKB", "c2_conf": "low"}
+{"idx": 290, "kind": "incl", "project": "apache/datafusion", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "dynamic filter confuses same-named grouping columns", "c2_conf": "high"}
+{"idx": 291, "kind": "incl", "project": "apache/datafusion", "c1": null, "c2": ["plumbing", "M", "C"], "c2_why": "dynamic filter remapped to wrong duplicate alias", "c2_conf": "high"}
+{"idx": 292, "kind": "incl", "project": "apache/datafusion", "c1": null, "c2": ["plumbing", "M", "C"], "c2_why": "dynamic filter wrong column through FilterExec projection", "c2_conf": "high"}
+{"idx": 296, "kind": "incl", "project": "apache/datafusion", "c1": null, "c2": ["C6", "L", "P"], "c2_why": "Exact(0) row count with empty grouping set", "c2_conf": "high"}
+{"idx": 297, "kind": "code", "project": "apache/datafusion", "c1": ["C4", "X", "C"], "c2": ["C4", "L", "C"], "c2_why": "i8/i16 Parquet statistics extracted incorrectly", "c2_conf": "low"}
+{"idx": 298, "kind": "code", "project": "apache/datafusion", "c1": ["C4", "X", "C"], "c2": ["C4", "X", "P"], "c2_why": "bad string statistics in Parquet file, equality returns 0", "c2_conf": "low"}
+{"idx": 299, "kind": "code", "project": "apache/datafusion", "c1": ["plumbing", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "partition filter errors ignored, results instead of error", "c2_conf": "low"}
+{"idx": 303, "kind": "code", "project": "apache/datafusion-comet", "c1": ["plumbing", "M", "C"], "c2": ["plumbing", "X", "C"], "c2_why": "AQE reuses exchange despite different DPP filters", "c2_conf": "high"}
+{"idx": 304, "kind": "incl", "project": "apache/datafusion-comet", "c1": ["C3", "X", "C"], "c2": null, "c2_why": "INT96 values misread by scan itself", "c2_conf": "low"}
+{"idx": 305, "kind": "incl", "project": "duckdb/duckdb", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "bloom filter pushed to probe before later spill rounds", "c2_conf": "high"}
+{"idx": 328, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C5", "L", "C"], "c2": ["C8", "L", "C"], "c2_why": "curve monotonicity guard skips Nullable UInt64", "c2_conf": "high"}
+{"idx": 331, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": ["C7", "X", "P"], "c2": null, "c2_why": "external readers lose pruning, no wrong answer", "c2_conf": "high"}
+{"idx": 332, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "bloom filter used under NOT has, drops rows", "c2_conf": "low"}
+{"idx": 333, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["other", "L", "C"], "c2": ["other", "M", "P"], "c2_why": "stale skip index hardlinked after ALTER UPDATE", "c2_conf": "high"}
+{"idx": 334, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C5", "L", "C"], "c2": ["other", "L", "C"], "c2_why": "bloom_filter IN with empty array misses rows", "c2_conf": "high"}
+{"idx": 338, "kind": "code", "project": "apache/hudi", "c1": ["C6", "M", "P"], "c2": ["other", "M", "P"], "c2_why": "metadata table max values wrong, empty results", "c2_conf": "low"}
+{"idx": 343, "kind": "incl", "project": "facebookincubator/velox", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "race with dynamic filter pushdown in probe spill", "c2_conf": "high"}
+{"idx": 351, "kind": "code", "project": "IMPALA", "c1": ["C1", "X", "C"], "c2": ["C1", "L", "P"], "c2_why": "first-value NaN yields wrong Parquet stats", "c2_conf": "high"}
+{"idx": 352, "kind": "incl", "project": "IMPALA", "c1": ["other", "X", "C"], "c2": null, "c2_why": "column resolution in scan, not skipping", "c2_conf": "low"}
+{"idx": 364, "kind": "incl", "project": "apache/iceberg-rust", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "row group selected for every overlapping split duplicates rows", "c2_conf": "low"}
+{"idx": 368, "kind": "incl", "project": "delta-io/delta-rs", "c1": null, "c2": ["other", "X", "C"], "c2_why": "partition column Utf8View pruning returns zero rows in join", "c2_conf": "low"}
+{"idx": 370, "kind": "code", "project": "delta-io/delta-kernel-rs", "c1": ["C7", "M", "P"], "c2": ["C7", "L", "C"], "c2_why": "empty string partition value not normalized to null, IS NULL skipping", "c2_conf": "high"}
+{"idx": 372, "kind": "code", "project": "delta-io/delta-kernel-rs", "c1": ["C6", "M", "P"], "c2": ["C6", "X", "P"], "c2_why": "tightBounds kept after DV update, wrong MIN/MAX from metadata", "c2_conf": "low"}
+{"idx": 391, "kind": "incl", "project": "apache/datafusion", "c1": null, "c2": ["other", "X", "P"], "c2_why": "interval analysis of NOT marks satisfiable range empty for pushed bounds", "c2_conf": "low"}
+{"idx": 394, "kind": "incl", "project": "apache/datafusion", "c1": ["other", "L", "C"], "c2": null, "c2_why": "statistics merge, no wrong answer shown", "c2_conf": "low"}
+{"idx": 404, "kind": "incl", "project": "duckdb/duckdb", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "filter bound to virtual filename not real column", "c2_conf": "high"}
+{"idx": 410, "kind": "incl", "project": "duckdb/duckdb", "c1": null, "c2": ["C5", "L", "P"], "c2_why": "row group null stats stale after WAL replay of NULL updates", "c2_conf": "high"}
+{"idx": 412, "kind": "incl", "project": "duckdb/duckdb", "c1": null, "c2": ["C4", "L", "P"], "c2_why": "enum parquet stats order wrong, min/max from stats", "c2_conf": "low"}
+{"idx": 414, "kind": "incl", "project": "duckdb/duckdb-delta", "c1": null, "c2": ["plumbing", "X", "C"], "c2_why": "unsupported filters mishandled in pushdown to delta kernel", "c2_conf": "low"}
+{"idx": 420, "kind": "code", "project": "trinodb/trino", "c1": ["C5", "M", "C"], "c2": ["C5", "X", "C"], "c2_why": "nested null check pushdown with required inner field drops rows", "c2_conf": "low"}
+{"idx": 422, "kind": "code", "project": "trinodb/trino", "c1": ["other", "X", "C"], "c2": ["plumbing", "M", "C"], "c2_why": "parquet pushdown maps columns incorrectly", "c2_conf": "high"}
+{"idx": 425, "kind": "incl", "project": "trinodb/trino", "c1": null, "c2": ["C2", "X", "C"], "c2_why": "float statistics compared with double literal prune rows", "c2_conf": "high"}
+{"idx": 428, "kind": "code", "project": "trinodb/trino", "c1": ["other", "X", "C"], "c2": ["plumbing", "M", "C"], "c2_why": "column index page skipping drifts row positions, wrong DELETE", "c2_conf": "high"}
+{"idx": 434, "kind": "incl", "project": "prestodb/presto", "c1": null, "c2": ["C2", "M", "C"], "c2_why": "float map subscript truncated in pushed subfield", "c2_conf": "low"}
+{"idx": 443, "kind": "incl", "project": "pola-rs/polars", "c1": null, "c2": ["C4", "L", "C"], "c2_why": "parquet equality filter on empty string loses rows", "c2_conf": "low"}
+{"idx": 444, "kind": "incl", "project": "pola-rs/polars", "c1": null, "c2": ["C6", "L", "C"], "c2_why": "row count from metadata ignores n_rows", "c2_conf": "low"}
+{"idx": 447, "kind": "code", "project": "pola-rs/polars", "c1": ["other", "L", "C"], "c2": ["C4", "L", "C"], "c2_why": "categorical is_in statistics skip file wrongly", "c2_conf": "high"}
+{"idx": 453, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C6", "X", "C"], "c2": ["C5", "X", "C"], "c2_why": "NULL inherited lineage values filtered before inheritance", "c2_conf": "high"}
+{"idx": 457, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C2", "L", "C"], "c2_why": "key literal reinterpreted days vs seconds", "c2_conf": "high"}
+{"idx": 460, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "L", "P"], "c2_why": "toDayOfWeek monotonicity uses server timezone, primary key prunes rows", "c2_conf": "high"}
+{"idx": 463, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["other", "M", "C"], "c2_why": "projection index from old definition used after re-add", "c2_conf": "low"}
+{"idx": 465, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "M", "C"], "c2_why": "empty flag group breaks regex prefix range", "c2_conf": "high"}
+{"idx": 466, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["other", "L", "C"], "c2_why": "modulo semantics change makes old primary index inconsistent", "c2_conf": "low"}
+{"idx": 467, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C2", "L", "C"], "c2_why": "set index cast of named tuple by name vs positional compare", "c2_conf": "low"}
+{"idx": 468, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "shard pruning applied to wrong table by alias", "c2_conf": "low"}
+{"idx": 469, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "_table virtual filter prunes tables despite physical column", "c2_conf": "low"}
+{"idx": 473, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C7", "L", "P"], "c2_why": "inner table partition expression differs from reported one", "c2_conf": "high"}
+{"idx": 474, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["other", "L", "C"], "c2_why": "vector index search bounded to n drops tied rows", "c2_conf": "low"}
+{"idx": 475, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C2", "L", "C"], "c2": ["C8", "L", "C"], "c2_why": "cast-key constant not converted, point range wrong", "c2_conf": "high"}
+{"idx": 476, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C8", "L", "P"], "c2_why": "toDate claimed monotonic while wrapping, mis-prunes key", "c2_conf": "high"}
+{"idx": 479, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C7", "L", "P"], "c2_why": "TTL SET on partition key makes partition metadata stale", "c2_conf": "high"}
+{"idx": 480, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C8", "L", "C"], "c2": ["C8", "L", "P"], "c2_why": "periodic toMillisecond claimed monotonic, prunes granules", "c2_conf": "high"}
+{"idx": 485, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["other", "L", "C"], "c2_why": "vector index limit overflow sentinel prunes all granules", "c2_conf": "low"}
+{"idx": 486, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C2", "L", "C"], "c2_why": "DateTime64 constant cast to String at wrong scale in key analysis", "c2_conf": "high"}
+{"idx": 492, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C6", "L", "C"], "c2": ["C4", "L", "C"], "c2_why": "min/max from index wrong with reverse sort key", "c2_conf": "high"}
+{"idx": 494, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": ["C6", "X", "P"], "c2": null, "c2_why": "manifest list corruption, read error", "c2_conf": "high"}
+{"idx": 497, "kind": "incl", "project": "apache/parquet-java", "c1": null, "c2": ["C1", "L", "P"], "c2_why": "NaN corrupts float stats, ignore them", "c2_conf": "high"}
+{"idx": 501, "kind": "incl", "project": "apache/hudi", "c1": null, "c2": ["C6", "M", "C"], "c2_why": "null column stats for complex cols skip all files", "c2_conf": "high"}
+{"idx": 505, "kind": "incl", "project": "apache/doris", "c1": null, "c2": ["other", "L", "C"], "c2_why": "delete predicates applied to zone maps filter wrong pages", "c2_conf": "high"}
+{"idx": 507, "kind": "incl", "project": "StarRocks/starrocks", "c1": null, "c2": ["C6", "L", "P"], "c2_why": "empty GIN index used for skipping returns wrong count", "c2_conf": "low"}
+{"idx": 515, "kind": "incl", "project": "StarRocks/starrocks", "c1": null, "c2": ["C8", "L", "C"], "c2_why": "bloom filter applied through trim() loses rows", "c2_conf": "low"}
+{"idx": 521, "kind": "incl", "project": "facebookincubator/velox", "c1": null, "c2": ["plumbing", "M", "C"], "c2_why": "positional deletes misapplied across row groups", "c2_conf": "low"}
+{"idx": 522, "kind": "code", "project": "facebookincubator/velox", "c1": ["plumbing", "X", "C"], "c2": ["C5", "X", "C"], "c2_why": "null partition splits not skipped while filter dropped", "c2_conf": "low"}
+{"idx": 525, "kind": "code", "project": "SPARK", "c1": ["C4", "L", "C"], "c2": ["C6", "L", "C"], "c2_why": "null bounds for complex types prune all cached batches", "c2_conf": "high"}
+{"idx": 526, "kind": "incl", "project": "SPARK", "c1": null, "c2": ["plumbing", "M", "C"], "c2_why": "partition column also in file, pushdown count wrong", "c2_conf": "low"}
+{"idx": 532, "kind": "code", "project": "PARQUET", "c1": ["C1", "X", "C"], "c2": ["C1", "M", "P"], "c2_why": "NaN in Parquet float stats makes row-group filter skip rows", "c2_conf": "high"}
+{"idx": 535, "kind": "incl", "project": "HIVE", "c1": null, "c2": ["other", "X", "C"], "c2_why": "ORC PPD wrong after column type change timestamp/date", "c2_conf": "low"}
+{"idx": 557, "kind": "incl", "project": "trinodb/trino", "c1": null, "c2": ["other", "X", "P"], "c2_why": "committed inserts invisible to readers; likely metadata/stats", "c2_conf": "low"}
+{"idx": 570, "kind": "incl", "project": "SPARK", "c1": null, "c2": ["C2", "M", "C"], "c2_why": "decimal literal truncated to long in ORC SearchArgument", "c2_conf": "high"}
+{"idx": 573, "kind": "code", "project": "IMPALA", "c1": ["C4", "M", "C"], "c2": ["other", "L", "C"], "c2_why": "min/max filtering wrong for narrowed int column types", "c2_conf": "high"}
+{"idx": 581, "kind": "incl", "project": "delta-io/delta-rs", "c1": null, "c2": ["C7", "X", "C"], "c2_why": "partition filter yields no rows with datafusion", "c2_conf": "low"}
+{"idx": 586, "kind": "incl", "project": "apache/arrow", "c1": null, "c2": ["other", "X", "P"], "c2_why": "wrong file_offset breaks row-group split assignment", "c2_conf": "high"}
+{"idx": 597, "kind": "incl", "project": "apache/datafusion", "c1": null, "c2": ["plumbing", "X", "C"], "c2_why": "row filter uses wrong parquet leaf indices with structs", "c2_conf": "high"}
+{"idx": 619, "kind": "code", "project": "duckdb/duckdb", "c1": ["C4", "L", "C"], "c2": ["C4", "M", "C"], "c2_why": "MIN/MAX from parquet stats truncated to 8 bytes", "c2_conf": "low"}
+{"idx": 630, "kind": "incl", "project": "trinodb/trino", "c1": null, "c2": ["C4", "X", "C"], "c2_why": "float raw-bit ordering wrong for parquet stats comparison", "c2_conf": "high"}
+{"idx": 637, "kind": "code", "project": "pola-rs/polars", "c1": ["C7", "L", "C"], "c2": ["plumbing", "L", "C"], "c2_why": "hive partition pruning with is_in drops partitions", "c2_conf": "low"}
+{"idx": 645, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C5", "L", "C"], "c2_why": "KeyCondition folds NULL to false; exact count inflated", "c2_conf": "high"}
+{"idx": 647, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C6", "X", "C"], "c2_why": "count from numRecords ignores deletion vectors", "c2_conf": "high"}
+{"idx": 650, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C4", "L", "C"], "c2": ["C2", "L", "C"], "c2_why": "FixedString padding conversion makes JSON skip index drop rows", "c2_conf": "low"}
+{"idx": 653, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C8", "L", "C"], "c2_why": "nondeterministic key expression claimed deterministic; pruning drops rows", "c2_conf": "low"}
+{"idx": 654, "kind": "code", "project": "ClickHouse/ClickHouse", "c1": ["C3", "L", "C"], "c2": ["C8", "L", "C"], "c2_why": "toDayOfWeek monotonicity uses session zone, prunes parts", "c2_conf": "high"}
+{"idx": 655, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C8", "L", "C"], "c2_why": "monotonic check on wrong type misses Date-DateTime overflow", "c2_conf": "low"}
+{"idx": 657, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["other", "L", "C"], "c2_why": "wide int bare key column read as condition, prunes rows", "c2_conf": "low"}
+{"idx": 662, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "stale query condition cache marks skip row groups", "c2_conf": "low"}
+{"idx": 663, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["other", "L", "C"], "c2_why": "Enum rewritten to name before bloom hashing", "c2_conf": "high"}
+{"idx": 664, "kind": "incl", "project": "ClickHouse/ClickHouse", "c1": null, "c2": ["C2", "L", "C"], "c2_why": "bloom filter constant rebased Date as seconds, drops rows", "c2_conf": "low"}
+{"idx": 671, "kind": "incl", "project": "apache/parquet-java", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "vectored read fallback duplicates pages, misaligned row selection", "c2_conf": "low"}
+{"idx": 686, "kind": "incl", "project": "StarRocks/starrocks", "c1": null, "c2": ["plumbing", "L", "C"], "c2_why": "pushed predicate ignores delete vectors, stale rows", "c2_conf": "low"}
+{"idx": 691, "kind": "incl", "project": "SPARK", "c1": null, "c2": ["C7", "L", "C"], "c2_why": "partition value type inference changes values like 00", "c2_conf": "low"}
+{"idx": 694, "kind": "incl", "project": "SPARK", "c1": null, "c2": ["C6", "X", "C"], "c2_why": "missing min/max read as 0 by parquet-mr filter", "c2_conf": "high"}
+{"idx": 695, "kind": "incl", "project": "SPARK", "c1": null, "c2": ["plumbing", "X", "C"], "c2_why": "pushed filter uses wrong-case column name, no rows", "c2_conf": "high"}
+{"idx": 697, "kind": "incl", "project": "SPARK", "c1": null, "c2": ["plumbing", "M", "C"], "c2_why": "DPP on struct key prunes all partitions", "c2_conf": "high"}
+{"idx": 701, "kind": "incl", "project": "ORC", "c1": null, "c2": ["C5", "X", "C"], "c2_why": "missing hasNull read as false; IS NULL filters all rows", "c2_conf": "high"}
+{"idx": 702, "kind": "incl", "project": "PARQUET", "c1": null, "c2": ["other", "X", "P"], "c2_why": "wrong file_offset breaks row-group split filtering", "c2_conf": "high"}
+{"idx": 705, "kind": "code", "project": "IMPALA", "c1": ["C3", "X", "C"], "c2": ["C3", "L", "C"], "c2_why": "stats reader skips timestamp conversion in batch decode", "c2_conf": "high"}

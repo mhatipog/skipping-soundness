@@ -1,0 +1,658 @@
+\documentclass[sigconf, nonacm]{acmart}
+
+%%% VLDB block start %%%
+\usepackage{pvldb}
+%%% VLDB block end %%%
+
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{xspace}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.17}
+\newcommand{\eg}{e.g.,\xspace}
+\newcommand{\ie}{i.e.,\xspace}
+
+\renewcommand\vldbdoi{XX.XX/XXX.XX}
+\renewcommand\vldbpages{XXX-XXX}
+\renewcommand\vldbavailabilityurl{https://github.com/mhatipog/skipping-soundness}
+
+\begin{document}
+\title{Unsound by Composition: Data Skipping Bugs in the Open Lakehouse [Experiment, Analysis \& Benchmark]}
+
+\author{Metin Hatipogullari}
+\orcid{0000-0002-5474-0376}
+\affiliation{%
+  \institution{Vecture BV}
+  \city{Zottegem}
+  \country{Belgium}
+}
+\email{metin@vecture.be}
+
+\begin{abstract}
+A query engine can read every value in a file correctly and still lose rows when it uses another program's metadata to skip that file. We study how such failures propagate across open lakehouse systems. We separate the writer's obligation to summarize data conservatively from the reader's obligation to preserve matching rows, and identify seven points at which their interpretations can diverge. In a corpus of 364 reports from 28 projects, we classify 95 of 227 open-format cases as cross-project disagreements. Excluding the three projects with the most reports leaves a similar share (57 of 143). Cross-engine testing uncovered 17 new defects in eight projects, 12 of them wrong results. We then trace how far one defect travels. For a previously reported Iceberg partition overflow, five of six tested readers returned incorrect results, and Spark DELETE and UPDATE left matching rows unchanged. By contrast, a Delta statistics defect affected one of six readers. An audit of four specifications identifies gaps in the treatment of nested nulls, calendars and floating-point values. Six properties of metadata cover 47 of 50 writer-side reports. In historical replay, eight of eleven selected defects reproduced, and our checks detected all eight without executing a pruning query.
+\end{abstract}
+
+\maketitle
+
+\vldbtopmatter
+
+%==========================================================================
+\section{Introduction}
+
+Open table formats moved the summaries that drive data skipping out of the engine. A Parquet footer, an ORC stripe
+index, an Iceberg manifest or a Delta log entry is written by one program and read by many: Spark, Trino, DuckDB,
+DataFusion, Polars, ClickHouse and the format libraries themselves~\cite{armbrust2020delta,armbrust2021lakehouse}.
+Each reader decides on the strength of those summaries which files, row groups, pages and partitions it can leave unread.
+The decision is invisible: a skipped unit produces no error, no warning and no row.
+
+Consider a table partitioned by Iceberg's \texttt{truncate(10)} transform. Rounding $-2^{31}$ down to a multiple of ten gives $-2147483650$, outside the signed 32-bit range. Iceberg Java wraps the result to $2147483646$. A reader using that positive partition value to exclude files for \texttt{i < 0} discards the very row that should match. Five of six readers lose rows on this fixture. A Spark \texttt{DELETE} also leaves a matching row behind. Even a subsequent full scan now observes the wrong table state.
+
+The overflow was reported in 2024. What its issue history cannot tell us is which other systems trust the resulting value, or whether the error survives a write. We answer these questions by comparing two representations of the same rows within each reader and then comparing the effects across readers. A second example illustrates why the distinction matters. A delta-rs writer omits NaN from file bounds. Only one of six tested readers loses rows, yet that reader can also persist the error through an update.
+
+We make five contributions.
+\begin{itemize}
+  \item \textbf{A contract.} We organize the semantic assumptions behind skipping into seven clauses: float order, coarse value grids, the calendar,
+  sort order and encoding, nulls, exact versus missing values, and partition-value spelling. Each binds both the writer
+  of a summary and its reader (\S\ref{sec:contract}).
+  \item \textbf{A corpus.} We classify 364 reports from 28 projects filed between 2018 and September 2026. Of the open-format reports, 42\% involve different interpretations across projects. The share reaches 56\% among reports assigned to the seven clauses (\S\ref{sec:corpus}).
+  \item \textbf{Discovery and propagation.} Cross-engine testing uncovered 17 new defects in eight projects, 12 of them silent wrong results. We also trace the effects of a truncate overflow reported in 2024. One writer's metadata makes
+  up to five of six engines return wrong rows, and DML carries the error into the table (\S\ref{sec:bugs},
+  \S\ref{sec:reach}).
+  \item \textbf{The specifications.} Of 40 graded points in the Parquet, ORC, Iceberg and Delta specifications, 12
+  state the contract explicitly. Seven of our twelve wrong results trace directly to a gap in these texts (\S\ref{sec:spec}).
+  \item \textbf{A check.} Six properties apply to 47 of 50 open-format writer bugs. The implemented checks detect all eight defects that reproduce in eleven historical replays (\S\ref{sec:check}).
+\end{itemize}
+
+%==========================================================================
+\section{Background}
+\label{sec:background}
+
+\textbf{Summaries.} Parquet stores per column chunk and per page a minimum, a maximum, a null count and, since 2026, a NaN
+count, under a declared column order; optional Bloom filters answer membership. ORC records type-specific statistics per stripe and per
+row group, plus a \texttt{hasNull} flag. Iceberg stores per data file a record count, value, null and
+NaN counts and lower and upper bounds in its manifests, a partition tuple computed by a transform (identity, bucket,
+truncate, year, month, day, hour), and per manifest a summary of the partition values it covers. Delta stores per file
+\texttt{numRecords}, \texttt{nullCount}, \texttt{minValues} and \texttt{maxValues} as JSON in its log, and partition values
+as strings. Hive-style tables encode partition values in directory names.
+
+\textbf{Who writes and who reads.} Writers include parquet-java, Arrow C++ (pyarrow), arrow-rs (DataFusion, delta-rs,
+Comet), Polars, DuckDB, ORC Java and C++, Iceberg Java, pyiceberg with iceberg-rust, Trino, ClickHouse and Delta Spark.
+Most of these also read files the others wrote. A summary therefore crosses a project boundary whenever the reader is not
+the writer, which in a lakehouse is the normal case. Table~\ref{tab:rw} shows the combinations exercised in this study.
+
+\begin{table}[t]
+\caption{Writers (W) and readers (R) of each format in this study.}
+\label{tab:rw}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Engine or library & Parquet & ORC & Iceberg & Delta \\
+\midrule
+Spark (with Iceberg, Delta) & W R & W R & W R & W R \\
+Trino 484 & W R & W R & W R & R \\
+pyarrow (Arrow C++) & W R & W R & -- & -- \\
+DuckDB & W R & -- & R & R \\
+DataFusion, arrow-rs & W R & -- & -- & -- \\
+Polars & W R & -- & R & R \\
+delta-rs & W R & -- & -- & W R \\
+pyiceberg, iceberg-rust & W R & R & W R & -- \\
+ClickHouse (chDB) & R & R & R & R \\
+fastparquet & W & -- & -- & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Skipping decisions.} A reader skips unit $u$ when its summary $s(u)$ rules out every match for predicate $p$. Engines skip at five levels: partition, file, row group or
+stripe, page, and row selection inside a page. They also answer some queries from summaries alone (\texttt{COUNT},
+\texttt{MIN}, \texttt{MAX}), and they use the same machinery to choose which files a DELETE, UPDATE or MERGE rewrites.
+
+%==========================================================================
+\section{The Skipping Contract}
+\label{sec:contract}
+
+Let $R(u)$ be the rows in unit $u$. For a summary $s$, let $\gamma_w(s)$ and $\gamma_r(s)$ denote the sets of rows consistent with the metadata under the writer's and reader's interpretations. Missing information leaves the corresponding values unconstrained. For example, a missing maximum cannot by itself rule out any larger value.
+
+\textbf{Writer.} A conservative summary satisfies $R(u)\subseteq\gamma_w(s)$. Bounds enclose the values, present counts meet their declared precision, and partition values agree with the transform.
+
+\textbf{Reader.} Let $T_p$ denote rows for which predicate $p$ evaluates to true under the engine's semantics. The reader may skip only if $\gamma_r(s)\cap T_p=\varnothing$.
+
+\textbf{Composition.} A sufficient compatibility condition is $\gamma_w(s)\subseteq\gamma_r(s)$. The two inclusions then yield
+\[
+  \mathit{skip}(p,s)\ \Rightarrow\ R(u)\cap T_p=\varnothing .
+\]
+This condition allows a conservative reader to ignore a bound. It also exposes a failure that separate component tests can miss. If the writer excludes NaNs from finite bounds but the reader treats those bounds as exhaustive, a NaN row can belong to $\gamma_w(s)$ and fall outside $\gamma_r(s)$. A predicate that selects it distinguishes the two interpretations. Other defects, such as a wrapped partition value, can violate the writer obligation alone.
+
+The implication governs file selection for reads and mutations alike. Answering an aggregate directly requires enough information to determine that aggregate exactly. Dropping a residual filter requires exact selection of the true rows, including correct handling of SQL unknown.
+
+Both obligations refer to a meaning of the summary: which order a bound uses, whether NaN is a value, what counts as
+null under a null parent, which calendar a date lives in. We group these meanings into seven clauses (Table~\ref{tab:clauses}),
+derived from the bug families our testing exposed and checked against the corpus in \S\ref{sec:corpus}. Two further
+categories cover bugs outside the meaning of a summary: \emph{derived predicates} (C8), where a reader prunes through a
+function or cast it wrongly assumes to be monotone, and \emph{plumbing}, where the summary and its meaning are right but
+the pruning result is wired to the wrong rows or columns.
+
+\begin{table}[t]
+\caption{Clauses of the skipping contract, with examples from this paper.}
+\label{tab:clauses}
+\small
+\begin{tabular}{@{}p{0.17\linewidth}p{0.36\linewidth}p{0.37\linewidth}@{}}
+\toprule
+Clause & Question the summary must answer & Example \\
+\midrule
+C1 float & Is NaN a value? Is $-0.0=0.0$? & delta-rs leaves NaN out of bounds; Delta Spark skips NaN rows \\
+C2 grid & Literal or bound on a coarser grid & sub-millisecond literal floored on a millisecond column \\
+C3 calendar & Which calendar and time zone & a date in the 1582 gap pushed as 1582-10-15 \\
+C4 order & Which order compares bounds & ORC compares UTF-16 literals with UTF-8 bounds \\
+C5 nulls & Nulls under a null parent; three-valued logic & zero nulls recorded for a field of a null struct \\
+C6 exactness & Missing versus zero, exact versus bound & an empty file reported with exact min = max \\
+C7 spelling & Partition values and transforms & a partition directory spelled \texttt{01} misses \texttt{p = 1} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+%==========================================================================
+\section{Method}
+\label{sec:method}
+
+\textbf{Corpus.} We searched the issue trackers of 26 GitHub repositories and six ASF JIRA projects for reports created
+between 1 January 2018 and 30 September 2026, before our own first report. The search returned 18\,760 candidates.
+A keyword screen keeps a report when its text names both a wrong-answer symptom and a skipping mechanism, leaving 1\,386.
+We include reports with a fix, maintainer confirmation or an undisputed reproduction that links a skipping mechanism to a wrong result, incorrect table state or demonstrably false summary. For instance, a file with a maximum below an observed value violates the writer obligation even without a query that exploits it. We exclude scan corruption alone, crashes, performance regressions, optimizer rewrites across operators, pushdown to remote databases and estimates used only for costing. Reports are the unit of analysis. We deduplicate tracker mirrors, but distinct reports may share a root cause.
+
+We record the clause, the location of the summary (open format, runtime filter or native storage), and whether the defect arises when producing the summary or consuming it. The \emph{seam} identifies where interpretations diverge. We distinguish different projects, separately shipped modules of one project and errors local to a component. If a pruning failure is established but the evidence cannot locate the seam, we leave it unresolved.
+
+We coded the 1\,386 candidates in two passes blind to each other's labels. Adjudication applied the rules below and consulted issue discussions and linked fixes for disputed cases. Coding and adjudication were AI-assisted. The codebook was refined during screening. Table~\ref{tab:kappa} gives the agreement between the passes: inclusion over all candidates, the other decisions over reports included by both.
+
+\begin{table}[t]
+\caption{Agreement between the two coding passes before adjudication (Cohen's $\kappa$).}
+\label{tab:kappa}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Decision & First screen & Additional screen \\
+\midrule
+in scope & 0.71 (708) & 0.73 (678) \\
+\midrule
+jointly included ($n$) & 240 & 51 \\
+clause & 0.68 & 0.64 \\
+cross-project or not & 0.70 & 0.22 \\
+three-way seam & 0.58 & 0.31 \\
+side & 0.54 & 0.80 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The binary cross-project decision agreed on 210 of 240 and 30 of 51 jointly included cases, respectively. The second sample contains difficult writer cases where a wrong statistic may reflect either a calculation error or a different definition. We therefore quantify sensitivity to the decision rule in \S\ref{sec:corpus}. The search found all ten in-window cases we already knew. Five passed the first screen, which we then widened using the misses, and nine passed the expanded screen.
+
+\begin{table}[t]
+\caption{Corpus construction.}
+\label{tab:pipeline}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Stage & Reports \\
+\midrule
+Tracker search (26 GitHub repositories, 6 JIRA projects) & 18\,760 \\
+Keyword screen, first pattern & 708 \\
+Keyword screen, widened pattern (additional) & 678 \\
+In scope after double coding and adjudication & 364 \\
+\quad summaries in open formats & 227 \\
+\quad runtime filters & 25 \\
+\quad engine-native storage & 112 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Coding rules.} We require evidence of a semantic mismatch to assign a cross-project seam. This includes a producer departing from an external format convention, such as a date epoch, or a reader assigning a different meaning to an absent count. If a transform overflows within a writer, or a reader wraps a literal before passing it on, we code the error as local. A shared file alone does not establish a disagreement. We assign a wrong field mapping to plumbing and a failed range inference through a nonmonotone cast to C8.
+
+For example, delta-rs\#1670 interprets Arrow Date32 values as days since year one. The writer consequently publishes dates nearly two millennia too early. We code this as cross-project (C3). In contrast, the reader in duckdb-iceberg\#681 approximates the conversion between days and calendar partitions. We code that calculation as local (C7). The artifact links these decisions to their fixes.
+
+\textbf{Testing.} We varied writers, readers and predicates. Depending on the probe, the reference was a scan without pruning, expected rows computed in memory, or a second representation of the same logical input. We distinguish discrepancies already present in a full scan from those introduced by filtering. The writers were Spark 3.5 to 4.2 with Iceberg 1.4 to 1.12 and Delta 4.4, Trino 484, pyarrow 26,
+DuckDB 2.0, Polars 2.1, DataFusion 55, delta-rs 1.6, pyiceberg 0.12 and fastparquet; the readers were the same engines plus
+ClickHouse 26.11 through chDB. Generators draw from the extremes of each type (minimum and maximum integers, values next to
+zero, NaN, $\pm\infty$, $\pm 0.0$, dates around 1582-10-15 and the epoch, sub-unit timestamps, strings around surrogate
+code points and U+FFFF) and from layout extremes (empty files and row groups, all-null pages, nested nulls at every level,
+partition values with several spellings). Table~\ref{tab:oracles} links each finding to its discovery method.
+
+\begin{table}[t]
+\caption{Discovery methods and corresponding report identifiers.}
+\label{tab:oracles}
+\small
+\begin{tabular}{@{}p{0.55\linewidth}p{0.37\linewidth}@{}}
+\toprule
+Oracle & Bugs \\
+\midrule
+pruning on vs.\ off, same engine, per storage contract & G, S, TD, X1 \\
+same rows, different writers & A1, X2, W1, C2, Z1 \\
+metamorphic queries over partitioned files & N1, N2, SQ \\
+skipping model of the contract clauses & DN, DZ \\
+nested nulls across writers and readers & IN, ON \\
+stateful DML sequences, table vs.\ model & NP \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Reach.} For selected defects we compare each reader against itself on a pair of tables. The truncate control removes partitioning. The Delta control disables column statistics. The nested-null control changes the file format from ORC to Parquet. The Arrow ORC control changes the writer. We compare query results, then apply identical mutations to fresh copies and compare the resulting tables by full scan. This design holds the engine's SQL semantics fixed. Full scans and inspection of the stored summaries separate a wrong summary from other differences between the two layouts.
+
+\textbf{Specifications.} We graded the Parquet format, ORC v1, Iceberg and Delta protocol texts at pinned commits as
+explicit, ambiguous or silent on eleven questions derived from the seven clauses. A question is explicit when the text determines the behavior at issue, ambiguous when it leaves competing interpretations or an undefined edge case, and silent when it gives no rule. We exclude inapplicable pairs. The artifact records the pinned texts and the evidence for each grade.
+
+%==========================================================================
+\section{What the Corpus Shows}
+\label{sec:corpus}
+
+\begin{table}[t]
+\caption{Skipping bugs by where the summary lives, and the share that are disagreements between projects.}
+\label{tab:seam}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Summaries in & Bugs & Cross-project \\
+\midrule
+Open file and table formats & 227 & 95 (42\%) \\
+\quad contract clauses C1--C7 only & 153 & 85 (56\%) \\
+\quad excluding reports labelled \texttt{ai\_*} & 216 & 88 (41\%) \\
+\quad filed before 2026 & 115 & 41 (36\%) \\
+Runtime filters & 25 & 5 (20\%) \\
+Engine-native storage & 112 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Cross-project failures occur across the ecosystem.} We classified 95 of 227 open-format reports (41.9\%) as cross-project, spanning 23 of the 28 projects. Another 21 involve separately shipped modules, 109 are local and two have an unresolved seam. Both unresolved cases remain in the denominator. Assigning both to the cross-project group would raise the share to 97/227 (42.7\%). Restricting the analysis to C1--C7 gives 85/153 (55.6\%). Table~\ref{tab:seam} also separates runtime filters and native storage. In native storage the same project controls both sides by construction.
+
+\textbf{Robustness to project mix and selection.} Removing each project in turn yields shares between 76/194 (39.2\%, omitting ClickHouse) and 92/215 (42.8\%, omitting Hudi). Removing ClickHouse, DataFusion and Iceberg together leaves 57/143 (39.9\%). The first screen contributes 71/173 (41.0\%) and the additional screen 24/54 (44.4\%). Restricting the analysis to reports included by both passes yields 84/187 (44.9\%). We also set aside twelve cases flagged for evidence primarily at the summary level. That gives 88/215 (40.9\%).
+
+\textbf{Sensitivity to classification.} Table~\ref{tab:formats} holds the same 227 reports fixed. A pass that excluded a report contributes no positive vote. Requiring both passes to assign a cross-project seam gives 64 cases. Accepting either pass gives 124. Adjudication places 95 between them.
+
+\textbf{Which meanings diverge?} Table~\ref{tab:clause-seam} shows that 26 of 34 order and encoding reports, 12 of 17 float reports and 15 of 22 exactness reports involve different projects. By contrast, 16 of 31 partition reports are local. The same hazards also arise within native storage, where derived predicates account for 30 of 112 reports.
+
+\begin{table}[t]
+\caption{Open-format skipping bugs by clause, with the cross-project share, and the same clauses in engine-native storage.}
+\label{tab:clause-seam}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Clause & Open & Cross-project & Native \\
+\midrule
+C1 float & 17 & 12 & 12 \\
+C2 grid & 16 & 5 & 7 \\
+C3 calendar & 12 & 6 & 3 \\
+C4 order and encoding & 34 & 26 & 9 \\
+C5 nulls & 21 & 8 & 10 \\
+C6 exactness & 22 & 15 & 7 \\
+C7 spelling and transforms & 31 & 13 & 3 \\
+C8 derived predicates & 11 & 0 & 30 \\
+plumbing & 40 & 5 & 8 \\
+other & 23 & 5 & 23 \\
+\midrule
+Total & 227 & 95 & 112 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\definecolor{bar0}{HTML}{006B83}
+\definecolor{bar1}{HTML}{E9AD42}
+\definecolor{bar2}{HTML}{A8B5C5}
+\definecolor{bar3}{HTML}{943F63}
+\begin{tikzpicture}
+\begin{axis}[xbar stacked, width=\linewidth, height=6.4cm, bar width=7pt, xmin=0, xmax=42,
+  symbolic y coords={other,plumbing,C8 derived,C7 spelling,C6 exactness,C5 nulls,C4 order,C3 calendar,C2 grid,C1 float},
+  ytick=data, yticklabel style={font=\footnotesize}, xticklabel style={font=\footnotesize},
+  xlabel={open-format skipping bugs}, xlabel style={font=\footnotesize},
+  legend style={font=\footnotesize, at={(0.38,1.04)}, anchor=south, legend columns=2, draw=none, column sep=2pt}, legend cell align=left]
+\addplot[fill=bar0,draw=black!60] coordinates {(12,C1 float) (5,C2 grid) (6,C3 calendar) (26,C4 order) (8,C5 nulls) (15,C6 exactness) (13,C7 spelling) (0,C8 derived) (5,plumbing) (5,other)};
+\addplot[fill=bar1,draw=black!60] coordinates {(1,C1 float) (3,C2 grid) (2,C3 calendar) (3,C4 order) (1,C5 nulls) (2,C6 exactness) (2,C7 spelling) (0,C8 derived) (5,plumbing) (2,other)};
+\addplot[fill=bar2,draw=black!60] coordinates {(4,C1 float) (8,C2 grid) (4,C3 calendar) (5,C4 order) (12,C5 nulls) (5,C6 exactness) (16,C7 spelling) (11,C8 derived) (30,plumbing) (14,other)};
+\addplot[fill=bar3,draw=black!60] coordinates {(0,C1 float) (0,C2 grid) (0,C3 calendar) (0,C4 order) (0,C5 nulls) (0,C6 exactness) (0,C7 spelling) (0,C8 derived) (0,plumbing) (2,other)};
+\legend{cross-project,cross-module,local,unresolved}
+\end{axis}
+\end{tikzpicture}
+\caption{Open-format reports by clause and seam. All eleven derived-predicate failures are local. Two reports in the other category have unresolved seams.}
+\Description{Stacked counts for ten categories. Order and encoding leads cross-project cases with 26. Plumbing leads local cases with 30.}
+\label{fig:seam}
+\end{figure}
+
+\begin{table*}[t]
+\caption{One cross-project bug per clause from the corpus.}
+\label{tab:examples}
+\small
+\begin{tabular}{@{}llp{0.55\linewidth}l@{}}
+\toprule
+Clause & Report & Summary as reported & Side \\
+\midrule
+C1 & apache/iceberg\#6516 (2023) & Parquet row-group filter treats undefined min/max of NaN-bearing chunks as all-null and drops rows & reader \\
+C2 & delta-io/delta\#7444 (2026) & UniForm writes Iceberg timestamp upper bounds below the true maximum & writer \\
+C3 & IMPALA-7559 (2018) & Parquet statistics filtering ignores the legacy Hive UTC conversion of timestamps & reader \\
+C4 & apache/datafusion\#22994 (2026) & Bloom-filter pruning probes FIXED\_LEN\_BYTE\_ARRAY decimals with the wrong byte width & reader \\
+C5 & apache/parquet-java\#3457 (2026) & a column index with \texttt{null\_pages=true} and \texttt{null\_counts=0} causes silent data loss & reader \\
+C6 & apache/iceberg\#17558 (2026) & Iceberg adds a missing Parquet \texttt{null\_count} into its metrics as a count & writer \\
+C7 & ClickHouse\#119579 (2026) & Iceberg day/month/year/hour transforms computed off-spec for pre-epoch values & reader \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Figure~\ref{fig:seam} and Table~\ref{tab:examples} show what the clauses look like in practice. The examples distinguish a mismatch in the representation of a bound from an incorrect inference about missing information.
+
+\begin{table}[t]
+\caption{Cross-project classifications on a fixed set of 227 open-format reports.}
+\label{tab:formats}
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Classification rule & Reports & Share \\
+\midrule
+Both passes & 64 & 28.2\% \\
+First pass & 101 & 44.5\% \\
+Second pass & 87 & 38.3\% \\
+Either pass & 124 & 54.6\% \\
+\midrule
+Adjudicated & 95 & 41.9\% \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Project and year.} ClickHouse accounts for 33 open-format reports, DataFusion 30 and Iceberg 21. The cross-project share is 25/72 (34.7\%) before 2024 and 70/155 (45.2\%) thereafter. The yearly shares fluctuate from 10/21 in 2024 to 6/22 in 2025 and 54/112 through September 2026.
+
+\textbf{Writers and readers.} Writers account for 50 of 227 open-format reports. Cross-project cases make up 29/50 (58.0\%) of writer reports and 66/177 (37.3\%) of reader reports. One writer can affect several readers, a possibility we measure directly in \S\ref{sec:reach}.
+
+\textbf{Report status.} The closing snapshot records 139 GitHub reports marked completed and 30 JIRA reports marked fixed. Another 14 were closed with other resolutions and 44 remained open. Among the cross-project reports, 25/95 were open, compared with 19/132 of the remaining reports. Among 2026 reports the figures were 18/54 and 14/58. Median times to closure among closed reports were 13 and 10 days, respectively. 
+
+\section{New Defects from Cross-Engine Testing}
+\label{sec:bugs}
+
+Table~\ref{tab:bugs} lists the 17 new defects, found in eight projects. Twelve produce wrong results and five fail on valid input. Four fixes were merged and eleven proposed fixes were open on 20 December 2026. DZ was reproduced by a second contributor, and A1 is reported. The artifact links each identifier to its upstream report. The previously reported Iceberg overflow is separate from these 17.
+
+\begin{table*}[t]
+\caption{New defects. Status as of 20 December 2026. W: wrong result; F: failure on valid input.}
+\label{tab:bugs}
+\small
+\begin{tabular}{@{}llllll@{}}
+\toprule
+Id & Project & Clause & Defect & Effect & Status \\
+\midrule
+IN & Iceberg Java & C5 & ORC metrics count no nulls for a field of a null struct & W, incl.\ DML & open PR \\
+ON & Apache ORC & C5 & search argument \texttt{IS NULL} skips row groups where the parent struct is null & W & open PR \\
+A1 & Arrow C++ & C5 & ORC writer shifts child values of a struct under a struct & W (data) & reported \\
+NP & Iceberg Spark & C5 & fully pushed \texttt{<>} under OR/NOT returns rows of the NULL partition & W & open PR \\
+G & Spark & C3 & DATE/TIMESTAMP literal in the 1582 gap pushed as a different value & W, incl.\ DML & open PR \\
+Z1 & Spark & C2 & sub-millisecond literal floored on a millisecond Parquet column & W & open PR \\
+S & Apache ORC & C4 & string literals compared in UTF-16 against UTF-8 bounds & W & open PR \\
+DN & delta-rs & C1 & float statistics leave NaN out; Delta Spark skips NaN rows & W, incl.\ DML & merged \\
+DZ & delta-rs & C1/C7 & float partition filters use total order for $-0.0$ and $0.0$ & W, incl.\ DML & confirmed \\
+X1 & DataFusion & C7 & partition prefix listed only in the literal's display spelling & W & open PR \\
+X2 & DataFusion & C6 & a 0-row file reported with exact min = max of its partition & W & open PR \\
+SQ & Spark & -- & wrong rows when projecting subqueries over sorted LIMIT/OFFSET & W & open PR \\
+TD & Trino & -- & DELTA\_BINARY\_PACKED TINYINT/SMALLINT fails with byte overflow & F & merged \\
+C2 & Trino & C6 & all-null column-index pages without null counts fail & F & merged \\
+W1 & arrow-rs & -- & 0-row fastparquet files fail to decode (regression) & F & merged \\
+N1 & Spark & -- & dynamic partition pruning through UNION fails & F & open PR \\
+N2 & Spark & -- & zero distinct values make filter estimation fail & F & open PR \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+\textbf{Two ways to lose a nested null (IN, ON).} When a parent struct is null, its child has no physical entry, but projecting the child gives SQL NULL. Iceberg's ORC metrics can report zero child nulls (IN). The ORC search argument can independently skip a row group when the child stream itself has no nulls (ON). Disabling file pruning alone can therefore leave a second path to the same error. A1 is a distinct encoding defect. Its shifted values are visible even in a full scan.
+
+\textbf{A literal that changes on the way down (G).} Spark's proleptic Gregorian dates include 1582-10-05 to 1582-10-14;
+\texttt{java.sql.Date}'s hybrid calendar does not. Spark converts a pushed literal through \texttt{java.sql.Date}, so
+\texttt{d > DATE'1582-10-10'} reaches the Parquet reader as \texttt{GreaterThan(d, 1582-10-15)} and skips the row group
+holding 1582-10-15. Equality on a gap date fails outright when the file itself holds the date, as files from pyarrow,
+delta-rs or Spark in its corrected mode do. Through a Delta table the same pushdown makes \texttt{DELETE} keep the row and
+\texttt{UPDATE} skip it. No specification in Table~\ref{tab:spec} says which calendar a date uses.
+
+\textbf{Two orders for one string (S).} ORC writes string bounds in UTF-8 byte order; its search argument compares the
+literal with Java's \texttt{String.compareTo}, which orders UTF-16 code units. The two orders disagree exactly when a
+supplementary character meets a character between U+E000 and U+FFFF: in UTF-8, U+1F600 sorts after U+FFFF; in UTF-16 its
+high surrogate sorts before it. A UTF-16 comparison can therefore exclude a group whose UTF-8 upper bound exceeds the literal. The ORC specification does not state the order of string bounds.
+
+\textbf{A bound that leaves out NaN (DN).} delta-rs records a minimum and a maximum of 998.0 for a file holding 998.0 and NaN, following Parquet's rule that bounds exclude NaN. Delta Spark orders NaN above every number
+and so treats \texttt{d > 998.0} as unsatisfiable for the file. Each project follows a defensible rule; the Delta protocol
+states neither.
+
+\textbf{A filter that forgets NULL (NP).} On an Iceberg table partitioned by \texttt{region}, Spark pushes
+\texttt{region <> 'eu' OR region <> 'us'} fully into partition pruning and drops the residual filter. Iceberg's evaluator
+treats \texttt{notEqual} as two-valued, so the NULL partition passes, and \texttt{SELECT} returns rows whose region is
+NULL, for which SQL evaluates the predicate to unknown. The same mechanism makes \texttt{DELETE} remove them (iceberg\#18605).
+
+\textbf{Propagation of previously reported defects.} Iceberg's integer \texttt{truncate} transform overflows near the minimum integer, and its hour
+transform overflows for distant dates. Both were reported in 2024 (iceberg\#9767, iceberg\#9713), labelled as bugs and closed
+as stale. Both still return wrong results on Iceberg~1.12.0, and \S\ref{sec:reach} shows how far the first one travels.
+
+%==========================================================================
+\section{Reach Across Engines and Into Tables}
+\label{sec:reach}
+
+\begin{table*}[t]
+\caption{Reach of writer defects. Each cell: predicates whose rows differ between the defective table and a control
+holding the same rows, out of the predicates run. --: not run, or the engine cannot read the format. Last column: DML statements that
+leave a different table.}
+\label{tab:reach}
+\small
+\footnotesize
+\begin{tabular}{@{}p{0.27\linewidth}ccccccp{0.2\linewidth}@{}}
+\toprule
+Defect (writer) & Spark & Trino & pyiceberg & DuckDB & ClickHouse & Polars & DML leaving a wrong table \\
+\midrule
+truncate overflow (Iceberg Java) & 9/12 & 9/12 & 8/12 & 9/12 & 5/12 & 0/12 & Spark DELETE, UPDATE \\
+truncate overflow (pyiceberg-core) & -- & 9/12 & 8/12 & 9/12 & 5/12 & 0/12 & pyiceberg DELETE \\
+nested null counts, IN+ON (Iceberg Java, ORC) & 4/7 & 3/7 & 4/6 & -- & 4/7 & -- & Spark DELETE, UPDATE, MERGE; Trino DELETE, UPDATE \\
+\midrule
+ & Spark ORC & Trino Hive & pyarrow & & ClickHouse & & \\
+struct under struct, A1 (Arrow C++ ORC writer) & 4/8 & 5/8 & full scan & & full scan & & -- \\
+\midrule
+ & Delta Spark & Trino & delta-rs & DuckDB & ClickHouse & Polars & \\
+NaN-free float bounds, DN (delta-rs) & 6/10 & 0/10 & 0/10 & 0/10 & 0/10 & 0/10 & Delta Spark DELETE, UPDATE \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:reach} measures how far one writer defect travels. The overflowing truncate value makes Spark, pyiceberg,
+DuckDB, ClickHouse and Trino return wrong rows; Polars is the only reader that does not prune on it. Trino computes the
+same transform without wrapping and refuses to write the row, so three implementations of one transform give three
+behaviours. The nested-null defect affects all four readers with paired results, including ClickHouse, which shares no
+code with the Java stack. The ORC struct defect corrupts the values themselves: the tested decoders return shifted values
+in a full scan, and filters on the child field return no rows where they should return two. NaN-free bounds from
+delta-rs mislead Delta Spark on six of ten predicates; the five other readers return the same rows on both tables.
+
+\textbf{Mutation outcomes.} On the nested-null fixture Spark and Trino both miss matching rows in \texttt{DELETE} and \texttt{UPDATE}. Spark also misses matches in \texttt{MERGE}. The calendar-gap literal (G) affects mutations through Delta. An engine that later reads every file correctly still sees the state left behind by the earlier mutation.
+
+\textbf{What reach measures.} The truncate and NaN experiments each involve six readers, but their affected sets differ sharply. For truncate, five readers diverge on at least one predicate. For NaN, Delta Spark alone diverges, on six of ten predicates. The within-reader control avoids comparing one engine's NaN semantics directly with another's. A zero numerator in Table~\ref{tab:reach} means agreement on the tested predicates.
+
+\section{What the Specifications Say}
+\label{sec:spec}
+
+\begin{table*}[t]
+\caption{The skipping contract in four specifications. E: explicit; A: ambiguous or underdetermined; S: silent;
+n/a: not applicable. Hive-style directory layouts have no specification.}
+\label{tab:spec}
+\small
+\begin{tabular}{@{}llcccc@{}}
+\toprule
+Clause & Question & Parquet & ORC & Iceberg & Delta \\
+\midrule
+C1 & NaN in bounds & E (since May 2026) & S & E & S \\
+C1 & signed zero in bounds, equality and partition values & E (since May 2026) & S & A & S \\
+C2 & precision of bounds; transforms at the type's extremes & E & A & A (truncate can exceed the type) & S \\
+C3 & calendar of dates and timestamps & S & S & S & S \\
+C3 & time zone of statistics and partition values & E & E & E & A \\
+C4 & sort order per type & E & S & A & S \\
+C4 & truncated bounds & E & S & E & A \\
+C5 & null counts under a null parent & A & A & A & A \\
+C5 & NULL partitions under negated predicates & n/a & n/a & A & S \\
+C6 & missing versus zero; exact versus bound & E & S & E & A \\
+C7 & partition values at the type's extremes & n/a & n/a & A & A \\
+\bottomrule
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:spec} grades each specification on the questions the contract raises. Of 40 graded points, 12 are
+explicit, 14 ambiguous and 14 silent. No question is answered explicitly by all four specifications. None of them states
+which calendar a date uses. All four define a null count as the number of null values in a column without saying how a
+field under a null parent counts. At the minimum integer, Iceberg's truncate formula can produce a mathematical result outside the declared type. Wrapping is an implementation choice.
+
+The null-count definitions show how little room the texts leave for a reader to settle a question. Parquet: ``Count of
+null values in the column.'' ORC: the writer records ``if there are any null values within the row group''. Iceberg:
+``number of null values in the column''. Delta: ``The number of null values for this column.'' A field of a struct that
+is itself null has no value of its own in any of these formats; whether it counts as null is left to each implementation,
+which matters both to file metrics and to row-group filtering.
+
+\textbf{Linking failures to specification questions.} Table~\ref{tab:links} accounts for all twelve wrong results. Seven link directly to a graded question. For example, IN and ON concern different levels of pruning, but both must reconcile physical absence with logical nullness. The other five arise outside the four texts. An encoding error may change the decoded rows, and a query rewrite may lose rows without reading a file summary at all. Each gap identifies a conformance test to write.
+
+\begin{table}[t]
+\caption{Scope of the audit for the twelve wrong results. A and S use the grades in Table~\ref{tab:spec}.}
+\label{tab:links}
+\small
+\begin{tabular}{@{}lp{0.68\linewidth}@{}}
+\toprule
+Report & Applicable question or scope limit \\
+\midrule
+IN, ON & Iceberg and ORC C5 (A). Does a null ancestor count toward the child null count? \\
+NP & Iceberg C5 (A). How does negation treat a null partition after pushdown? \\
+G & Parquet C3 (S). Which calendar governs the interpretation of a date? \\
+S & ORC C4 (S). Which order applies to string bounds? \\
+DN, DZ & Delta C1 (S). How do bounds handle NaN and partition comparisons handle signed zero? \\
+\midrule
+A1 & Physical encoding of nested values. \\
+X1, X2 & Directory lookup and inferred partition statistics outside the four texts. \\
+Z1 & Translation of a predicate literal to a coarser grid, beyond the stored bound's precision. \\
+SQ & Query planning for a projected subquery. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Changes to Parquet.} The Parquet format allowed truncated row-group bounds in October 2023, stated
+in August 2024 that readers must distinguish a missing null count from zero, and defined NaN and signed-zero handling in
+May 2026. Each change closes a cell of Table~\ref{tab:spec} for new files and new readers, and each followed years of
+divergent implementations whose files remain in tables today.
+
+\textbf{Compatibility across versions.} A new rule cannot change an existing file. For example, a reader encountering a legacy float bound needs evidence about the writer's NaN convention before it can safely use that bound to exclude NaN rows. A conservative fallback is to keep the unit when that evidence is absent.
+
+\section{Checking Summaries Against Their Data}
+\label{sec:check}
+
+We define six properties of a summary against the data it
+summarizes: bounds enclose the values in the declared order under the applicable NaN convention (P1); null, NaN, value and record counts
+are exact, with a null ancestor counting as null (P2); partition values equal the specified transform of every row,
+computed with exact integer arithmetic (P3); Bloom filters have no false negatives (P4); aggregated summaries, such as
+manifest-list partition summaries and statistics a writer returns to its caller, enclose what they aggregate (P5); and
+exactness or tightness flags hold (P6). Our implementation decodes Parquet footers, column indexes and Bloom filters with
+an independent Thrift reader, Iceberg manifests and Delta
+logs, and compares them with the file's decoded rows. For the Parquet probe, PyArrow and DuckDB decode the data for comparison. Their agreement guards against decoder-specific errors. The Iceberg replay recomputes partition transforms from decoded file rows with unbounded integers. It reports an out-of-range mathematical result instead of wrapping it. These tests require access to row values and metadata but no query that triggers the defective pruning path.
+
+\textbf{Coverage.} We map 47 of 50 open-format writer reports to a property. Of these, 16 concern formats outside the current implementation, 20 have an applicable implementation, and 11 more enter historical replay. The 94\% describes the scope of the properties; replay measures detection on historical releases. The
+remaining three are a wrong column-chunk offset, dropped delete files and a reader-library API, none of which summarizes
+values. P1 covers 25 bugs, P3 7, P2 and P5 6 each, P6 2 and P4 1.
+
+\textbf{Historical replay.} We selected eleven reports with installable historical writers, four in Polars, one each in pyarrow, delta-rs and DuckDB, and four
+in Iceberg Java through Spark. We ran the checks on historical versions, including two Iceberg releases for comparison. Eight reproduce on the tested releases, and the check flags all eight (Table~\ref{tab:replay}). A fixed generic table of
+edge values, the same for every writer, catches four on its own; the other four need a type or layout the table lacks,
+an Int128 column, chunked dictionaries or a wide decimal range in one row group. The generic input also exposed a historical defect: Polars 0.20 to 1.44 leaves $+\infty$ out of the float maximum, so \texttt{x > 5000} can skip rows
+holding infinity. Polars 2.1 writes the bound correctly.
+
+\begin{table}[t]
+\caption{Historical replay of the check. G: flagged with the generic edge table; R: flagged with the report's data.}
+\label{tab:replay}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+Bug & Release & G & R \\
+\midrule
+polars\#7842 integer max & Polars 0.16.16 & -- & yes \\
+polars\#15323 UInt64 order & Polars 0.20.31 & yes & yes \\
+polars\#25965 Int128 order & Polars 1.36.1 & no & yes \\
+polars\#29347 decimal order & Polars 1.44.2 & no & yes \\
+arrow\#15042 dictionary chunks & pyarrow 10.0.1 & no & yes \\
+iceberg\#9767 truncate underflow & Iceberg 1.4.3, 1.12.0 & yes & -- \\
+iceberg\#9713 hour overflow & Iceberg 1.4.3, 1.12.0 & yes & -- \\
+iceberg\#18111 truncate width & Iceberg 1.4.3, 1.12.0 & yes & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three bugs do not reproduce on the release we could install: the DuckDB summary returned from \texttt{COPY} is correct
+on 1.5.5, the Python binding of delta-rs 0.11.0 writes dates correctly, and Spark's Iceberg writer counts nested nulls
+correctly where the report concerns Iceberg's generic Java writers.
+
+\begin{table}[t]
+\caption{Extremes a writer's summaries should be checked against. Each row is a trigger for at least one bug in this paper
+or the corpus.}
+\label{tab:extremes}
+\small
+\begin{tabular}{@{}p{0.27\linewidth}p{0.65\linewidth}@{}}
+\toprule
+Domain & Values and layouts \\
+\midrule
+integers & minimum, minimum $+1$, $-1$, $0$, $1$, maximum; unsigned values above the signed maximum; 128-bit \\
+decimals & full precision at both signs; scale changes; byte-array and fixed-length encodings \\
+floats & NaN only, NaN with numbers, $\pm 0.0$, $\pm\infty$, subnormals \\
+dates and times & 0001-01-01, 1582-10-04/05/15, the epoch $\pm 1$ unit, 9999-12-31, sub-unit fractions, non-UTC writers \\
+strings and binary & empty, U+FFFF and supplementary characters, long common prefixes, values past the truncation length \\
+nulls & all-null pages and row groups, nulls only through a null parent, nulls at every nesting level \\
+layout & empty files and row groups, one value per row group, chunked dictionaries, partition values with several spellings \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+One writer can expose several readers to the same invalid metadata. The replay separates two practical requirements for preventing this. A checker must recognize the violation, and the generator must produce the layout that triggers it. The generic table triggered four of the eight reproduced failures. Targeted inputs account for the other four. The checks are also quiet on sound writers: on current releases of pyarrow, DuckDB, Polars, DataFusion and fastparquet, 8\,112 checks on files with up to 23 columns of edge values raised no violation.
+
+\section{Discussion}
+\label{sec:discussion}
+
+\textbf{Which boundary should a test exercise?} Consider a reader that returns the expected rows with its own writer. If both implementations use the same interpretation of null counts, the test may pass even when another writer exposes an error. A useful test matrix fixes the logical input, varies who writes it, and compares each reader against its own full scan. A second comparison against the input catches value corruption that survives both scans. A final full scan after mutation reveals whether a selection error changed the durable state. The three comparisons distinguish A1, IN/ON and the effects of DML.
+
+\textbf{For specification authors.} We recommend that specifications state the proleptic Gregorian
+calendar for dates and timestamps in data, statistics and partition values, define null counts under null parents, and document NaN and signed-zero conventions. ORC should specify a string order. Iceberg should define out-of-range transforms and the semantics of negated predicates when a residual is dropped. Delta should specify canonical spellings for numeric, decimal and timestamp partitions.
+
+\textbf{For engine builders.} A reader that trusts a foreign summary is betting on the writer's reading of the
+specification. Parquet readers already gate trust on the writer's \texttt{created\_by} for one historical defect, ignoring
+binary statistics from writers known to compute them in signed order. The same mechanism, applied per clause, gives a
+reader a precise policy: keep pruning on summaries whose clause the writer is known to honour, and treat the rest as
+absent. A summary treated as absent costs a read, never a row. Readers can also refuse the summaries that are
+self-evidently unsound, a minimum above the maximum, a bound that is NaN, a null count above the value count, which several
+corpus bugs would have tripped.
+
+\textbf{For table formats.} Iceberg manifest lists summarize partition values across files. Aggregation introduces an additional opportunity to narrow a bound incorrectly. Checking such bounds against child summaries can use metadata alone. Checking a file bound against all underlying values requires a scan or an independent computation during writing.  Writer test suites provide a place to exercise the properties without adding read traffic to production commits.
+
+\textbf{For testing.} Where a reader relies on an undocumented writer convention, test the same row set with and without that summary. Also vary the layout. A test containing null children but no null parents cannot expose the difference between physical and logical counts.
+
+\textbf{Threats to validity.} The corpus samples reported failures, so it reflects reporting activity rather than deployment frequency. Of 364 reports, 235 were filed in 2026, including 48 ClickHouse reports carrying \texttt{ai\_*} labels. Excluding the eleven of these that concern open formats gives 88/216 (41\%). Table~\ref{tab:formats} bounds the effect of disputed labels, and the released labels, evidence links and codebook support re-analysis. Specification grades are judgments about the pinned texts.
+
+\section{Related Work}
+\label{sec:related}
+
+\textbf{Data skipping and open formats.} Small materialized aggregates~\cite{moerkotte1998sma} introduced per-block
+summaries for skipping; later work tuned block layout~\cite{sun2014skipping} and made summaries
+extensible~\cite{tashma2020skipping}. Delta Lake and the lakehouse architecture put these summaries in an open metadata
+layer~\cite{armbrust2020delta,armbrust2021lakehouse}, and Zeng et al.\ evaluate the formats' statistics for
+performance~\cite{zeng2023columnar}. Our complementary question is which rows can disappear when a different implementation consumes the same statistics.
+
+\textbf{Differential testing and mutations.} Slutz compares results across SQL implementations~\cite{slutz1998}. Pivoted query synthesis, NoREC and ternary logic partitioning construct references from rows, alternative plans and query partitions~\cite{rigger2020pqs,rigger2020norec,rigger2020tlp}. SparkFuzz studies correctness regressions~\cite{ghit2020sparkfuzz}, and Jiang et al.\ extend differential testing to emerging systems~\cite{jiang2025emerging}. Differential Query Execution compares the rows affected by SELECT, UPDATE and DELETE with equivalent predicates~\cite{song2023}. A shared pruning error can cause all three operations to miss the same row. We hold the operation and engine fixed while changing the stored representation, then inspect the resulting table. This gives a reference even when the operations agree with each other.
+
+\textbf{Testing physical formats.} Apache Parquet maintains sample files and reproductions of malformed data~\cite{parquettesting}. FuzzBerg mutates Iceberg metadata and Parquet inputs to exercise reader behavior~\cite{sen2025}. We start with logical rows and ask what a writer actually emits for them. Even when readers agree on the decoded values, comparing their pruning decisions against controls can reveal a defect. The writer check addresses the complementary case where no available reader happens to exploit an invalid bound.
+
+\textbf{Failures between systems.} Cross-system interaction failures cause a fifth of studied cloud
+incidents~\cite{tang2023csi}; upgrade failures often come from incompatible persistent data formats between versions of one
+system~\cite{zhang2021upgrade,han2026upfuzz}; bugs whose root cause sits upstream are common in software
+ecosystems~\cite{ma2017crossproject}. Our propagation experiments follow a persisted summary across concurrent implementations of a shared format and into subsequent mutations.
+
+\textbf{Specification ambiguity.} Parsers that read one input differently are a known security
+hazard~\cite{bangert2014nail,menon2023langsec,seriot2016json}. Skipping summaries are a quieter case: the bytes are
+parsed identically, but the meaning of a derived value is not.
+
+%==========================================================================
+\section{Conclusion}
+
+We classified 95 of 227 open-format reports as disagreements between projects. That share stays near two in five when we remove the three most represented projects together. The paired experiments show why a defect count alone cannot describe impact. A single overflow affected five of six readers, while a NaN bound affected one of six. Both could change the result of a mutation. Testing a writer against its own rows and a reader against alternate representations of those rows exposes different parts of the failure. Publishing these tests alongside format rules would give implementers concrete examples of the behavior required at the boundary.
+
+\begin{acks}
+Generative AI tools assisted with software development, data analysis and manuscript preparation. The author takes full
+responsibility for the content.
+\end{acks}
+
+\bibliographystyle{ACM-Reference-Format}
+\bibliography{refs}
+
+\end{document}

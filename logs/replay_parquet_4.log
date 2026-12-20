@@ -1,0 +1,11 @@
+# started 2026-12-13T07:51:28Z
+table delta-rs#1670 replaying deltalake 0.11.0 released 2023-09-26 fix 2023-09-27
+table delta-rs#1670 generic writer WROTE {"dropped": ["f16", "ts_ns", "ts_ms"]}
+SETUP_FAIL delta-rs#1670 generic write: terminate called without an active exception
+table delta-rs#1670 targeted writer WROTE {"dropped": []}
+table delta-rs#1670/targeted/file0 created_by parquet-cpp-arrow version 12.0.0 row_groups 1 cols 2
+table delta-rs#1670/targeted/file0 coverage {'exact_flags': 0, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+SUMMARY replay delta-rs#1670 deltalake 0.11.0 write-fail clean
+SUMMARY checks 15 wrong 0 errors 0 setup_fail 1
+SUMMARY setup_fail delta-rs#1670 generic write: terminate called without an active exception
+done

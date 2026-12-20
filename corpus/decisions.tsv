@@ -1,0 +1,56 @@
+id	decision	support	reason
+gh:ClickHouse/ClickHouse#116570	LC7C		Same ClickHouse codebase reads a legacy unannotated timestamp partition at the wrong scale. A version change alone does not establish a separate module.
+gh:apache/arrow#15042	LotherP		First-chunk omission is incomplete aggregation, not an ordering convention.
+gh:duckdb/duckdb-iceberg#681	LC7C	https://github.com/duckdb/duckdb-iceberg/pull/700	The reporter confirmed that replacing approximate date conversion fixed the partition pruning error.
+jira:PARQUET-1217	XC6C	https://github.com/apache/parquet-java/pull/465	Parquet permits absent counts. The reader substituted a known zero.
+gh:apache/arrow#21645	XC4P		Inverted unsigned statistics survive a round trip. Retain the unsigned ordering tag.
+jira:IMPALA-8110	LC8C		Narrowing an integer wraps its value and invalidates pruning through a cast.
+gh:apache/arrow-rs#2046	LC5P		The caller-supplied count is added to a second count. Local arithmetic.
+gh:ClickHouse/ClickHouse#118383	LC8C		Non-injective narrowing under a schema hint defeats the reader's own range inference.
+gh:ClickHouse/ClickHouse#105852	XC7P		Nullable identity values are serialized as zero in the partition tuple. Prefer partition encoding over null counting.
+jira:IMPALA-9707	LC8C		An endpoint cast can fail even when interior strings convert. The range inference through the cast is invalid.
+gh:facebookincubator/velox#9856	LplumbingC	https://github.com/facebookincubator/velox/commit/66aeca405b04c31751505caa632a8ce2f83c74f7	The linked fix and issue discussion identify a misaligned positional-delete bitmap. DELETE leaves a nonzero count.
+gh:apache/datafusion#8532	LplumbingC	https://github.com/apache/datafusion/pull/8533	The lookup used the table schema instead of each file schema and routed statistics to the wrong field.
+gh:apache/arrow-rs#306	LC5P		The writer emits zero nulls for an all-null array. No conflicting definition is documented.
+gh:apache/arrow-rs#4368	LplumbingC	https://github.com/apache/arrow-rs/pull/4376	The issue explicitly describes skipped buffered rows appearing in output independently of the linked panic.
+gh:ClickHouse/ClickHouse#118930	XC6P		Present but empty partition summaries are mistaken for evidence of absence. The transform computation is not the defect.
+jira:SPARK-52032	LC5C	https://github.com/apache/spark/pull/50932	Spark's own negated null-safe comparison required an explicit null branch.
+jira:SPARK-46092	LC2C	https://github.com/apache/spark/pull/44006	The reader overflows a literal when constructing its row-group predicate.
+gh:apache/arrow-rs#10822	LC4P	https://github.com/apache/arrow-rs/pull/11307	Masking the type code corrupts geometry decoding. The error concerns byte encoding and is local to the producer.
+gh:pola-rs/polars#25965	XC4P		Signed Int128 and the byte ordering of its physical type give different extrema.
+gh:ClickHouse/ClickHouse#118392	LC2C	https://github.com/ClickHouse/ClickHouse/pull/124898	The reader wraps the literal before passing the predicate to the kernel.
+gh:apache/iceberg#15069	XC1C	https://github.com/apache/iceberg/pull/15070	Bounds excluding NaN cannot answer Spark MAX. The change disables metadata aggregation for these files.
+gh:apache/datafusion#19096	LplumbingC		The remapping test attaches one field's exact null count to a different field.
+gh:delta-io/delta-rs#1063	LplumbingC		The selected file mask is used with reversed polarity.
+gh:delta-io/delta-rs#2571	XC2C	https://github.com/delta-io/delta-rs/pull/3288	The Delta protocol permits millisecond truncation. The consuming path must widen the interval before trusting it. See delta_PROTOCOL.md footnote 1.
+gh:apache/arrow-rs#11073	XC4P		Physical byte order differs from signed decimal order.
+gh:apache/datafusion#13745	DROP		The discussion identifies a premature LIMIT before filtering. The report does not establish a false storage summary or a wrong predicate over that summary.
+gh:delta-io/delta-rs#1670	XC3P	https://github.com/delta-io/delta-rs/pull/1672	The writer interpreted Arrow Date32 days relative to year one instead of the Unix epoch.
+gh:apache/iceberg#18111	LC7P	https://github.com/apache/iceberg/pull/18112	An intermediate sum overflows in one integer transform implementation. The mathematical output fits.
+gh:ClickHouse/ClickHouse#117007	XC5C		Iceberg assigns logical inherited values to physical nulls. The reader filters nulls before inheritance.
+gh:StarRocks/starrocks#78380	LotherC		SQL LIKE syntax is mistranslated into a literal prefix. No cast or monotonicity assumption is needed.
+gh:apache/iceberg#4513	LplumbingP		A wrong minimum sequence number causes delete-file loss across commits. This is bookkeeping rather than a value-bound violation.
+gh:apache/hudi#18754	XC1P	https://github.com/apache/hudi/pull/18792	Hudi publishes stub zeros from Parquet metadata lacking usable NaN extrema. The same conversion affects Hudi 18755.
+gh:apache/hudi#16558	LC7C		A day bucket is compared as a point timestamp. The report does not establish separately shipped interfaces.
+jira:ORC-1151	XC3P	https://github.com/apache/orc/pull/1088	Local seconds were written into UTC statistics. The fix converts seconds to UTC before encoding.
+gh:StarRocks/starrocks#63029	DROP		Refresh fails and logs an exception. The discussion does not establish a wrong query result from pruning.
+gh:trinodb/trino#21754	UotherC		The statistics toggle isolates lost rows on Trino 435 but neither the predicate precision nor an external disagreement is established.
+gh:apache/datafusion#18083	XC7C	https://github.com/apache/datafusion/pull/26310	Hive's null placeholder becomes a literal string in the reader, defeating IS NULL. The PR supplies an observable wrong result.
+gh:apache/arrow#42346	XC1P	https://github.com/apache/parquet-cpp/pull/444	The linked fix addresses NaN in the writer's bound order.
+gh:apache/datafusion#22374	LotherC		Escaped wildcards are parsed incorrectly in local prefix extraction.
+gh:apache/arrow-rs#1532	XC4P		Signed byte-array decimal comparison and logical order diverge.
+gh:ClickHouse/ClickHouse#118113	LotherC	https://github.com/ClickHouse/ClickHouse/pull/118181	The reader trusts an internally inverted range. Malformed bounds alone establish no conflicting interpretation.
+gh:apache/datafusion#10604	XC4C	https://github.com/apache/datafusion/pull/10592	The reader returns signed arrays for unsigned statistics.
+gh:apache/arrow#25668	LotherC	https://github.com/apache/arrow/pull/7911	Simplification of IN under compound partition assumptions is incorrect. No misaligned mask is identified.
+gh:apache/datafusion#25433	DROP		The issue follow-up traces the disagreement to Spark duplicating physical values in a malformed file. The metadata count matches the input. The wrong result is in the scan.
+gh:facebookincubator/velox#16895	XC2C		The wrong-result branch compares rescaled decimal filters with raw file values. Exclude the separate crash path.
+jira:IMPALA-10793	LC3C	https://github.com/apache/impala/commit/20f194751c67d3320970a57522ea450a66f0427f	The commit identifies a missing INT96 conversion in batch decoding. The scalar and batch paths inside one reader diverge.
+gh:trinodb/trino#30544	XC4C		The wrong-result path probes Bloom filters with widened types instead of the file representation.
+gh:apache/iceberg#13635	UotherC		A Bloom-dependent discrepancy is reproducible across releases. Neither the precise mismatch nor a particular component boundary is isolated.
+gh:apache/doris#55804	LC8C	https://github.com/apache/doris/pull/55956	The local translator treats string ordering as preserving a datetime cast.
+gh:dask/fastparquet#624	LotherC		Changing filter order changes the answer. The report does not isolate a row or column routing error.
+gh:ClickHouse/ClickHouse#116972	LC2C		Same local literal narrowing path as ClickHouse 118392. Count tracker reports, not unique causes.
+gh:ClickHouse/ClickHouse#119171	LotherC		Inverted manifest bounds lack a local sanity check, as in ClickHouse 118113.
+gh:apache/iceberg#9130	XC1C		As in Iceberg 15069, Spark includes NaN in comparisons while Iceberg excludes it from bounds.
+gh:apache/iceberg#9767	LC7P		Local overflow at the result boundary in the integer transform. The ambiguous specification is a separate observation.
+gh:apache/iceberg#9713	LC7P		Local hour transform arithmetic exceeds its output range.

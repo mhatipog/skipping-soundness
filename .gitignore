@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+corpus/_text_cache.json
+corpus/candidates.jsonl
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.bbl
+paper/*.blg
+paper/*.fls
+paper/*.fdb_latexmk

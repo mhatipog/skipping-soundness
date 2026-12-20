@@ -1,0 +1,26 @@
+# started 2026-12-01T11:27:13Z
+table spark java <tools>/Java_Temurin-Hotspot_jdk/21.0.13-9.0.LTS/arm64
+spark 4.0.1 delta 4.4.1 iceberg 1.12.0
+table same S spark-iceberg-orc | s > '' | [1, 3, 4, 5, 6]
+table same S spark-iceberg-orc | s <> '' | [1, 3, 4, 5, 6]
+table same S spark-iceberg-orc | s > 'z' | [1, 3, 4, 6]
+table same S spark-iceberg-orc | s = '😀' | [1]
+table same S spark-iceberg-orc | s >= '𐀀' | [1, 4]
+FINDING S spark-iceberg-orc | s > '' | bug-table [3] | control [1, 3, 4]
+table same S spark-iceberg-orc | s < '￿' | [2, 5, 6]
+table same S spark-iceberg-orc | DELETE WHERE s > 'z' [copy-on-write] | [(2, 0), (5, 0)]
+table same S spark-iceberg-orc | UPDATE WHERE s >= '𐀀' [copy-on-write] | [(1, 1), (2, 0), (3, 0), (4, 1), (5, 0), (6, 0)]
+table same S spark-iceberg-orc | DELETE WHERE s <> '' [copy-on-write] | [(2, 0)]
+table same S spark-iceberg-orc | DELETE WHERE s > 'z' [merge-on-read] | [(2, 0), (5, 0)]
+table same S spark-iceberg-orc | UPDATE WHERE s >= '𐀀' [merge-on-read] | [(1, 1), (2, 0), (3, 0), (4, 1), (5, 0), (6, 0)]
+table same S spark-iceberg-orc | DELETE WHERE s <> '' [merge-on-read] | [(2, 0)]
+table same S spark-orc | s > '' | [1, 3, 4, 5, 6]
+table same S spark-orc | s <> '' | [1, 3, 4, 5, 6]
+table same S spark-orc | s > 'z' | [1, 3, 4, 6]
+table same S spark-orc | s = '😀' | [1]
+table same S spark-orc | s >= '𐀀' | [1, 4]
+FINDING S spark-orc | s > '' | bug-table [3] | control [1, 3, 4]
+table same S spark-orc | s < '￿' | [2, 5, 6]
+SUMMARY checks 20 diff 2 one_err 0 both_err 0
+SUMMARY blast S engines_answering ['spark-iceberg-orc', 'spark-orc'] engines_wrong ['spark-iceberg-orc', 'spark-orc'] dml_wrong []
+done

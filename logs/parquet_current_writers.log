@@ -1,0 +1,40 @@
+# started 2026-12-20T09:15:17Z
+table version pyarrow 26.0.0
+table version duckdb 2.0.0
+table version polars 2.1.0
+table version datafusion 55.0.0
+table version fastparquet 2026.11.0
+table pyarrow-default created_by parquet-cpp-arrow version 26.0.0 row_groups 3 cols 23
+table pyarrow-default coverage {'exact_flags': 138, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+table pyarrow-pageindex created_by parquet-cpp-arrow version 26.0.0 row_groups 3 cols 23
+table pyarrow-pageindex coverage {'exact_flags': 138, 'col_index': 69, 'bloom': 66, 'distinct': 0}
+table pyarrow-decint created_by parquet-cpp-arrow version 26.0.0 row_groups 3 cols 23
+table pyarrow-decint coverage {'exact_flags': 138, 'col_index': 69, 'bloom': 0, 'distinct': 0}
+table duckdb created_by DuckDB version v2.0.0 (build d54cbbe3df) row_groups 3 cols 22
+table duckdb coverage {'exact_flags': 128, 'col_index': 0, 'bloom': 12, 'distinct': 12}
+table polars created_by Polars (python) version 2.1.0 (build 7f902bd3ffd27ff82d14278a09a295ff2f7aed92) row_groups 3 cols 23
+table polars coverage {'exact_flags': 0, 'col_index': 69, 'bloom': 0, 'distinct': 3}
+table datafusion created_by datafusion-python row_groups 3 cols 23
+FINDING datafusion datafusion/rg0/b bloom_decode error BOOLEAN
+FINDING datafusion datafusion/rg1/b bloom_decode error BOOLEAN
+FINDING datafusion datafusion/rg2/b bloom_decode error BOOLEAN
+table datafusion coverage {'exact_flags': 138, 'col_index': 69, 'bloom': 69, 'distinct': 0}
+table datafusion-trunc16 created_by datafusion-python row_groups 3 cols 23
+FINDING datafusion-trunc16 datafusion-trunc16/rg0/b bloom_decode error BOOLEAN
+FINDING datafusion-trunc16 datafusion-trunc16/rg1/b bloom_decode error BOOLEAN
+FINDING datafusion-trunc16 datafusion-trunc16/rg2/b bloom_decode error BOOLEAN
+table datafusion-trunc16 coverage {'exact_flags': 138, 'col_index': 69, 'bloom': 69, 'distinct': 0}
+SETUP_FAIL duckdb-v2 audit:             ^^^^^^^^^^^^^^^^^^^^^^^ ||   File "pyarrow/_dataset.pyx", line 589, in pyarrow._dataset.Dataset.to_table ||   File "pyarrow/_dataset.pyx", line 3981, in pyarrow._dataset.Scanner.to_table ||   File "pyarrow/error.pxi", line 155, in pyarrow.lib.pyarrow_internal_check_status ||   File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status || OSError: Unexpected end of stream: InitBlock EOF
+table duckdb-dictfallback created_by DuckDB version v2.0.0 (build d54cbbe3df) row_groups 3 cols 22
+table duckdb-dictfallback coverage {'exact_flags': 128, 'col_index': 0, 'bloom': 9, 'distinct': 9}
+table fastparquet created_by fastparquet-python version 2026.11.0 (build 0) row_groups 3 cols 17
+table fastparquet coverage {'exact_flags': 0, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+SUMMARY checks 8112 wrong 0 errors 6 setup_fail 1
+SUMMARY group datafusion datafusion/rg0/b 1 bloom_decode!err
+SUMMARY group datafusion datafusion/rg1/b 1 bloom_decode!err
+SUMMARY group datafusion datafusion/rg2/b 1 bloom_decode!err
+SUMMARY group datafusion-trunc16 datafusion-trunc16/rg0/b 1 bloom_decode!err
+SUMMARY group datafusion-trunc16 datafusion-trunc16/rg1/b 1 bloom_decode!err
+SUMMARY group datafusion-trunc16 datafusion-trunc16/rg2/b 1 bloom_decode!err
+SUMMARY setup_fail duckdb-v2 audit:             ^^^^^^^^^^^^^^^^^^^^^^^ ||   File "pyarrow/_dataset.pyx", line 589, in pyarrow._dataset.Dataset.to_table ||   File "pyarrow/_dataset.pyx", line 3981, in pyarrow._dataset.Scanner.to_table ||   File "pyarrow/error.pxi", line 155, in pyarrow.lib.pyarrow_internal_check_status ||   File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status || OSError: Unexpected end of stream: InitBlock EOF
+done

@@ -1,0 +1,14 @@
+[
+  "gh:apache/arrow#15042",
+  "gh:apache/arrow#21645",
+  "gh:apache/arrow-rs#2046",
+  "gh:apache/arrow-rs#306",
+  "gh:apache/arrow-rs#10822",
+  "gh:pola-rs/polars#25965",
+  "gh:apache/datafusion#19096",
+  "gh:apache/arrow-rs#11073",
+  "jira:ORC-1151",
+  "gh:apache/arrow#42346",
+  "gh:apache/arrow-rs#1532",
+  "gh:apache/datafusion#10604"
+]

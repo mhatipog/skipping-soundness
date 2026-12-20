@@ -1,0 +1,15 @@
+# started 2026-12-01T11:22:36Z
+table spark java <tools>/Java_Temurin-Hotspot_jdk/21.0.13-9.0.LTS/arm64
+spark 4.2.1 delta 4.4.1 iceberg 1.12.0
+FINDING G delta-spark | d > DATE'1582-10-10' | bug-table [3] | control [2, 3]
+FINDING G delta-spark | d <> DATE'1582-10-10' | bug-table [0, 3] | control [0, 2, 3]
+FINDING G delta-spark | d = DATE'1582-10-10' | bug-table [] | control [1]
+table same G delta-spark | d >= DATE'1582-10-12' | [2, 3]
+table same G delta-spark | d < DATE'1582-10-15' | [0, 1]
+FINDING G delta-spark | DELETE WHERE d > DATE'1582-10-10' | bug-table [(0, 0), (1, 0), (2, 0)] | control [(0, 0), (1, 0)]
+FINDING G delta-spark | UPDATE WHERE d = DATE'1582-10-10' | bug-table [(0, 0), (1, 0), (2, 0), (3, 0)] | control [(0, 0), (1, 1), (2, 0), (3, 0)]
+FINDING G delta-spark | DELETE WHERE d <> DATE'1582-10-10' | bug-table [(1, 0), (2, 0)] | control [(1, 0)]
+table same G delta-spark | MERGE ON d = gap date UPDATE | [(0, 0), (1, 1), (2, 0), (3, 0)]
+SUMMARY checks 9 diff 6 one_err 0 both_err 0
+SUMMARY blast G engines_answering ['delta-spark'] engines_wrong ['delta-spark'] dml_wrong ['delta-spark:DELETE', 'delta-spark:UPDATE']
+done

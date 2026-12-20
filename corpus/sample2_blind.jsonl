@@ -1,0 +1,142 @@
+{"idx": 23, "project": "ClickHouse/ClickHouse", "labels": ["bug", "minor", "comp-iceberg"]}
+{"idx": 28, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-datalake"]}
+{"idx": 35, "project": "apache/iceberg", "labels": ["stale"]}
+{"idx": 38, "project": "apache/datafusion", "labels": ["bug", "help wanted"]}
+{"idx": 39, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 40, "project": "duckdb/duckdb", "labels": ["reproduced"]}
+{"idx": 46, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-datalake", "ai_p1"]}
+{"idx": 66, "project": "apache/iceberg-python", "labels": ["stale"]}
+{"idx": 69, "project": "delta-io/delta-rs", "labels": ["bug", "binding/rust", "ai"]}
+{"idx": 76, "project": "apache/arrow", "labels": ["Component: Parquet", "Component: C++", "Type: task", "Priority: Major"]}
+{"idx": 80, "project": "apache/datafusion", "labels": []}
+{"idx": 87, "project": "apache/datafusion-comet", "labels": ["bug", "priority:critical", "area:scan"]}
+{"idx": 91, "project": "trinodb/trino", "labels": ["correctness"]}
+{"idx": 94, "project": "pola-rs/polars", "labels": ["bug", "python", "accepted", "P-high", "A-io-parquet"]}
+{"idx": 97, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-formats"]}
+{"idx": 99, "project": "ClickHouse/ClickHouse", "labels": ["ai_p2", "comp-key-condition"]}
+{"idx": 105, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-skip-index", "comp-regular-function"]}
+{"idx": 108, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-regular-function", "ai_p1"]}
+{"idx": 117, "project": "ClickHouse/ClickHouse", "labels": ["fuzz", "sqlancer"]}
+{"idx": 118, "project": "ClickHouse/ClickHouse", "labels": ["potential bug"]}
+{"idx": 122, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-skip-index", "minor", "comp-json-datatype"]}
+{"idx": 123, "project": "apache/hudi", "labels": []}
+{"idx": 130, "project": "facebookincubator/velox", "labels": []}
+{"idx": 142, "project": "apache/iceberg", "labels": []}
+{"idx": 143, "project": "apache/iceberg", "labels": ["bug"]}
+{"idx": 145, "project": "apache/iceberg-rust", "labels": ["bug"]}
+{"idx": 152, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 159, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 168, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 169, "project": "apache/datafusion", "labels": ["bug", "waiting-on-upstream"]}
+{"idx": 176, "project": "duckdb/duckdb", "labels": []}
+{"idx": 179, "project": "duckdb/duckdb", "labels": []}
+{"idx": 181, "project": "duckdb/duckdb", "labels": ["reproduced"]}
+{"idx": 182, "project": "duckdb/duckdb", "labels": []}
+{"idx": 184, "project": "trinodb/trino", "labels": ["correctness"]}
+{"idx": 186, "project": "trinodb/trino", "labels": ["correctness"]}
+{"idx": 191, "project": "trinodb/trino", "labels": ["correctness"]}
+{"idx": 197, "project": "pola-rs/polars", "labels": ["bug", "python", "regression", "accepted", "P-high", "A-io-csv"]}
+{"idx": 199, "project": "pola-rs/polars", "labels": ["bug", "python", "accepted", "P-high", "A-io-parquet"]}
+{"idx": 200, "project": "pola-rs/polars", "labels": ["bug", "python", "needs triage"]}
+{"idx": 208, "project": "ClickHouse/ClickHouse", "labels": ["bug", "duplicate"]}
+{"idx": 215, "project": "ClickHouse/ClickHouse", "labels": ["ai_p1"]}
+{"idx": 216, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-regular-function", "comp-datetime"]}
+{"idx": 231, "project": "ClickHouse/ClickHouse", "labels": ["fuzz"]}
+{"idx": 235, "project": "ClickHouse/ClickHouse", "labels": ["minor", "comp-regular-function", "potential bug", "comp-mergetree"]}
+{"idx": 238, "project": "ClickHouse/ClickHouse", "labels": ["potential bug", "comp-text-index"]}
+{"idx": 239, "project": "ClickHouse/ClickHouse", "labels": ["bug", "major"]}
+{"idx": 242, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-datalake", "comp-query-execution", "comp-parquet-reader-v3", "ai_p1"]}
+{"idx": 243, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-skip-index"]}
+{"idx": 250, "project": "apache/hudi", "labels": ["type:bug"]}
+{"idx": 253, "project": "apache/doris", "labels": ["kind/fix", "area/sql/function"]}
+{"idx": 255, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 258, "project": "StarRocks/starrocks", "labels": []}
+{"idx": 259, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 261, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 272, "project": "HIVE", "labels": ["pull-request-available"]}
+{"idx": 276, "project": "IMPALA", "labels": []}
+{"idx": 291, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 292, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 309, "project": "duckdb/duckdb", "labels": ["needs reproducible example"]}
+{"idx": 311, "project": "duckdb/duckdb-iceberg", "labels": []}
+{"idx": 313, "project": "prestodb/presto", "labels": ["bug"]}
+{"idx": 319, "project": "ClickHouse/ClickHouse", "labels": ["comp-query-optimizer", "ai_p2"]}
+{"idx": 321, "project": "ClickHouse/ClickHouse", "labels": ["comp-geo", "external"]}
+{"idx": 328, "project": "ClickHouse/ClickHouse", "labels": ["ai_p2", "comp-key-condition"]}
+{"idx": 330, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-skip-index", "comp-text-index"]}
+{"idx": 331, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-datalake"]}
+{"idx": 333, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-mutations", "comp-skip-index", "ai_p1"]}
+{"idx": 335, "project": "apache/hudi", "labels": []}
+{"idx": 337, "project": "apache/hudi", "labels": []}
+{"idx": 340, "project": "StarRocks/starrocks", "labels": ["type/bug"]}
+{"idx": 344, "project": "SPARK", "labels": ["correctness", "pull-request-available"]}
+{"idx": 348, "project": "HIVE", "labels": []}
+{"idx": 373, "project": "apache/arrow", "labels": ["Type: bug", "Component: Parquet", "Component: C++"]}
+{"idx": 380, "project": "apache/datafusion", "labels": []}
+{"idx": 384, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 404, "project": "duckdb/duckdb", "labels": ["reproduced"]}
+{"idx": 406, "project": "duckdb/duckdb", "labels": ["PR submitted"]}
+{"idx": 409, "project": "duckdb/duckdb", "labels": []}
+{"idx": 412, "project": "duckdb/duckdb", "labels": ["needs triage"]}
+{"idx": 422, "project": "trinodb/trino", "labels": ["correctness"]}
+{"idx": 434, "project": "prestodb/presto", "labels": ["bug"]}
+{"idx": 439, "project": "pola-rs/polars", "labels": ["bug", "python", "accepted", "P-high", "A-io-parquet", "A-optimizer"]}
+{"idx": 441, "project": "pola-rs/polars", "labels": ["bug", "python", "regression", "accepted", "P-critical", "A-optimizer"]}
+{"idx": 442, "project": "pola-rs/polars", "labels": ["bug", "python", "needs triage"]}
+{"idx": 449, "project": "pola-rs/polars", "labels": ["bug", "python", "accepted", "P-high"]}
+{"idx": 450, "project": "pola-rs/polars", "labels": ["bug", "python"]}
+{"idx": 453, "project": "ClickHouse/ClickHouse", "labels": ["comp-formats", "bug-unreleased", "comp-datalake", "ai_p1"]}
+{"idx": 457, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-foreign-db", "comp-keeper"]}
+{"idx": 461, "project": "ClickHouse/ClickHouse", "labels": ["bug"]}
+{"idx": 463, "project": "ClickHouse/ClickHouse", "labels": ["bug", "minor", "comp-projections", "ai_p2"]}
+{"idx": 465, "project": "ClickHouse/ClickHouse", "labels": ["ai_p2", "comp-key-condition"]}
+{"idx": 475, "project": "ClickHouse/ClickHouse", "labels": ["ai_p2", "comp-key-condition"]}
+{"idx": 478, "project": "ClickHouse/ClickHouse", "labels": ["comp-query-analyzer"]}
+{"idx": 481, "project": "ClickHouse/ClickHouse", "labels": ["comp-datetime"]}
+{"idx": 488, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-query-optimizer"]}
+{"idx": 495, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-datalake"]}
+{"idx": 497, "project": "apache/parquet-java", "labels": ["Component: Parquet", "Priority: Major", "Type: bug"]}
+{"idx": 498, "project": "apache/parquet-java", "labels": ["Type: bug"]}
+{"idx": 500, "project": "apache/hudi", "labels": []}
+{"idx": 502, "project": "apache/doris", "labels": ["Stale"]}
+{"idx": 516, "project": "StarRocks/starrocks", "labels": ["type/bug", "sqlancer"]}
+{"idx": 521, "project": "facebookincubator/velox", "labels": ["bug", "iceberg"]}
+{"idx": 523, "project": "SPARK", "labels": ["correctness", "pull-request-available"]}
+{"idx": 534, "project": "HIVE", "labels": ["pull-request-available"]}
+{"idx": 536, "project": "HIVE", "labels": []}
+{"idx": 540, "project": "IMPALA", "labels": ["correctness", "planner"]}
+{"idx": 543, "project": "IMPALA", "labels": ["parquet", "timestamp"]}
+{"idx": 544, "project": "apache/iceberg", "labels": []}
+{"idx": 545, "project": "delta-io/delta-kernel-rs", "labels": []}
+{"idx": 546, "project": "delta-io/delta-kernel-rs", "labels": ["good first issue"]}
+{"idx": 550, "project": "apache/datafusion", "labels": []}
+{"idx": 551, "project": "apache/datafusion-comet", "labels": ["bug", "priority:medium", "area:scan"]}
+{"idx": 556, "project": "trinodb/trino", "labels": ["correctness"]}
+{"idx": 563, "project": "ClickHouse/ClickHouse", "labels": ["comp-skip-index", "external"]}
+{"idx": 566, "project": "apache/hudi", "labels": []}
+{"idx": 570, "project": "SPARK", "labels": ["correctness"]}
+{"idx": 576, "project": "apache/iceberg", "labels": ["improvement"]}
+{"idx": 583, "project": "delta-io/delta-kernel-rs", "labels": []}
+{"idx": 585, "project": "apache/arrow", "labels": ["Type: bug", "Component: R"]}
+{"idx": 586, "project": "apache/arrow", "labels": ["Type: bug", "Component: Parquet", "Component: C++", "Priority: Critical"]}
+{"idx": 587, "project": "apache/arrow", "labels": ["Type: enhancement", "Component: Parquet", "Component: C++", "Priority: Major"]}
+{"idx": 593, "project": "apache/arrow-rs", "labels": ["bug"]}
+{"idx": 595, "project": "apache/datafusion", "labels": ["ffi"]}
+{"idx": 600, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 612, "project": "apache/datafusion-comet", "labels": ["native_datafusion"]}
+{"idx": 613, "project": "apache/datafusion-comet", "labels": ["bug", "correctness", "priority:critical", "area:writer", "area:Iceberg"]}
+{"idx": 620, "project": "duckdb/duckdb", "labels": []}
+{"idx": 626, "project": "trinodb/trino", "labels": ["correctness"]}
+{"idx": 627, "project": "trinodb/trino", "labels": ["correctness"]}
+{"idx": 636, "project": "prestodb/presto", "labels": ["bug", "presto-native-tests"]}
+{"idx": 639, "project": "pola-rs/polars", "labels": ["bug", "python", "rust", "accepted", "P-high"]}
+{"idx": 641, "project": "pola-rs/polars", "labels": ["A-io-parquet", "A-dtype-map"]}
+{"idx": 647, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-datalake"]}
+{"idx": 663, "project": "ClickHouse/ClickHouse", "labels": ["bug", "comp-skip-index", "comp-mergetree", "ai_p2"]}
+{"idx": 674, "project": "apache/hudi", "labels": ["type:bug"]}
+{"idx": 676, "project": "apache/hudi", "labels": []}
+{"idx": 677, "project": "apache/hudi", "labels": []}
+{"idx": 680, "project": "apache/doris", "labels": []}
+{"idx": 697, "project": "SPARK", "labels": ["correctness"]}
+{"idx": 703, "project": "HIVE", "labels": []}
+{"idx": 706, "project": "IMPALA", "labels": ["correctness"]}

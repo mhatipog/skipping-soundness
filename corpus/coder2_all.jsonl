@@ -1,0 +1,708 @@
+{"idx": 0, "include": true, "clause": "C2", "seam": "X", "side": "P", "confidence": "high", "why": "UniForm copies ms-truncated max into Iceberg upper_bounds"}
+{"idx": 1, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "low", "why": "TopN dynamic filter boundary built in cast type vs storage zonemap"}
+{"idx": 2, "include": true, "clause": "C1", "seam": "X", "side": "C", "confidence": "low", "why": "Iceberg reads parquet-mr NaN-dropped stats as all-null"}
+{"idx": 3, "include": true, "clause": "C1", "seam": "X", "side": "C", "confidence": "high", "why": "Parquet reader ignores NaN exclusion from min/max"}
+{"idx": 4, "include": true, "clause": "C1", "seam": "L", "side": "P", "confidence": "low", "why": "Cached batch stats built with IEEE order, NaN never widens max"}
+{"idx": 5, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "high", "why": "Decimal widening decodes file stats at table width"}
+{"idx": 6, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "low", "why": "NULL literal junction evaluated as false prunes all row groups"}
+{"idx": 7, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request, lost pruning only"}
+{"idx": 8, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "RowSelection not sliced after dynamic row-group pruning"}
+{"idx": 9, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "high", "why": "Bloom filter probe uses wrong byte width for FLBA decimal"}
+{"idx": 10, "include": true, "clause": "C4", "seam": "X", "side": "C", "confidence": "high", "why": "Signed parquet stats used in unsigned hinted order"}
+{"idx": 11, "include": true, "clause": "C4", "seam": "X", "side": "C", "confidence": "high", "why": "UUID manifest bounds not byte-swapped"}
+{"idx": 12, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "low", "why": "Inverted partition summary bounds trusted, manifest pruned"}
+{"idx": 13, "include": true, "clause": "C3", "seam": "X", "side": "C", "confidence": "high", "why": "Iceberg transforms evaluated in session timezone, not UTC"}
+{"idx": 14, "include": true, "clause": "C5", "seam": "X", "side": "C", "confidence": "low", "why": "Contradictory null_pages/null_counts drops page"}
+{"idx": 15, "include": true, "clause": "other", "seam": "X", "side": "P", "confidence": "low", "why": "parquet-rs page index read by parquet-mr gives 0 rows, cause unclear"}
+{"idx": 16, "include": true, "clause": "C6", "seam": "X", "side": "P", "confidence": "high", "why": "Missing null_count decoded as Some(0)"}
+{"idx": 17, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "TopK dynamic filter re-reads delivered row groups"}
+{"idx": 18, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "Dynamic filter empties probe, null-aware anti join emits NULLs"}
+{"idx": 19, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Aggregate dynamic filter applied to wrong column"}
+{"idx": 20, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Wrong column statistics used due to column lookup"}
+{"idx": 21, "include": true, "clause": "C6", "seam": "X", "side": "C", "confidence": "low", "why": "NULL manifest null/value counts read as no nulls"}
+{"idx": 22, "include": true, "clause": "C1", "seam": "X", "side": "C", "confidence": "high", "why": "Iceberg nan_value_counts ignored in min-max pruning"}
+{"idx": 23, "include": true, "clause": "C2", "seam": "X", "side": "C", "confidence": "high", "why": "manifest bounds in micros compared to literal in seconds"}
+{"idx": 24, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "Stale stats pruned during pending ALTER MODIFY COLUMN"}
+{"idx": 25, "include": true, "clause": "C6", "seam": "X", "side": "P", "confidence": "high", "why": "Writer emits null partition summary bounds with contains_null false"}
+{"idx": 26, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "IN (nan) pruned by NaN-free min/max ranges"}
+{"idx": 27, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "low", "why": "Inverted delete-file bounds skip deletes, rows resurface"}
+{"idx": 28, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "low", "why": "inverted manifest bounds unchecked, file pruned"}
+{"idx": 29, "include": true, "clause": "C7", "seam": "X", "side": "C", "confidence": "high", "why": "Pre-epoch Iceberg transform values computed non-spec"}
+{"idx": 30, "include": true, "clause": "C6", "seam": "X", "side": "P", "confidence": "high", "why": "Null partition summary bounds for transforms, readers prune"}
+{"idx": 31, "include": true, "clause": "C6", "seam": "L", "side": "C", "confidence": "low", "why": "Unknown null count treated as zero for IS NULL"}
+{"idx": 32, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "broad tracking report, no reproduction or confirmation"}
+{"idx": 33, "include": true, "clause": "C2", "seam": "X", "side": "C", "confidence": "high", "why": "TIMESTAMP_MILLIS stats compared with micros literals"}
+{"idx": 34, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "whitespace values differ; not a skipping wrong answer"}
+{"idx": 35, "include": true, "clause": "C2", "seam": "M", "side": "C", "confidence": "high", "why": "decimal trailing zeros in Hive-to-Iceberg partition filter"}
+{"idx": 36, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "optimizer limit pushdown flag, out of scope"}
+{"idx": 37, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Join dynamic filter remapped by name to wrong column"}
+{"idx": 38, "include": true, "clause": "other", "seam": "M", "side": "C", "confidence": "low", "why": "filter cast to table schema, pruned against differing file schema"}
+{"idx": 39, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "dotted column names mapped wrongly in row-group pruning"}
+{"idx": 40, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "pushed equality wrong in scan decoding, no summary"}
+{"idx": 41, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "RowGroupPruner truncates scan for OFFSET without LIMIT"}
+{"idx": 42, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "low", "why": "Non-monotone expressions evaluated against bounds; body mismatched"}
+{"idx": 43, "include": true, "clause": "C4", "seam": "X", "side": "P", "confidence": "high", "why": "Truncated partition summary upper bound not rounded up"}
+{"idx": 44, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "investigation only, no wrong answer shown"}
+{"idx": 45, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request, not correctness"}
+{"idx": 46, "include": true, "clause": "C2", "seam": "X", "side": "C", "confidence": "high", "why": "non-accurate literal cast pushed to delta-kernel skipping"}
+{"idx": 47, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "NOT in value position stripped, bogus key range"}
+{"idx": 48, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "filter pushed below window; optimizer movement out of scope"}
+{"idx": 49, "include": true, "clause": "C8", "seam": "X", "side": "C", "confidence": "high", "why": "Non-injective schema-hint decode, pushdown compares raw values"}
+{"idx": 50, "include": true, "clause": "C4", "seam": "X", "side": "C", "confidence": "high", "why": "Byte-lexicographic UUID stats used in ClickHouse UUID order"}
+{"idx": 51, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "NOT (f<c) folded to range ignoring NaN"}
+{"idx": 52, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "Monotonic DateTime wrapper not monotone past 2106"}
+{"idx": 53, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance only, results correct"}
+{"idx": 54, "include": true, "clause": "C3", "seam": "L", "side": "P", "confidence": "high", "why": "Timezone-only ALTER leaves persisted key values in old zone"}
+{"idx": 55, "include": true, "clause": "C7", "seam": "M", "side": "C", "confidence": "high", "why": "Old writer partition long misconverted by new reader"}
+{"idx": 56, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "high", "why": "Rounded-bound compensation overflows for Decimal(38,38)"}
+{"idx": 57, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "Nested coalesce rewrite RPN over-prunes skip index"}
+{"idx": 58, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Partition pruning bound frozen before sync, update skips rows"}
+{"idx": 59, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "Pushdown resolves columns by stale metastore ordinals"}
+{"idx": 60, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "Metadata filter leaf evaluated alone breaks boolean logic"}
+{"idx": 61, "include": true, "clause": "C6", "seam": "M", "side": "P", "confidence": "low", "why": "Stats autogather wrong numRows may yield wrong answers"}
+{"idx": 62, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "improvement, no wrong answer shown"}
+{"idx": 63, "include": true, "clause": "C6", "seam": "X", "side": "P", "confidence": "high", "why": "Parquet -1 null count summed into Iceberg metrics"}
+{"idx": 64, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request"}
+{"idx": 65, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "serialization bug, no skipping wrong answer shown"}
+{"idx": 66, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "high", "why": "overwrite predicate uses current spec, skips old-spec manifests"}
+{"idx": 67, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request, missing truncation"}
+{"idx": 68, "include": true, "clause": "C3", "seam": "M", "side": "P", "confidence": "high", "why": "Timezone offset seconds truncated in Delta stats"}
+{"idx": 69, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance"}
+{"idx": 70, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Skipping before dedup resurrects older Add in replay"}
+{"idx": 71, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "design discussion"}
+{"idx": 72, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "pruning lost silently, not a wrong answer"}
+{"idx": 73, "include": true, "clause": "C4", "seam": "X", "side": "C", "confidence": "high", "why": "Negative decimal stats zero-extended, not sign-extended"}
+{"idx": 74, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance, lost skipping"}
+{"idx": 75, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request, lost skipping"}
+{"idx": 76, "include": true, "clause": "C1", "seam": "X", "side": "P", "confidence": "low", "why": "NaN poisons parquet-cpp min/max stats"}
+{"idx": 77, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "Statistics Equals bug, no wrong query answer"}
+{"idx": 78, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "IndexError crash, not wrong answer"}
+{"idx": 79, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Dynamic filter pushed to same-named wrong column"}
+{"idx": 80, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "errors, not wrong answers"}
+{"idx": 81, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "Typed null wins MIN, dynamic filter prunes true min file"}
+{"idx": 82, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Join dynamic filter changes, wrong results"}
+{"idx": 83, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "Pushdown filtering gives different answers; cause unstated"}
+{"idx": 84, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "Page index filtering wrong results; cause unstated"}
+{"idx": 85, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "LIKE prefix ignores escapes in pruning predicate"}
+{"idx": 86, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "!= pruning predicate logic incorrect"}
+{"idx": 87, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "tracking issue, overflow parity, not skipping"}
+{"idx": 88, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Parallel bloom join filter race undercounts"}
+{"idx": 89, "include": true, "clause": "other", "seam": "X", "side": "P", "confidence": "low", "why": "RETURN_STATS file min/max wrong for INT128 decimals"}
+{"idx": 90, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC connector pushdown, out of scope"}
+{"idx": 91, "include": true, "clause": "C1", "seam": "X", "side": "C", "confidence": "high", "why": "parquet-mr NaN stats misread by Trino, wrong skip"}
+{"idx": 92, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "high", "why": "Type-widened column stats and bloom filter decoded wrongly"}
+{"idx": 93, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "low", "why": "Formula pushdown against statistics gives wrong results"}
+{"idx": 94, "include": true, "clause": "C1", "seam": "L", "side": "P", "confidence": "high", "why": "NaN drops page min/max, row-group stats understate range"}
+{"idx": 95, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "distributed predicate pushdown to shards, not summary skipping"}
+{"idx": 96, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "low", "why": "NOT predicate translation to delta-kernel prunes all files"}
+{"idx": 97, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "bloom filter ignores NULL-as-default conversion"}
+{"idx": 98, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "Negated float predicate pruned ignoring NaN"}
+{"idx": 99, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "NaN check misses Map, minmax prunes NaN"}
+{"idx": 100, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Stale stats of pending-renamed column used for pruning"}
+{"idx": 101, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "IN (nan) pruned by NaN-free min/max"}
+{"idx": 102, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "statistics dropped, estimates degrade, results correct"}
+{"idx": 103, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "divide/multiply monotonicity maps inf endpoint to NaN"}
+{"idx": 104, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "toStartOfDay assumed monotone past 2106 overflow"}
+{"idx": 105, "include": true, "clause": "C8", "seam": "M", "side": "C", "confidence": "high", "why": "toUnixTimestamp falsely monotone, PK pruning drops rows"}
+{"idx": 106, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "high", "why": "Partition key moduloLegacy vs signed modulo predicate"}
+{"idx": 107, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "Bloom filter hashes FixedString with wrong length"}
+{"idx": 108, "include": true, "clause": "C7", "seam": "M", "side": "P", "confidence": "high", "why": "icebergTruncate wrong for negatives, wrong partition values"}
+{"idx": 109, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "toRelativeHourNum falsely claims monotonicity at epoch"}
+{"idx": 110, "include": true, "clause": "other", "seam": "L", "side": "P", "confidence": "low", "why": "Legacy toTime persisted key values reinterpreted after upgrade"}
+{"idx": 111, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "high", "why": "Integer literal vs fractional DateTime64 minmax bound"}
+{"idx": 112, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "Text/ngram index tokenizes FixedString padding"}
+{"idx": 113, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Mutation pruning evaluates IN set at submission time"}
+{"idx": 114, "include": true, "clause": "C6", "seam": "L", "side": "C", "confidence": "high", "why": "TopK minmax ignores lightweight-delete mask"}
+{"idx": 115, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "Bloom filter hashes FixedString padding"}
+{"idx": 116, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "low", "why": "Non-deterministic ALIAS folded at mutation submission"}
+{"idx": 117, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "minmax over-prunes NaN for negated comparison"}
+{"idx": 118, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "pruning disabled, performance"}
+{"idx": 119, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "Minmax projection returns NULL bound as max"}
+{"idx": 120, "include": true, "clause": "C6", "seam": "L", "side": "C", "confidence": "high", "why": "GROUP BY answered from minmax_count projection"}
+{"idx": 121, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Skip index misresolves JSON path as map subcolumn"}
+{"idx": 122, "include": true, "clause": "other", "seam": "M", "side": "C", "confidence": "high", "why": "JSONAllPaths index vs matcher disagree on typed paths"}
+{"idx": 123, "include": true, "clause": "C6", "seam": "X", "side": "P", "confidence": "high", "why": "absent parquet stats recorded as all-null in col-stats"}
+{"idx": 124, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "low", "why": "Date format functions assumed order-preserving"}
+{"idx": 125, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "high", "why": "Transformed partition value read as exact timestamp"}
+{"idx": 126, "include": true, "clause": "C1", "seam": "M", "side": "P", "confidence": "high", "why": "NaN col-stats stored as 0.0/0.0 prune files"}
+{"idx": 127, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "Narrowing casts treated as order-preserving"}
+{"idx": 128, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "low", "why": "date_trunc partition expression pruning drops row"}
+{"idx": 129, "include": true, "clause": "C7", "seam": "X", "side": "C", "confidence": "low", "why": "MV compensation uses partition value instead of range"}
+{"idx": 130, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request"}
+{"idx": 131, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "high", "why": "Overflow in row-group filter for upcast long"}
+{"idx": 132, "include": true, "clause": "plumbing", "seam": "X", "side": "C", "confidence": "high", "why": "Column index pages unaligned without synchronization"}
+{"idx": 133, "include": true, "clause": "C3", "seam": "L", "side": "C", "confidence": "low", "why": "Hybrid to proleptic conversion in row-group pruning"}
+{"idx": 134, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "Cast of min/max stat to NULL during filtering"}
+{"idx": 135, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "Dictionary filter ignores nulls for notStartsWith"}
+{"idx": 136, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "Aggregate pushdown from metrics wrong with NaN"}
+{"idx": 137, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "spec proposal"}
+{"idx": 138, "include": true, "clause": "C7", "seam": "L", "side": "P", "confidence": "high", "why": "Truncate transform underflow breaks order"}
+{"idx": 139, "include": true, "clause": "C7", "seam": "L", "side": "P", "confidence": "high", "why": "Hour transform overflow breaks order"}
+{"idx": 140, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "low", "why": "Spark reads Trino-written bloom filters wrongly"}
+{"idx": 141, "include": true, "clause": "C4", "seam": "L", "side": "P", "confidence": "high", "why": "Binary partition bounds computed wrongly after delete"}
+{"idx": 142, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "residual cache reused across partitions, delete no-op"}
+{"idx": 143, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "negated filter on manifests table prunes everything"}
+{"idx": 144, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "Missing column with identity partition value pruned"}
+{"idx": 145, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "schema API issue"}
+{"idx": 146, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "metadata API stats wrong, no query wrong answer"}
+{"idx": 147, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "low", "why": "AND([NULL]) evaluated false prunes all row groups"}
+{"idx": 148, "include": true, "clause": "C6", "seam": "L", "side": "P", "confidence": "low", "why": "DV restore keeps stale bounds, may skip file"}
+{"idx": 149, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "projection pushdown, not skipping"}
+{"idx": 150, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "Row-group stats drop NaN rows for != predicates"}
+{"idx": 151, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Pushed filter dropped at runtime after schema adaptation"}
+{"idx": 152, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer projection pushdown"}
+{"idx": 153, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "volatile expression duplication, not skipping"}
+{"idx": 154, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "no wrong answer, test concern"}
+{"idx": 155, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Pushed get_field predicate never applied"}
+{"idx": 156, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "equivalence properties misuse, optimizer not skipping"}
+{"idx": 157, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "Join dynamic filter drops probe NULL for NOT IN"}
+{"idx": 158, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature, optimization follow-up"}
+{"idx": 159, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "filter pushed past limit, optimizer"}
+{"idx": 160, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "pushdown_filters regression wrong count; cause unstated"}
+{"idx": 161, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Partition-column filter never applied with pushdown"}
+{"idx": 162, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "projection pushdown, not skipping"}
+{"idx": 163, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "join filter pushdown optimizer, out of scope"}
+{"idx": 164, "include": true, "clause": "C6", "seam": "X", "side": "C", "confidence": "high", "why": "Missing row-group stats, other bounds reported exact"}
+{"idx": 165, "include": true, "clause": "C6", "seam": "X", "side": "C", "confidence": "high", "why": "Missing column stats read as no nulls"}
+{"idx": 166, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "filter statistics estimate, CBO, no wrong rows"}
+{"idx": 167, "include": true, "clause": "C6", "seam": "L", "side": "C", "confidence": "high", "why": "Inexact(0) promoted to Exact(0) folds COUNT(*)"}
+{"idx": 168, "include": true, "clause": "C6", "seam": "M", "side": "C", "confidence": "low", "why": "aggregate answered from collected stats returns null"}
+{"idx": 169, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "high", "why": "bloom filter hashing of small ints mismatched"}
+{"idx": 170, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "test infrastructure, no correctness issue"}
+{"idx": 171, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "overflow error parity, not skipping wrong answer"}
+{"idx": 172, "include": true, "clause": "plumbing", "seam": "X", "side": "C", "confidence": "low", "why": "Comet evaluates unrewritten Spark DPP subquery; rows lost"}
+{"idx": 173, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "low", "why": "bloom filter layout mismatch Spark 4.1 vs Comet might_contain"}
+{"idx": 174, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "high", "why": "pushed constant narrowed to physical float type"}
+{"idx": 175, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "LIMIT pushdown with volatile function, not skipping"}
+{"idx": 176, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer volatile filter"}
+{"idx": 177, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "pushed table filters dropped for in/out functions; unfiltered rows"}
+{"idx": 178, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "union_by_name pushdown maps filter to wrong column"}
+{"idx": 179, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request"}
+{"idx": 180, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "low", "why": "BLOB equality returns 0 rows, suspected row-group stats skipping"}
+{"idx": 181, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "variant rendering, not skipping"}
+{"idx": 182, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate function bug"}
+{"idx": 183, "include": true, "clause": "plumbing", "seam": "X", "side": "C", "confidence": "low", "why": "parameterized partition filter in delta_scan skips files"}
+{"idx": 184, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "remote database pushdown"}
+{"idx": 185, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "pushdown to remote OpenSearch, out of scope"}
+{"idx": 186, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "remote database pushdown"}
+{"idx": 187, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance, JDBC-style connector pushdown"}
+{"idx": 188, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC connector collation pushdown, out of scope"}
+{"idx": 189, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC connector collation pushdown, out of scope"}
+{"idx": 190, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC connector REAL pushdown, out of scope"}
+{"idx": 191, "include": true, "clause": "C5", "seam": "X", "side": "C", "confidence": "low", "why": "IS NULL partition predicate pushed to Glue wrong"}
+{"idx": 192, "include": true, "clause": "C4", "seam": "M", "side": "C", "confidence": "low", "why": "dynamic filtering on UUID column in Iceberg Parquet gives wrong rows"}
+{"idx": 193, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "S3 Select remote pushdown, akin to remote database pushdown"}
+{"idx": 194, "include": true, "clause": "C6", "seam": "M", "side": "P", "confidence": "high", "why": "writer derives file min/max ignoring row groups without stats"}
+{"idx": 195, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "window function bug"}
+{"idx": 196, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer filter trimming in CTE pushdown"}
+{"idx": 197, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "CSV predicate dropped, no summary"}
+{"idx": 198, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "predicate pushdown optimizer in-memory, not data skipping"}
+{"idx": 199, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "slice pushdown, not summary-based"}
+{"idx": 200, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "projection pushdown optimizer"}
+{"idx": 201, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown across join"}
+{"idx": 202, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown across join/select"}
+{"idx": 203, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "distributed GLOBAL IN pushdown, optimizer"}
+{"idx": 204, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "PREWHERE over mixed-schema Iceberg files maps wrong columns in DELETE"}
+{"idx": 205, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "view pushdown nondeterminism, optimizer"}
+{"idx": 206, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "CTE predicate pushdown with parallel replicas, optimizer"}
+{"idx": 207, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown past ARRAY JOIN"}
+{"idx": 208, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "optimizer alias pushdown"}
+{"idx": 209, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "high", "why": "padded FLBA stats/bloom vs trimmed String values"}
+{"idx": 210, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "lost pruning only, performance"}
+{"idx": 211, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "join ON condition pushdown, optimizer"}
+{"idx": 212, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "monotonicity guard misses toDateTime32/CAST spellings"}
+{"idx": 213, "include": true, "clause": "C2", "seam": "X", "side": "C", "confidence": "high", "why": "wrapping cast of literal handed to delta-kernel skipping"}
+{"idx": 214, "include": true, "clause": "C8", "seam": "L", "side": "P", "confidence": "high", "why": "wide int to DateTime wraps; false monotonicity claim"}
+{"idx": 215, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "setting ignored, no wrong answer"}
+{"idx": 216, "include": true, "clause": "C8", "seam": "M", "side": "C", "confidence": "high", "why": "toLastDayOf* wraps but claims monotone"}
+{"idx": 217, "include": true, "clause": "other", "seam": "L", "side": "P", "confidence": "high", "why": "stale skip index files under new index definition after ATTACH"}
+{"idx": 218, "include": true, "clause": "C4", "seam": "X", "side": "C", "confidence": "high", "why": "Iceberg uuid bounds decoded raw by ClickHouse"}
+{"idx": 219, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "text index tokens ignore Dynamic type coercion equality"}
+{"idx": 220, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "column pruning pass, not data skipping"}
+{"idx": 221, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "stored column confused with key expression name in pruning"}
+{"idx": 222, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "redundant comparison optimizer, not skipping"}
+{"idx": 223, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "SummingMergeTree FINAL column pruning, not skipping"}
+{"idx": 224, "include": true, "clause": "C8", "seam": "L", "side": "P", "confidence": "high", "why": "toStartOfInterval Date32 wraps despite monotonicity claim"}
+{"idx": 225, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "JSON skip index matched to wrong resolved column"}
+{"idx": 226, "include": true, "clause": "C2", "seam": "L", "side": "P", "confidence": "high", "why": "partition value from pre-lossy-codec data disagrees with stored"}
+{"idx": 227, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "indexHint pushed below LEFT JOIN, filter moved across join"}
+{"idx": 228, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "low", "why": "NULL constant not UNKNOWN in set index; granules pruned"}
+{"idx": 229, "include": true, "clause": "C3", "seam": "L", "side": "C", "confidence": "high", "why": "timezone mismatch rendering CAST String key vs constant"}
+{"idx": 230, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "deduplication cache, not skipping"}
+{"idx": 231, "include": true, "clause": "C8", "seam": "M", "side": "C", "confidence": "high", "why": "intDiv by negative treated as increasing"}
+{"idx": 232, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "combined skip index AND/OR merge prunes all granules"}
+{"idx": 233, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "high", "why": "archive file pruning sees archive path, rows inner path"}
+{"idx": 234, "include": true, "clause": "C8", "seam": "L", "side": "P", "confidence": "high", "why": "toDayOfWeek mode 2/3 false monotonicity claim"}
+{"idx": 235, "include": true, "clause": "C8", "seam": "M", "side": "C", "confidence": "high", "why": "regex fixed-prefix extraction wrong for flag group"}
+{"idx": 236, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "high", "why": "indexHint constant narrowed to UInt8, prunes all"}
+{"idx": 237, "include": true, "clause": "C8", "seam": "L", "side": "P", "confidence": "low", "why": "toWeek mode 8 wrong values falsify monotonicity"}
+{"idx": 238, "include": true, "clause": "other", "seam": "L", "side": "P", "confidence": "low", "why": "text index granule pruning drops data, thin"}
+{"idx": 239, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "toYYYYMM partition pruning wrong for !="}
+{"idx": 240, "include": true, "clause": "other", "seam": "L", "side": "P", "confidence": "low", "why": "JSON minmax extremes wrong; automated finding"}
+{"idx": 241, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "correlated subquery semantics"}
+{"idx": 242, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "high", "why": "condition cache poisoned with other workers' row groups"}
+{"idx": 243, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "high", "why": "Date literal hashed as seconds in bloom index"}
+{"idx": 244, "include": true, "clause": "other", "seam": "L", "side": "P", "confidence": "high", "why": "new index pruned with old index files during pending mutation"}
+{"idx": 245, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "high", "why": "DateTime64 key vs DateTime constant bound rounded to seconds"}
+{"idx": 246, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "empty hive listing cached, partition filters drop rows"}
+{"idx": 247, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "rt view pushdown on base file ignores merged log records"}
+{"idx": 248, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "duplicate"}
+{"idx": 249, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "investigation task, no confirmed wrong answer"}
+{"idx": 250, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "pruning effectiveness only"}
+{"idx": 251, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CLI stats output, not skipping"}
+{"idx": 252, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "static review only, no reproduction"}
+{"idx": 253, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate function bug"}
+{"idx": 254, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "statistics collection settings"}
+{"idx": 255, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO stale statistics"}
+{"idx": 256, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "config parsing"}
+{"idx": 257, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "zone map row count semantics, no wrong answer shown"}
+{"idx": 258, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "low", "why": "column pruned after GIN index filter still needed"}
+{"idx": 259, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "date_trunc hour vs day partition pruning wrong"}
+{"idx": 260, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request"}
+{"idx": 261, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "window function bug"}
+{"idx": 262, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "usage question"}
+{"idx": 263, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "type widening with pushed filter returns wrong results"}
+{"idx": 264, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "NOT negates undetermined metadata filter bits, skips row group"}
+{"idx": 265, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "high", "why": "runtime bloom filter hash ignores collation equality"}
+{"idx": 266, "include": true, "clause": "C3", "seam": "L", "side": "C", "confidence": "high", "why": "Date stats compared via java.sql.Date timezone dependent"}
+{"idx": 267, "include": true, "clause": "other", "seam": "M", "side": "C", "confidence": "high", "why": "bloom filter hash differs Java vs C++ ORC reader"}
+{"idx": 268, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "limit pushdown, optimizer"}
+{"idx": 269, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "low", "why": "bucket pruning returns wrong rows"}
+{"idx": 270, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "table statistics display"}
+{"idx": 271, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "low", "why": "pushdown skipped but storage handler assumed to enforce predicate"}
+{"idx": 272, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO statistics"}
+{"idx": 273, "include": true, "clause": "C2", "seam": "X", "side": "C", "confidence": "low", "why": "runtime min-max filters on decimal pushed to Kudu wrong"}
+{"idx": 274, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "runtime filters on partitions with Iceberg delete files"}
+{"idx": 275, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown across join"}
+{"idx": 276, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown into view"}
+{"idx": 277, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "non-injective content mapping breaks negated manifest pruning"}
+{"idx": 278, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "Parquet bloom filter prunes all files on Linux"}
+{"idx": 279, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance improvement"}
+{"idx": 280, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "high", "why": "decimal page bounds typed Int/Long, compare None prunes"}
+{"idx": 281, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "missed pruning only"}
+{"idx": 282, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "protocol RFC"}
+{"idx": 283, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "lost pruning, performance"}
+{"idx": 284, "include": true, "clause": "C6", "seam": "L", "side": "P", "confidence": "low", "why": "missing stats with struct fields still prune files"}
+{"idx": 285, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "design discussion about pushdown support"}
+{"idx": 286, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "writer encryption bug, not skipping"}
+{"idx": 287, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error, not wrong answer"}
+{"idx": 288, "include": true, "clause": "other", "seam": "L", "side": "P", "confidence": "low", "why": "geospatial statistics wrong bbox for Triangle WKB"}
+{"idx": 289, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "severed dynamic filter likely loses pruning only"}
+{"idx": 290, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "dynamic filter confuses same-named grouping columns"}
+{"idx": 291, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "high", "why": "dynamic filter remapped to wrong duplicate alias"}
+{"idx": 292, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "high", "why": "dynamic filter wrong column through FilterExec projection"}
+{"idx": 293, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request"}
+{"idx": 294, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "CAST string stats to int not order-preserving; MIN/MAX wrong"}
+{"idx": 295, "include": true, "clause": "C1", "seam": "X", "side": "C", "confidence": "high", "why": "NaN not in Parquet stats; over-aggressive float pruning"}
+{"idx": 296, "include": true, "clause": "C6", "seam": "L", "side": "P", "confidence": "high", "why": "Exact(0) row count with empty grouping set"}
+{"idx": 297, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "low", "why": "i8/i16 Parquet statistics extracted incorrectly"}
+{"idx": 298, "include": true, "clause": "C4", "seam": "X", "side": "P", "confidence": "low", "why": "bad string statistics in Parquet file, equality returns 0"}
+{"idx": 299, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "partition filter errors ignored, results instead of error"}
+{"idx": 300, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "refactor follow-up; underlying bugs filed separately"}
+{"idx": 301, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "aggregate dynamic filter on shared scan prunes needed rows"}
+{"idx": 302, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "functional gap, not skipping"}
+{"idx": 303, "include": true, "clause": "plumbing", "seam": "X", "side": "C", "confidence": "high", "why": "AQE reuses exchange despite different DPP filters"}
+{"idx": 304, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "INT96 values misread by scan itself"}
+{"idx": 305, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "bloom filter pushed to probe before later spill rounds"}
+{"idx": 306, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "optimizer null simplification from stats, not skipping"}
+{"idx": 307, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "binder error"}
+{"idx": 308, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "stats-driven fast path in function, not skipping"}
+{"idx": 309, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "crash"}
+{"idx": 310, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "DELETE RETURNING, not skipping"}
+{"idx": 311, "include": true, "clause": "C7", "seam": "X", "side": "C", "confidence": "low", "why": "DuckDB iceberg over-prunes months partitions, thin report"}
+{"idx": 312, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error log on missing stats"}
+{"idx": 313, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "in-scan dictionary filter evaluation"}
+{"idx": 314, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO statistics"}
+{"idx": 315, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "describe output"}
+{"idx": 316, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "group_by_dynamic, not skipping"}
+{"idx": 317, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error instead of empty, not wrong answer"}
+{"idx": 318, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "low", "why": "nullable coalesce key pruning loses rows"}
+{"idx": 319, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer join key pushdown"}
+{"idx": 320, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "minmax NaN in Array/Map not relaxed"}
+{"idx": 321, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "fails closed, performance"}
+{"idx": 322, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "top-k skip index and dynamic filter mishandle NaN"}
+{"idx": 323, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "high", "why": "bloom analysis byte-wise vs FixedString equality"}
+{"idx": 324, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "IS NULL key analysis uses table type not resolved type"}
+{"idx": 325, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "error vs silent result, query validity issue"}
+{"idx": 326, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "assumeNotNull partition pruning drops NULL rows"}
+{"idx": 327, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "missed pruning only, says no wrong answer"}
+{"idx": 328, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "curve monotonicity guard skips Nullable UInt64"}
+{"idx": 329, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "negated range prunes NaN granule"}
+{"idx": 330, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "ngram tokenizer fabricates n-gram from LIKE escapes"}
+{"idx": 331, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "external readers lose pruning, no wrong answer"}
+{"idx": 332, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "bloom filter used under NOT has, drops rows"}
+{"idx": 333, "include": true, "clause": "other", "seam": "M", "side": "P", "confidence": "high", "why": "stale skip index hardlinked after ALTER UPDATE"}
+{"idx": 334, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "bloom_filter IN with empty array misses rows"}
+{"idx": 335, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request"}
+{"idx": 336, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "lost pruning only"}
+{"idx": 337, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "StartsWith translated to wrong min/max range"}
+{"idx": 338, "include": true, "clause": "other", "seam": "M", "side": "P", "confidence": "low", "why": "metadata table max values wrong, empty results"}
+{"idx": 339, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "MV rewrite missed"}
+{"idx": 340, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer nondeterministic pushdown"}
+{"idx": 341, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "statistics health"}
+{"idx": 342, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate function bug"}
+{"idx": 343, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "race with dynamic filter pushdown in probe spill"}
+{"idx": 344, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC pushdown"}
+{"idx": 345, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown nondeterministic function"}
+{"idx": 346, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer TopN"}
+{"idx": 347, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "expression folding"}
+{"idx": 348, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "join conversion optimizer"}
+{"idx": 349, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "metastore aggregate stats for CBO"}
+{"idx": 350, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "MERGE plan, not skipping"}
+{"idx": 351, "include": true, "clause": "C1", "seam": "L", "side": "P", "confidence": "high", "why": "first-value NaN yields wrong Parquet stats"}
+{"idx": 352, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "column resolution in scan, not skipping"}
+{"idx": 353, "include": true, "clause": "C5", "seam": "X", "side": "C", "confidence": "high", "why": "required-in-optional field null pruning drops files"}
+{"idx": 354, "include": true, "clause": "C5", "seam": "M", "side": "P", "confidence": "high", "why": "null counts under null struct are zero"}
+{"idx": 355, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "manifest sizes, not wrong answer"}
+{"idx": 356, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "row group size enforcement"}
+{"idx": 357, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "vectorized decimal decoding in scan, not skipping"}
+{"idx": 358, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "commit loss in Flink sink, not skipping"}
+{"idx": 359, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "commit data loss, not skipping"}
+{"idx": 360, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "manifest serialization field positions, not pruning"}
+{"idx": 361, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "delete API drops explicit files, not skipping"}
+{"idx": 362, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "manifest snapshot_id metadata, not skipping"}
+{"idx": 363, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "scan options not propagated, error not wrong answer"}
+{"idx": 364, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "row group selected for every overlapping split duplicates rows"}
+{"idx": 365, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic, no wrong answer"}
+{"idx": 366, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "duplicate file check, commit validation"}
+{"idx": 367, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "concurrent log write data loss"}
+{"idx": 368, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "low", "why": "partition column Utf8View pruning returns zero rows in join"}
+{"idx": 369, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "buffer length accounting, not correctness"}
+{"idx": 370, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "high", "why": "empty string partition value not normalized to null, IS NULL skipping"}
+{"idx": 371, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "stats config mismatch only loses pruning"}
+{"idx": 372, "include": true, "clause": "C6", "seam": "X", "side": "P", "confidence": "low", "why": "tightBounds kept after DV update, wrong MIN/MAX from metadata"}
+{"idx": 373, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "endianness mostly codec bugs"}
+{"idx": 374, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "enhancement"}
+{"idx": 375, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "join bug, not skipping"}
+{"idx": 376, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error, not wrong answer"}
+{"idx": 377, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request for API"}
+{"idx": 378, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "compute kernel null buffer bug"}
+{"idx": 379, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer epic, out of scope"}
+{"idx": 380, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request"}
+{"idx": 381, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "window function bug"}
+{"idx": 382, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "volatile expression rewrite"}
+{"idx": 383, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO statistics selectivity"}
+{"idx": 384, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "join projection optimizer"}
+{"idx": 385, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "filter remap through projection, optimizer out of scope"}
+{"idx": 386, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer anti join pushdown"}
+{"idx": 387, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error, not wrong answer"}
+{"idx": 388, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer filter remapping through operators"}
+{"idx": 389, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance, projection embedding"}
+{"idx": 390, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "refactor"}
+{"idx": 391, "include": true, "clause": "other", "seam": "X", "side": "P", "confidence": "low", "why": "interval analysis of NOT marks satisfiable range empty for pushed bounds"}
+{"idx": 392, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "benchmark parser settings"}
+{"idx": 393, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "FFI umbrella, dynamic filter severed loses pruning"}
+{"idx": 394, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "statistics merge, no wrong answer shown"}
+{"idx": 395, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "benchmark wrong result, cause unknown"}
+{"idx": 396, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "benchmark wrong result, cause unknown"}
+{"idx": 397, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "benchmark wrong result, cause unknown"}
+{"idx": 398, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "topk aggregation bug"}
+{"idx": 399, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "dynamic filter hash routing mismatches value-based file partitioning"}
+{"idx": 400, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "listing drops paths, not summary-based"}
+{"idx": 401, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "Delta format replaced, DV lost, not skipping"}
+{"idx": 402, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "plan data key collision duplicates rows, not skipping"}
+{"idx": 403, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "struct schema reconciliation in reader"}
+{"idx": 404, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "filter bound to virtual filename not real column"}
+{"idx": 405, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer filter pushdown"}
+{"idx": 406, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "crash"}
+{"idx": 407, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "residual filter operator wrong, not skipping"}
+{"idx": 408, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance"}
+{"idx": 409, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer filter past DISTINCT"}
+{"idx": 410, "include": true, "clause": "C5", "seam": "L", "side": "P", "confidence": "high", "why": "row group null stats stale after WAL replay of NULL updates"}
+{"idx": 411, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC empty metadata result"}
+{"idx": 412, "include": true, "clause": "C4", "seam": "L", "side": "P", "confidence": "low", "why": "enum parquet stats order wrong, min/max from stats"}
+{"idx": 413, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate function collation bug"}
+{"idx": 414, "include": true, "clause": "plumbing", "seam": "X", "side": "C", "confidence": "low", "why": "unsupported filters mishandled in pushdown to delta kernel"}
+{"idx": 415, "include": true, "clause": "C7", "seam": "X", "side": "P", "confidence": "high", "why": "bucket transform on UUID wrong, pruning drops files"}
+{"idx": 416, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature; writer metadata key"}
+{"idx": 417, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "remote database pushdown out of scope"}
+{"idx": 418, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature, Glue pushdown disabled"}
+{"idx": 419, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "security feature request"}
+{"idx": 420, "include": true, "clause": "C5", "seam": "X", "side": "C", "confidence": "low", "why": "nested null check pushdown with required inner field drops rows"}
+{"idx": 421, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC aggregation pushdown out of scope"}
+{"idx": 422, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "high", "why": "parquet pushdown maps columns incorrectly"}
+{"idx": 423, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "remote aggregation pushdown out of scope"}
+{"idx": 424, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "Pinot remote pushdown out of scope"}
+{"idx": 425, "include": true, "clause": "C2", "seam": "X", "side": "C", "confidence": "high", "why": "float statistics compared with double literal prune rows"}
+{"idx": 426, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO statistics write failure"}
+{"idx": 427, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "overwrite data loss, not skipping"}
+{"idx": 428, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "high", "why": "column index page skipping drifts row positions, wrong DELETE"}
+{"idx": 429, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "partition filter dropped in ACID DELETE, deletes too much"}
+{"idx": 430, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "partition filter dropped in ACID UPDATE, updates too much"}
+{"idx": 431, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "manifest list deleted after timeout"}
+{"idx": 432, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "error vs null in filter evaluation"}
+{"idx": 433, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown over grouping sets"}
+{"idx": 434, "include": true, "clause": "C2", "seam": "M", "side": "C", "confidence": "low", "why": "float map subscript truncated in pushed subfield"}
+{"idx": 435, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer cardinality bug"}
+{"idx": 436, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate window bug"}
+{"idx": 437, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate NaN bug"}
+{"idx": 438, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer projection pushdown"}
+{"idx": 439, "include": true, "clause": "C3", "seam": "L", "side": "C", "confidence": "high", "why": "tz-aware timestamp predicate prefilter returns zero"}
+{"idx": 440, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer concat tail"}
+{"idx": 441, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer filter past limit"}
+{"idx": 442, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "projection pushdown optimizer"}
+{"idx": 443, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "low", "why": "parquet equality filter on empty string loses rows"}
+{"idx": 444, "include": true, "clause": "C6", "seam": "L", "side": "C", "confidence": "low", "why": "row count from metadata ignores n_rows"}
+{"idx": 445, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown boundary"}
+{"idx": 446, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer predicate pushdown"}
+{"idx": 447, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "high", "why": "categorical is_in statistics skip file wrongly"}
+{"idx": 448, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "cache sample groupby bug"}
+{"idx": 449, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "sorted-flag aggregate, not data skipping"}
+{"idx": 450, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CSV reader row count"}
+{"idx": 451, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "foreign database pushdown out of scope"}
+{"idx": 452, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "distributed shard pushdown of dictionary function"}
+{"idx": 453, "include": true, "clause": "C5", "seam": "X", "side": "C", "confidence": "high", "why": "NULL inherited lineage values filtered before inheritance"}
+{"idx": 454, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer join pushdown of volatile"}
+{"idx": 455, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer clones filter across join"}
+{"idx": 456, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "external database pushdown out of scope"}
+{"idx": 457, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "high", "why": "key literal reinterpreted days vs seconds"}
+{"idx": 458, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "UUID empty() pushdown, unclear skipping"}
+{"idx": 459, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown over aggregate"}
+{"idx": 460, "include": true, "clause": "C8", "seam": "L", "side": "P", "confidence": "high", "why": "toDayOfWeek monotonicity uses server timezone, primary key prunes rows"}
+{"idx": 461, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "mapKeys bloom index regression drops rows"}
+{"idx": 462, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CASE expression bug"}
+{"idx": 463, "include": true, "clause": "other", "seam": "M", "side": "C", "confidence": "low", "why": "projection index from old definition used after re-add"}
+{"idx": 464, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "lost pruning only, results unchanged"}
+{"idx": 465, "include": true, "clause": "C8", "seam": "M", "side": "C", "confidence": "high", "why": "empty flag group breaks regex prefix range"}
+{"idx": 466, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "modulo semantics change makes old primary index inconsistent"}
+{"idx": 467, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "low", "why": "set index cast of named tuple by name vs positional compare"}
+{"idx": 468, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "shard pruning applied to wrong table by alias"}
+{"idx": 469, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "_table virtual filter prunes tables despite physical column"}
+{"idx": 470, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error, column pruning"}
+{"idx": 471, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "row policy default columns, not skipping"}
+{"idx": 472, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "high", "why": "text index padding check prunes matching rows"}
+{"idx": 473, "include": true, "clause": "C7", "seam": "L", "side": "P", "confidence": "high", "why": "inner table partition expression differs from reported one"}
+{"idx": 474, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "vector index search bounded to n drops tied rows"}
+{"idx": 475, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "cast-key constant not converted, point range wrong"}
+{"idx": 476, "include": true, "clause": "C8", "seam": "L", "side": "P", "confidence": "high", "why": "toDate claimed monotonic while wrapping, mis-prunes key"}
+{"idx": 477, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "index skipped, lost pruning only"}
+{"idx": 478, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "LIKE rewrite optimizer"}
+{"idx": 479, "include": true, "clause": "C7", "seam": "L", "side": "P", "confidence": "high", "why": "TTL SET on partition key makes partition metadata stale"}
+{"idx": 480, "include": true, "clause": "C8", "seam": "L", "side": "P", "confidence": "high", "why": "periodic toMillisecond claimed monotonic, prunes granules"}
+{"idx": 481, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "read-in-order sorting, not skipping"}
+{"idx": 482, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "partition pruning mishandles NaN in NOT predicate"}
+{"idx": 483, "include": true, "clause": "C1", "seam": "L", "side": "C", "confidence": "high", "why": "signed zero granule pruned through injective float key"}
+{"idx": 484, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance, lost pruning"}
+{"idx": 485, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "vector index limit overflow sentinel prunes all granules"}
+{"idx": 486, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "high", "why": "DateTime64 constant cast to String at wrong scale in key analysis"}
+{"idx": 487, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error, array join pruning"}
+{"idx": 488, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer top-k"}
+{"idx": 489, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "no merge-on-read, not skipping"}
+{"idx": 490, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JIT aggregate comparison bug"}
+{"idx": 491, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "TTL info lost, not query skipping"}
+{"idx": 492, "include": true, "clause": "C4", "seam": "L", "side": "C", "confidence": "high", "why": "min/max from index wrong with reverse sort key"}
+{"idx": 493, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "backup drops patch parts"}
+{"idx": 494, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "manifest list corruption, read error"}
+{"idx": 495, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "orphan file data loss"}
+{"idx": 496, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "enhancement, performance"}
+{"idx": 497, "include": true, "clause": "C1", "seam": "L", "side": "P", "confidence": "high", "why": "NaN corrupts float stats, ignore them"}
+{"idx": 498, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "writer corruption, not skipping"}
+{"idx": 499, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "stale data cache, not pruning state"}
+{"idx": 500, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "skipping no-op, performance"}
+{"idx": 501, "include": true, "clause": "C6", "seam": "M", "side": "C", "confidence": "high", "why": "null column stats for complex cols skip all files"}
+{"idx": 502, "include": true, "clause": "C8", "seam": "X", "side": "C", "confidence": "low", "why": "CAST on string partition pushed to Iceberg wrongly"}
+{"idx": 503, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "value predicate pushed below unique-key merge loses newest version"}
+{"idx": 504, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "Elasticsearch remote pushdown out of scope"}
+{"idx": 505, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "delete predicates applied to zone maps filter wrong pages"}
+{"idx": 506, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "enhancement, lost pushdown"}
+{"idx": 507, "include": true, "clause": "C6", "seam": "L", "side": "P", "confidence": "low", "why": "empty GIN index used for skipping returns wrong count"}
+{"idx": 508, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "load type length mismatch"}
+{"idx": 509, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "global dict truncation, not skipping"}
+{"idx": 510, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error swallowing in statistics"}
+{"idx": 511, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "missing rowset errors"}
+{"idx": 512, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate dialect bug"}
+{"idx": 513, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "window function bug"}
+{"idx": 514, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "parquet dictionary decoding returns NULL, not skipping"}
+{"idx": 515, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "low", "why": "bloom filter applied through trim() loses rows"}
+{"idx": 516, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "sqlancer report, cause unknown"}
+{"idx": 517, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "thin sqlancer report, cause unknown"}
+{"idx": 518, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request cache refresh"}
+{"idx": 519, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "tracking issue for features"}
+{"idx": 520, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "window aggregate bug"}
+{"idx": 521, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "low", "why": "positional deletes misapplied across row groups"}
+{"idx": 522, "include": true, "clause": "C5", "seam": "X", "side": "C", "confidence": "low", "why": "null partition splits not skipped while filter dropped"}
+{"idx": 523, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC pushdown"}
+{"idx": 524, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "storage-partitioned join duplication, not skipping"}
+{"idx": 525, "include": true, "clause": "C6", "seam": "L", "side": "C", "confidence": "high", "why": "null bounds for complex types prune all cached batches"}
+{"idx": 526, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "low", "why": "partition column also in file, pushdown count wrong"}
+{"idx": 527, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "metadata dropped in nested pruning"}
+{"idx": 528, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CSV column pruning, not skipping"}
+{"idx": 529, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "AQE cache partitioning data loss"}
+{"idx": 530, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "low", "why": "binary partition value decoded wrong in vectorized path"}
+{"idx": 531, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer limit pushdown, out of scope"}
+{"idx": 532, "include": true, "clause": "C1", "seam": "M", "side": "P", "confidence": "high", "why": "NaN in Parquet float stats makes row-group filter skip rows"}
+{"idx": 533, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "dictionary filter drops nulls for not-equals"}
+{"idx": 534, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer PPD"}
+{"idx": 535, "include": true, "clause": "other", "seam": "X", "side": "C", "confidence": "low", "why": "ORC PPD wrong after column type change timestamp/date"}
+{"idx": 536, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer union"}
+{"idx": 537, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "feature/follow-up, no reported wrong answer"}
+{"idx": 538, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "scanner bug, not skipping"}
+{"idx": 539, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer join/union, out of scope"}
+{"idx": 540, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "high", "why": "escaped string partition value mismatched in pruning"}
+{"idx": 541, "include": true, "clause": "C3", "seam": "X", "side": "C", "confidence": "high", "why": "stat filtering ignores legacy UTC timestamp conversion, DST"}
+{"idx": 542, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature follow-up"}
+{"idx": 543, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "feature to re-enable stat filtering"}
+{"idx": 544, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "design discussion"}
+{"idx": 545, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "skipping before log replay dedup resurrects removed file"}
+{"idx": 546, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance"}
+{"idx": 547, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 548, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 549, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic only"}
+{"idx": 550, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer limit"}
+{"idx": 551, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "options ignored, no wrong answer shown"}
+{"idx": 552, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "documentation"}
+{"idx": 553, "include": true, "clause": "C1", "seam": "X", "side": "C", "confidence": "high", "why": "duckdb misreads arrow NaN-excluded min/max stats"}
+{"idx": 554, "include": true, "clause": "C7", "seam": "X", "side": "C", "confidence": "low", "why": "partition values keyed by physical name ignored, all NULL"}
+{"idx": 555, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "planning nondeterminism, JDBC"}
+{"idx": 556, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "commit retry duplicate"}
+{"idx": 557, "include": true, "clause": "other", "seam": "X", "side": "P", "confidence": "low", "why": "committed inserts invisible to readers; likely metadata/stats"}
+{"idx": 558, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "stats reporting, no wrong answer"}
+{"idx": 559, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "lost pruning, results correct"}
+{"idx": 560, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic only"}
+{"idx": 561, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance feature"}
+{"idx": 562, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "sort order violated, no wrong answer shown"}
+{"idx": 563, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "index bypassed, performance"}
+{"idx": 564, "include": true, "clause": "C7", "seam": "X", "side": "C", "confidence": "low", "why": "identity partition value from manifest not used, NULL rows"}
+{"idx": 565, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 566, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 567, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "cannot read index, no wrong answer"}
+{"idx": 568, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 569, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown below aggregate"}
+{"idx": 570, "include": true, "clause": "C2", "seam": "M", "side": "C", "confidence": "high", "why": "decimal literal truncated to long in ORC SearchArgument"}
+{"idx": 571, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "charset in expression, not skipping"}
+{"idx": 572, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "design discussion"}
+{"idx": 573, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "min/max filtering wrong for narrowed int column types"}
+{"idx": 574, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "runtime filter on dictionary ignores NULLs, skips row groups"}
+{"idx": 575, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 576, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature request"}
+{"idx": 577, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "orphan file, no wrong answer"}
+{"idx": 578, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "refactoring"}
+{"idx": 579, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 580, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "property ignored, no wrong answer"}
+{"idx": 581, "include": true, "clause": "C7", "seam": "X", "side": "C", "confidence": "low", "why": "partition filter yields no rows with datafusion"}
+{"idx": 582, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "write value swap, not skipping"}
+{"idx": 583, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance"}
+{"idx": 584, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 585, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "API feature"}
+{"idx": 586, "include": true, "clause": "other", "seam": "X", "side": "P", "confidence": "high", "why": "wrong file_offset breaks row-group split assignment"}
+{"idx": 587, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 588, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance"}
+{"idx": 589, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "error message request, filter ignored by design"}
+{"idx": 590, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error, not wrong answer"}
+{"idx": 591, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "duplicate"}
+{"idx": 592, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "reader error regression"}
+{"idx": 593, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance"}
+{"idx": 594, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "memory corruption, not skipping"}
+{"idx": 595, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "FFI downcast, not skipping"}
+{"idx": 596, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer limit"}
+{"idx": 597, "include": true, "clause": "plumbing", "seam": "X", "side": "C", "confidence": "high", "why": "row filter uses wrong parquet leaf indices with structs"}
+{"idx": 598, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "explain display"}
+{"idx": 599, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "subquery planning"}
+{"idx": 600, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer subquery pushdown"}
+{"idx": 601, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance"}
+{"idx": 602, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate function bug"}
+{"idx": 603, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error only"}
+{"idx": 604, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate function bug"}
+{"idx": 605, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "expression simplifier"}
+{"idx": 606, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "usage/error"}
+{"idx": 607, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer limit/offset"}
+{"idx": 608, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 609, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 610, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "triage summary"}
+{"idx": 611, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "nested field match, not skipping"}
+{"idx": 612, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error parity"}
+{"idx": 613, "include": true, "clause": "C1", "seam": "X", "side": "P", "confidence": "high", "why": "-0.0 and 0.0 merged into one partition"}
+{"idx": 614, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "triage summary"}
+{"idx": 615, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "cleanup feature"}
+{"idx": 616, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "crash"}
+{"idx": 617, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "crash"}
+{"idx": 618, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "cardinality estimate, not data skipping"}
+{"idx": 619, "include": true, "clause": "C4", "seam": "M", "side": "C", "confidence": "low", "why": "MIN/MAX from parquet stats truncated to 8 bytes"}
+{"idx": 620, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "window function"}
+{"idx": 621, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "crash"}
+{"idx": 622, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 623, "include": true, "clause": "C7", "seam": "X", "side": "C", "confidence": "low", "why": "!= partition pruning misreads checkpoint partition values"}
+{"idx": 624, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "HTTP error"}
+{"idx": 625, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC connector pushdown, out of scope"}
+{"idx": 626, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "ordering optimizer"}
+{"idx": 627, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "remote connector pushdown"}
+{"idx": 628, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance/remote connector"}
+{"idx": 629, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "remote connector duplicates"}
+{"idx": 630, "include": true, "clause": "C4", "seam": "X", "side": "C", "confidence": "high", "why": "float raw-bit ordering wrong for parquet stats comparison"}
+{"idx": 631, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "metadata table display"}
+{"idx": 632, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "timestamp decoding, not skipping"}
+{"idx": 633, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "release notes"}
+{"idx": 634, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "limit through join"}
+{"idx": 635, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate function NaN"}
+{"idx": 636, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "expression optimizer"}
+{"idx": 637, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "hive partition pruning with is_in drops partitions"}
+{"idx": 638, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "cast semantics"}
+{"idx": 639, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "slice optimizer overflow"}
+{"idx": 640, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "limit after map_groups"}
+{"idx": 641, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 642, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "not implemented error"}
+{"idx": 643, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "conversion on ingest"}
+{"idx": 644, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "join semantics"}
+{"idx": 645, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "KeyCondition folds NULL to false; exact count inflated"}
+{"idx": 646, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "lost parallelism"}
+{"idx": 647, "include": true, "clause": "C6", "seam": "X", "side": "C", "confidence": "high", "why": "count from numRecords ignores deletion vectors"}
+{"idx": 648, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "durability"}
+{"idx": 649, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "sleep behaviour"}
+{"idx": 650, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "low", "why": "FixedString padding conversion makes JSON skip index drop rows"}
+{"idx": 651, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "text index needle padding mismatch with stored terms"}
+{"idx": 652, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "analyzer constant folding, not skipping"}
+{"idx": 653, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "low", "why": "nondeterministic key expression claimed deterministic; pruning drops rows"}
+{"idx": 654, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "toDayOfWeek monotonicity uses session zone, prunes parts"}
+{"idx": 655, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "low", "why": "monotonic check on wrong type misses Date-DateTime overflow"}
+{"idx": 656, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "index unused; wrong result from tokenizer not skipping"}
+{"idx": 657, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "low", "why": "wide int bare key column read as condition, prunes rows"}
+{"idx": 658, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "lost optimization"}
+{"idx": 659, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "keeper ACL"}
+{"idx": 660, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "data loss on rename, not skipping"}
+{"idx": 661, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "read-in-order monotonicity, not data skipping"}
+{"idx": 662, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "stale query condition cache marks skip row groups"}
+{"idx": 663, "include": true, "clause": "other", "seam": "L", "side": "C", "confidence": "high", "why": "Enum rewritten to name before bloom hashing"}
+{"idx": 664, "include": true, "clause": "C2", "seam": "L", "side": "C", "confidence": "low", "why": "bloom filter constant rebased Date as seconds, drops rows"}
+{"idx": 665, "include": true, "clause": "C3", "seam": "X", "side": "C", "confidence": "high", "why": "Delta partition timestamps parsed in session zone"}
+{"idx": 666, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "deletion vectors ignored, not skipping"}
+{"idx": 667, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "join reorder"}
+{"idx": 668, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "cache logical error"}
+{"idx": 669, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance"}
+{"idx": 670, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "writer abort"}
+{"idx": 671, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "vectored read fallback duplicates pages, misaligned row selection"}
+{"idx": 672, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 673, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "exception swallowed, no wrong answer"}
+{"idx": 674, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "cache bug"}
+{"idx": 675, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "benchmark"}
+{"idx": 676, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "schema bug, not skipping"}
+{"idx": 677, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "design discussion"}
+{"idx": 678, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "tests"}
+{"idx": 679, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "refactor"}
+{"idx": 680, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "predicate order in binlog stream, no summary"}
+{"idx": 681, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "roadmap"}
+{"idx": 682, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "compaction error"}
+{"idx": 683, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "compaction loses TSO column values, not skipping"}
+{"idx": 684, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "filters lost in plan translation, not skipping summary"}
+{"idx": 685, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "flaky test"}
+{"idx": 686, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "pushed predicate ignores delete vectors, stale rows"}
+{"idx": 687, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "limit pushdown"}
+{"idx": 688, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 689, "include": true, "clause": "C8", "seam": "L", "side": "C", "confidence": "high", "why": "NGRAM bloom probe ignores LOWER transform, false negatives"}
+{"idx": 690, "include": true, "clause": "plumbing", "seam": "X", "side": "C", "confidence": "high", "why": "vectorized reader skips nulls wrongly with column index"}
+{"idx": 691, "include": true, "clause": "C7", "seam": "L", "side": "C", "confidence": "low", "why": "partition value type inference changes values like 00"}
+{"idx": 692, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "stale table data cache, not pruning"}
+{"idx": 693, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "stale table data cache"}
+{"idx": 694, "include": true, "clause": "C6", "seam": "X", "side": "C", "confidence": "high", "why": "missing min/max read as 0 by parquet-mr filter"}
+{"idx": 695, "include": true, "clause": "plumbing", "seam": "X", "side": "C", "confidence": "high", "why": "pushed filter uses wrong-case column name, no rows"}
+{"idx": 696, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer pushdown"}
+{"idx": 697, "include": true, "clause": "plumbing", "seam": "M", "side": "C", "confidence": "high", "why": "DPP on struct key prunes all partitions"}
+{"idx": 698, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "stale table data cache"}
+{"idx": 699, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "stale table data cache"}
+{"idx": 700, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer reordering"}
+{"idx": 701, "include": true, "clause": "C5", "seam": "X", "side": "C", "confidence": "high", "why": "missing hasNull read as false; IS NULL filters all rows"}
+{"idx": 702, "include": true, "clause": "other", "seam": "X", "side": "P", "confidence": "high", "why": "wrong file_offset breaks row-group split filtering"}
+{"idx": 703, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "test suppression"}
+{"idx": 704, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "test plan"}
+{"idx": 705, "include": true, "clause": "C3", "seam": "L", "side": "C", "confidence": "high", "why": "stats reader skips timestamp conversion in batch decode"}
+{"idx": 706, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer join predicate"}
+{"idx": 707, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "empty count NA, aggregate behaviour"}

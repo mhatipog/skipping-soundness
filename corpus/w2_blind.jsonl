@@ -1,0 +1,136 @@
+{"idx": 1136, "project": "apache/arrow-rs", "labels": ["parquet"]}
+{"idx": 1137, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1138, "project": "apache/arrow-rs", "labels": ["parquet", "bug", "help wanted"]}
+{"idx": 1139, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1140, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1141, "project": "apache/arrow-rs", "labels": ["bug"]}
+{"idx": 1142, "project": "apache/arrow-rs", "labels": ["bug"]}
+{"idx": 1143, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1144, "project": "apache/arrow-rs", "labels": ["parquet", "bug", "help wanted"]}
+{"idx": 1145, "project": "apache/arrow-rs", "labels": ["bug"]}
+{"idx": 1146, "project": "apache/arrow-rs", "labels": []}
+{"idx": 1147, "project": "apache/arrow-rs", "labels": ["parquet", "bug"]}
+{"idx": 1148, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1149, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1150, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1151, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1152, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1153, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1154, "project": "apache/datafusion", "labels": []}
+{"idx": 1155, "project": "apache/datafusion", "labels": []}
+{"idx": 1156, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1157, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1158, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1159, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1160, "project": "apache/datafusion", "labels": []}
+{"idx": 1161, "project": "apache/datafusion", "labels": []}
+{"idx": 1162, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1163, "project": "apache/datafusion", "labels": []}
+{"idx": 1164, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1165, "project": "apache/datafusion", "labels": []}
+{"idx": 1166, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1167, "project": "apache/datafusion", "labels": []}
+{"idx": 1168, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1169, "project": "apache/datafusion", "labels": []}
+{"idx": 1170, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1171, "project": "apache/datafusion", "labels": ["bug", "regression"]}
+{"idx": 1172, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1173, "project": "apache/datafusion", "labels": []}
+{"idx": 1174, "project": "apache/datafusion", "labels": []}
+{"idx": 1175, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1176, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1177, "project": "apache/datafusion", "labels": ["PROPOSAL EPIC"]}
+{"idx": 1178, "project": "apache/datafusion", "labels": []}
+{"idx": 1179, "project": "apache/datafusion", "labels": []}
+{"idx": 1180, "project": "apache/datafusion", "labels": []}
+{"idx": 1181, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1182, "project": "apache/datafusion", "labels": []}
+{"idx": 1183, "project": "apache/datafusion", "labels": []}
+{"idx": 1184, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1185, "project": "apache/datafusion", "labels": []}
+{"idx": 1186, "project": "apache/datafusion", "labels": []}
+{"idx": 1187, "project": "apache/datafusion", "labels": []}
+{"idx": 1188, "project": "apache/datafusion", "labels": []}
+{"idx": 1189, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1190, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1191, "project": "apache/datafusion", "labels": []}
+{"idx": 1192, "project": "apache/datafusion", "labels": []}
+{"idx": 1193, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1194, "project": "apache/datafusion", "labels": []}
+{"idx": 1195, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1196, "project": "apache/datafusion", "labels": []}
+{"idx": 1197, "project": "apache/datafusion", "labels": []}
+{"idx": 1198, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1199, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1200, "project": "apache/datafusion", "labels": []}
+{"idx": 1201, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1202, "project": "apache/datafusion", "labels": []}
+{"idx": 1203, "project": "apache/datafusion", "labels": []}
+{"idx": 1204, "project": "apache/datafusion", "labels": []}
+{"idx": 1205, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1206, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1207, "project": "apache/datafusion", "labels": ["bug", "help wanted"]}
+{"idx": 1208, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1209, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1210, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1211, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1212, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1213, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1214, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1215, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1216, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1217, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1218, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1219, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1220, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1221, "project": "apache/datafusion", "labels": []}
+{"idx": 1222, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1223, "project": "apache/datafusion", "labels": ["bug"]}
+{"idx": 1224, "project": "apache/datafusion-comet", "labels": ["bug", "priority:critical", "area:aggregation"]}
+{"idx": 1225, "project": "apache/datafusion-comet", "labels": ["bug"]}
+{"idx": 1226, "project": "apache/datafusion-comet", "labels": []}
+{"idx": 1227, "project": "apache/datafusion-comet", "labels": []}
+{"idx": 1228, "project": "apache/datafusion-comet", "labels": []}
+{"idx": 1229, "project": "apache/datafusion-comet", "labels": []}
+{"idx": 1230, "project": "apache/datafusion-comet", "labels": ["area:scan"]}
+{"idx": 1231, "project": "apache/datafusion-comet", "labels": ["bug", "priority:medium", "area:aggregation"]}
+{"idx": 1232, "project": "apache/datafusion-comet", "labels": ["bug", "priority:low", "area:expressions"]}
+{"idx": 1233, "project": "apache/datafusion-comet", "labels": ["bug", "requires-triage"]}
+{"idx": 1234, "project": "apache/datafusion-comet", "labels": ["bug", "test", "priority:low"]}
+{"idx": 1235, "project": "apache/doris", "labels": ["Stale"]}
+{"idx": 1236, "project": "apache/doris", "labels": ["kind/fix"]}
+{"idx": 1237, "project": "apache/doris", "labels": []}
+{"idx": 1238, "project": "apache/doris", "labels": ["release notes"]}
+{"idx": 1239, "project": "apache/doris", "labels": []}
+{"idx": 1240, "project": "apache/doris", "labels": []}
+{"idx": 1241, "project": "apache/doris", "labels": []}
+{"idx": 1242, "project": "apache/doris", "labels": []}
+{"idx": 1243, "project": "apache/doris", "labels": []}
+{"idx": 1244, "project": "apache/doris", "labels": []}
+{"idx": 1245, "project": "apache/doris", "labels": ["kind/feature", "area/iceberg"]}
+{"idx": 1246, "project": "apache/doris", "labels": []}
+{"idx": 1247, "project": "apache/doris", "labels": []}
+{"idx": 1248, "project": "apache/doris", "labels": ["kind/fix"]}
+{"idx": 1249, "project": "apache/hudi", "labels": []}
+{"idx": 1250, "project": "apache/hudi", "labels": ["area:aws"]}
+{"idx": 1251, "project": "apache/hudi", "labels": ["priority:medium", "type:feature", "area:storage", "area:writer", "from-jira"]}
+{"idx": 1252, "project": "apache/hudi", "labels": ["priority:high", "type:bug", "area:writer", "from-jira", "good first issue"]}
+{"idx": 1253, "project": "apache/hudi", "labels": ["priority:high", "area:ingest", "type:bug", "from-jira", "type:community-support"]}
+{"idx": 1254, "project": "apache/hudi", "labels": ["priority:critical", "type:bug", "from-jira"]}
+{"idx": 1255, "project": "apache/hudi", "labels": ["priority:blocker", "type:bug", "area:writer", "from-jira"]}
+{"idx": 1256, "project": "apache/hudi", "labels": ["priority:blocker", "area:metadata-table", "from-jira", "type:improvement"]}
+{"idx": 1257, "project": "apache/hudi", "labels": ["priority:high", "area:metadata-table", "from-jira", "type:improvement"]}
+{"idx": 1258, "project": "apache/hudi", "labels": ["priority:critical", "from-jira", "type:devtask"]}
+{"idx": 1259, "project": "apache/hudi", "labels": ["engine:flink", "priority:low", "type:devtask"]}
+{"idx": 1260, "project": "apache/hudi", "labels": ["area:performance"]}
+{"idx": 1261, "project": "apache/hudi", "labels": []}
+{"idx": 1262, "project": "apache/hudi", "labels": []}
+{"idx": 1263, "project": "apache/hudi", "labels": ["type:devtask"]}
+{"idx": 1264, "project": "apache/hudi", "labels": []}
+{"idx": 1265, "project": "apache/hudi", "labels": []}
+{"idx": 1266, "project": "apache/hudi", "labels": []}
+{"idx": 1267, "project": "apache/hudi", "labels": ["priority:high"]}
+{"idx": 1268, "project": "apache/hudi", "labels": ["priority:high", "pre-0.10.0", "issue:data-consistency", "area:metadata-table"]}
+{"idx": 1269, "project": "apache/hudi", "labels": ["status:triaged"]}
+{"idx": 1270, "project": "apache/hudi", "labels": ["area:performance", "priority:high", "area:sql", "type:feature"]}
+{"idx": 1271, "project": "apache/iceberg", "labels": ["improvement"]}

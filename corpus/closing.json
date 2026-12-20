@@ -1,0 +1,1152 @@
+{
+"gh:delta-io/delta#7444": [
+"2026-08-12",
+"",
+null
+],
+"gh:apache/iceberg#6516": [
+"2023-01-03",
+"2023-01-13",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#118110": [
+"2026-09-04",
+"",
+null
+],
+"jira:IMPALA-15443": [
+"2026-09-28",
+"2026-11-05",
+"Fixed"
+],
+"gh:delta-io/delta-kernel-rs#2086": [
+"2026-03-11",
+"2026-05-08",
+"completed"
+],
+"gh:apache/datafusion#24355": [
+"2026-08-14",
+"2026-08-14",
+"completed"
+],
+"gh:apache/datafusion#22994": [
+"2026-06-17",
+"2026-06-20",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#118376": [
+"2026-09-06",
+"2026-10-02",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#118366": [
+"2026-09-06",
+"2026-10-12",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#119171": [
+"2026-09-10",
+"2026-09-10",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#119173": [
+"2026-09-10",
+"",
+null
+],
+"gh:apache/parquet-java#3457": [
+"2026-03-28",
+"2026-05-01",
+"completed"
+],
+"gh:apache/arrow-rs#9451": [
+"2026-02-20",
+"2026-03-11",
+"completed"
+],
+"gh:apache/datafusion#8532": [
+"2023-12-13",
+"2023-12-14",
+"completed"
+],
+"gh:duckdb/duckdb-iceberg#782": [
+"2026-03-10",
+"2026-03-19",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#118112": [
+"2026-09-04",
+"2026-11-09",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#118807": [
+"2026-09-08",
+"2026-10-16",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#118930": [
+"2026-09-09",
+"",
+null
+],
+"gh:ClickHouse/ClickHouse#118113": [
+"2026-09-04",
+"2026-09-07",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#119579": [
+"2026-09-12",
+"2026-10-02",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#118905": [
+"2026-09-08",
+"",
+null
+],
+"gh:apache/hudi#19645": [
+"2026-08-17",
+"2026-08-21",
+"completed"
+],
+"gh:apache/iceberg#18173": [
+"2026-09-19",
+"",
+null
+],
+"gh:apache/iceberg#15427": [
+"2026-02-24",
+"2026-03-18",
+"not_planned"
+],
+"gh:apache/iceberg#7882": [
+"2023-06-22",
+"2024-09-18",
+"not_planned"
+],
+"gh:apache/datafusion#5708": [
+"2023-03-23",
+"2023-03-24",
+"completed"
+],
+"gh:duckdb/duckdb#22656": [
+"2026-05-13",
+"2026-05-19",
+"completed"
+],
+"gh:duckdb/duckdb-iceberg#1052": [
+"2026-06-10",
+"2026-07-30",
+"completed"
+],
+"gh:duckdb/duckdb-iceberg#1047": [
+"2026-06-09",
+"2026-06-10",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#116972": [
+"2026-08-28",
+"",
+null
+],
+"gh:ClickHouse/ClickHouse#118383": [
+"2026-09-06",
+"2026-10-02",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#118371": [
+"2026-09-06",
+"2026-09-13",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#116570": [
+"2026-08-26",
+"",
+null
+],
+"gh:ClickHouse/ClickHouse#116999": [
+"2026-08-29",
+"2026-09-28",
+"completed"
+],
+"gh:apache/hudi#19387": [
+"2026-07-28",
+"2026-08-02",
+"completed"
+],
+"gh:facebookincubator/velox#14919": [
+"2025-09-22",
+"2025-09-22",
+"completed"
+],
+"gh:apache/iceberg#17558": [
+"2026-08-08",
+"",
+null
+],
+"gh:apache/iceberg-python#3148": [
+"2026-03-15",
+"2026-09-26",
+"not_planned"
+],
+"gh:delta-io/delta#5249": [
+"2025-09-24",
+"",
+null
+],
+"gh:delta-io/delta-kernel-rs#2945": [
+"2026-07-18",
+"",
+null
+],
+"gh:delta-io/delta-kernel-rs#2749": [
+"2026-06-13",
+"2026-09-17",
+"completed"
+],
+"gh:apache/arrow#42346": [
+"2018-02-19",
+"2018-02-24",
+"completed"
+],
+"gh:apache/datafusion#4005": [
+"2022-10-28",
+"2022-10-30",
+"completed"
+],
+"gh:apache/datafusion#4002": [
+"2022-10-28",
+"2022-11-02",
+"completed"
+],
+"gh:apache/datafusion#22374": [
+"2026-05-19",
+"2026-05-19",
+"completed"
+],
+"gh:apache/datafusion#560": [
+"2021-06-14",
+"2021-06-14",
+"completed"
+],
+"gh:duckdb/duckdb#23504": [
+"2026-06-29",
+"2026-07-28",
+"completed"
+],
+"gh:trinodb/trino#5127": [
+"2020-09-10",
+"2020-09-10",
+"completed"
+],
+"gh:trinodb/trino#30544": [
+"2026-08-03",
+"",
+null
+],
+"gh:pola-rs/polars#5855": [
+"2022-12-19",
+"2022-12-21",
+"completed"
+],
+"gh:pola-rs/polars#29640": [
+"2026-09-29",
+"2026-10-12",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#113676": [
+"2026-08-06",
+"2026-08-07",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#112580": [
+"2026-07-30",
+"2026-08-03",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#121481": [
+"2026-09-22",
+"",
+null
+],
+"gh:ClickHouse/ClickHouse#119576": [
+"2026-09-12",
+"",
+null
+],
+"gh:apache/hudi#18755": [
+"2026-05-16",
+"2026-12-09",
+"completed"
+],
+"gh:apache/hudi#19481": [
+"2026-08-03",
+"2026-11-19",
+"completed"
+],
+"gh:apache/hudi#16558": [
+"2025-11-30",
+"2026-06-25",
+"completed"
+],
+"gh:apache/hudi#18754": [
+"2026-05-15",
+"2026-12-09",
+"completed"
+],
+"gh:apache/hudi#19445": [
+"2026-07-31",
+"2026-11-05",
+"completed"
+],
+"gh:StarRocks/starrocks#79345": [
+"2026-09-19",
+"",
+null
+],
+"jira:SPARK-46092": [
+"2023-11-24",
+"2023-12-02",
+"Fixed"
+],
+"jira:SPARK-34859": [
+"2021-03-25",
+"2021-06-30",
+"Fixed"
+],
+"jira:ORC-1083": [
+"2022-01-10",
+"",
+null
+],
+"jira:IMPALA-9707": [
+"2020-04-29",
+"2020-05-21",
+"Fixed"
+],
+"gh:apache/iceberg#17655": [
+"2026-08-14",
+"2026-08-17",
+"completed"
+],
+"gh:apache/iceberg#15069": [
+"2026-01-17",
+"2026-03-17",
+"completed"
+],
+"gh:apache/iceberg#9767": [
+"2024-02-20",
+"2024-11-05",
+"not_planned"
+],
+"gh:apache/iceberg#9713": [
+"2024-02-12",
+"2024-10-31",
+"not_planned"
+],
+"gh:apache/iceberg#12458": [
+"2025-03-05",
+"2026-02-01",
+"not_planned"
+],
+"gh:apache/iceberg#15128": [
+"2026-01-24",
+"2026-01-28",
+"completed"
+],
+"gh:apache/iceberg#6670": [
+"2023-01-26",
+"2023-01-30",
+"completed"
+],
+"gh:apache/iceberg#17345": [
+"2026-07-23",
+"2026-08-01",
+"completed"
+],
+"gh:apache/iceberg-rust#3298": [
+"2026-09-29",
+"2026-11-21",
+"completed"
+],
+"gh:delta-io/delta-kernel-rs#2087": [
+"2026-03-11",
+"2026-07-17",
+"completed"
+],
+"gh:delta-io/delta-kernel-rs#3060": [
+"2026-08-05",
+"",
+null
+],
+"gh:apache/arrow#51491": [
+"2026-09-25",
+"",
+null
+],
+"gh:apache/datafusion#25268": [
+"2026-09-13",
+"",
+null
+],
+"gh:apache/datafusion#24109": [
+"2026-08-05",
+"2026-08-20",
+"completed"
+],
+"gh:apache/datafusion#16588": [
+"2025-06-27",
+"2025-07-02",
+"completed"
+],
+"gh:apache/datafusion#15912": [
+"2025-05-01",
+"2025-05-05",
+"completed"
+],
+"gh:apache/datafusion#25226": [
+"2026-09-12",
+"2026-09-13",
+"completed"
+],
+"gh:apache/datafusion#18241": [
+"2025-10-23",
+"2026-09-07",
+"completed"
+],
+"gh:apache/datafusion#22413": [
+"2026-05-21",
+"2026-05-21",
+"completed"
+],
+"gh:apache/datafusion#2176": [
+"2022-04-07",
+"2022-06-02",
+"completed"
+],
+"gh:apache/datafusion#9779": [
+"2024-03-24",
+"",
+null
+],
+"gh:duckdb/duckdb#24900": [
+"2026-08-19",
+"2026-08-20",
+"completed"
+],
+"gh:duckdb/duckdb#12578": [
+"2024-06-18",
+"2024-07-11",
+"completed"
+],
+"gh:duckdb/duckdb-delta#303": [
+"2026-04-13",
+"2026-04-29",
+"completed"
+],
+"gh:trinodb/trino#13083": [
+"2022-07-05",
+"2022-07-20",
+"completed"
+],
+"gh:trinodb/trino#19052": [
+"2023-09-15",
+"2023-10-23",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#111664": [
+"2026-07-23",
+"2026-07-30",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#118392": [
+"2026-09-06",
+"",
+null
+],
+"gh:ClickHouse/ClickHouse#120446": [
+"2026-09-16",
+"",
+null
+],
+"gh:ClickHouse/ClickHouse#118403": [
+"2026-09-06",
+"2026-09-06",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#104288": [
+"2026-05-07",
+"",
+"reopened"
+],
+"gh:ClickHouse/ClickHouse#116888": [
+"2026-08-28",
+"2026-09-21",
+"completed"
+],
+"gh:apache/hudi#14719": [
+"2025-11-30",
+"2026-06-25",
+"not_planned"
+],
+"gh:facebookincubator/velox#16895": [
+"2026-03-24",
+"",
+null
+],
+"gh:facebookincubator/velox#4749": [
+"2023-04-26",
+"2023-04-28",
+"completed"
+],
+"jira:ORC-370": [
+"2018-05-30",
+"2020-08-26",
+"Duplicate"
+],
+"jira:ORC-1024": [
+"2021-10-10",
+"2021-10-15",
+"Fixed"
+],
+"jira:HIVE-22121": [
+"2019-08-16",
+"2019-08-26",
+"Fixed"
+],
+"jira:HIVE-18873": [
+"2018-03-06",
+"2018-09-05",
+"Fixed"
+],
+"gh:apache/iceberg#17439": [
+"2026-07-30",
+"2026-08-01",
+"completed"
+],
+"gh:apache/iceberg#13635": [
+"2025-07-23",
+"2026-02-03",
+"not_planned"
+],
+"gh:apache/iceberg-rust#3264": [
+"2026-09-22",
+"2026-10-02",
+"completed"
+],
+"gh:delta-io/delta-rs#3173": [
+"2025-01-30",
+"2025-02-12",
+"completed"
+],
+"gh:apache/arrow-rs#10822": [
+"2026-08-24",
+"",
+null
+],
+"gh:apache/datafusion#25221": [
+"2026-09-12",
+"2026-09-19",
+"completed"
+],
+"gh:apache/datafusion#15812": [
+"2025-04-22",
+"",
+null
+],
+"gh:apache/datafusion#10585": [
+"2024-05-20",
+"2024-05-23",
+"completed"
+],
+"gh:apache/datafusion#1433": [
+"2021-12-10",
+"2022-02-03",
+"completed"
+],
+"gh:apache/datafusion#12901": [
+"2024-10-13",
+"2024-10-17",
+"completed"
+],
+"gh:duckdb/duckdb-iceberg#681": [
+"2026-02-02",
+"2026-02-18",
+"completed"
+],
+"gh:apache/hudi#18791": [
+"2026-05-20",
+"2026-11-30",
+"completed"
+],
+"gh:apache/hudi#7032": [
+"2022-10-22",
+"2022-10-25",
+"completed"
+],
+"jira:IMPALA-6527": [
+"2018-02-15",
+"2018-03-08",
+"Fixed"
+],
+"gh:apache/iceberg#13328": [
+"2025-06-17",
+"2025-09-19",
+"completed"
+],
+"gh:apache/iceberg#17561": [
+"2026-08-08",
+"",
+null
+],
+"gh:apache/iceberg-rust#2619": [
+"2026-06-10",
+"2026-06-11",
+"completed"
+],
+"gh:delta-io/delta-rs#4467": [
+"2026-05-20",
+"2026-05-22",
+"completed"
+],
+"gh:delta-io/delta-kernel-rs#2793": [
+"2026-06-18",
+"",
+null
+],
+"gh:delta-io/delta-kernel-rs#2664": [
+"2026-05-30",
+"2026-06-06",
+"completed"
+],
+"gh:apache/datafusion#19264": [
+"2025-12-10",
+"2026-08-28",
+"completed"
+],
+"gh:duckdb/duckdb#22676": [
+"2026-05-14",
+"2026-05-15",
+"completed"
+],
+"gh:duckdb/duckdb-delta#8": [
+"2024-05-23",
+"2024-05-23",
+"completed"
+],
+"gh:duckdb/duckdb-iceberg#1325": [
+"2026-08-13",
+"2026-09-01",
+"completed"
+],
+"gh:trinodb/trino#20511": [
+"2024-01-30",
+"2026-05-20",
+"completed"
+],
+"gh:trinodb/trino#3574": [
+"2020-04-28",
+"2020-06-15",
+"completed"
+],
+"gh:trinodb/trino#21754": [
+"2024-04-29",
+"",
+null
+],
+"gh:trinodb/trino#28885": [
+"2026-03-26",
+"2026-03-30",
+"completed"
+],
+"gh:trinodb/trino#7290": [
+"2021-03-15",
+"2021-03-17",
+"completed"
+],
+"gh:trinodb/trino#7300": [
+"2021-03-15",
+"2021-03-17",
+"completed"
+],
+"gh:prestodb/presto#27507": [
+"2026-04-04",
+"",
+null
+],
+"gh:pola-rs/polars#28609": [
+"2026-07-30",
+"2026-08-10",
+"completed"
+],
+"gh:pola-rs/polars#25817": [
+"2025-12-18",
+"2025-12-28",
+"completed"
+],
+"gh:pola-rs/polars#18188": [
+"2024-08-14",
+"2024-08-14",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#117007": [
+"2026-08-29",
+"",
+null
+],
+"gh:apache/hudi#16360": [
+"2025-11-30",
+"2026-06-25",
+"completed"
+],
+"gh:apache/doris#55804": [
+"2025-09-09",
+"2026-03-19",
+"completed"
+],
+"gh:facebookincubator/velox#9856": [
+"2024-05-17",
+"2024-07-05",
+"completed"
+],
+"gh:facebookincubator/velox#9276": [
+"2024-03-27",
+"",
+null
+],
+"jira:SPARK-39833": [
+"2022-07-21",
+"2022-08-21",
+"Fixed"
+],
+"jira:SPARK-33593": [
+"2020-11-30",
+"2020-12-18",
+"Fixed"
+],
+"jira:PARQUET-1246": [
+"2018-03-13",
+"2018-03-19",
+"Fixed"
+],
+"jira:PARQUET-1510": [
+"2019-01-25",
+"2019-01-28",
+"Fixed"
+],
+"jira:HIVE-21862": [
+"2019-06-11",
+"2019-07-25",
+"Fixed"
+],
+"jira:IMPALA-7784": [
+"2018-10-30",
+"2020-03-09",
+"Fixed"
+],
+"jira:IMPALA-7559": [
+"2018-09-11",
+"2018-09-14",
+"Fixed"
+],
+"gh:delta-io/delta-kernel-rs#99": [
+"2023-12-18",
+"2026-11-06",
+"not_planned"
+],
+"gh:duckdb/duckdb#25521": [
+"2026-09-09",
+"",
+null
+],
+"gh:duckdb/duckdb-delta#343": [
+"2026-08-24",
+"2026-11-20",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#110216": [
+"2026-07-13",
+"2026-08-26",
+"completed"
+],
+"jira:SPARK-27160": [
+"2019-03-14",
+"2019-03-20",
+"Fixed"
+],
+"jira:IMPALA-8110": [
+"2019-01-24",
+"2020-02-10",
+"Fixed"
+],
+"jira:IMPALA-13193": [
+"2024-07-02",
+"2024-11-06",
+"Fixed"
+],
+"gh:delta-io/delta-rs#1291": [
+"2023-04-14",
+"2023-04-30",
+"completed"
+],
+"gh:apache/datafusion#20695": [
+"2026-03-04",
+"2026-03-05",
+"completed"
+],
+"gh:apache/datafusion-comet#6138": [
+"2026-09-23",
+"2026-10-02",
+"completed"
+],
+"gh:duckdb/duckdb#22515": [
+"2026-05-07",
+"2026-05-15",
+"completed"
+],
+"gh:duckdb/duckdb-delta#304": [
+"2026-04-15",
+"2026-04-29",
+"completed"
+],
+"gh:trinodb/trino#8893": [
+"2021-08-16",
+"",
+null
+],
+"gh:pola-rs/polars#22212": [
+"2025-04-10",
+"2025-04-11",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#114933": [
+"2026-08-15",
+"2026-11-01",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#121741": [
+"2026-09-23",
+"",
+null
+],
+"jira:SPARK-36123": [
+"2021-07-13",
+"2021-07-14",
+"Fixed"
+],
+"jira:SPARK-26188": [
+"2018-11-27",
+"2018-11-30",
+"Fixed"
+],
+"jira:SPARK-23852": [
+"2018-04-02",
+"2018-05-10",
+"Fixed"
+],
+"jira:SPARK-25206": [
+"2018-08-23",
+"2018-10-31",
+"Fixed"
+],
+"jira:ORC-1813": [
+"2024-12-11",
+"2024-12-12",
+"Fixed"
+],
+"jira:PARQUET-2090": [
+"2021-09-08",
+"2021-09-14",
+"Invalid"
+],
+"jira:IMPALA-10793": [
+"2021-07-13",
+"",
+null
+],
+"gh:ClickHouse/ClickHouse#105852": [
+"2026-05-26",
+"2026-06-05",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#114929": [
+"2026-08-15",
+"2026-09-04",
+"completed"
+],
+"gh:ClickHouse/ClickHouse#122602": [
+"2026-09-28",
+"",
+null
+],
+"gh:StarRocks/starrocks#63029": [
+"2025-09-11",
+"2026-05-27",
+"completed"
+],
+"gh:StarRocks/starrocks#78380": [
+"2026-08-30",
+"2026-11-14",
+"completed"
+],
+"gh:apache/arrow#15042": [
+"2022-12-19",
+"2023-01-11",
+"completed"
+],
+"gh:apache/arrow#21645": [
+"2019-04-12",
+"2019-06-25",
+"completed"
+],
+"gh:apache/arrow#25668": [
+"2020-07-31",
+"2020-08-10",
+"completed"
+],
+"gh:apache/arrow#34162": [
+"2023-02-13",
+"",
+null
+],
+"gh:apache/arrow#51626": [
+"2026-09-29",
+"",
+null
+],
+"gh:apache/arrow-rs#10860": [
+"2026-08-26",
+"2026-08-27",
+"completed"
+],
+"gh:apache/arrow-rs#11073": [
+"2026-09-13",
+"2026-10-20",
+"completed"
+],
+"gh:apache/arrow-rs#1532": [
+"2022-04-10",
+"2022-04-29",
+"completed"
+],
+"gh:apache/arrow-rs#2046": [
+"2022-07-11",
+"2022-07-12",
+"completed"
+],
+"gh:apache/arrow-rs#306": [
+"2021-05-17",
+"2021-05-25",
+"completed"
+],
+"gh:apache/arrow-rs#4368": [
+"2023-06-05",
+"2023-06-08",
+"completed"
+],
+"gh:apache/arrow-rs#641": [
+"2021-07-30",
+"2021-08-08",
+"completed"
+],
+"gh:apache/datafusion#10604": [
+"2024-05-21",
+"2024-05-29",
+"completed"
+],
+"gh:apache/datafusion#11280": [
+"2024-07-05",
+"2024-07-07",
+"completed"
+],
+"gh:apache/datafusion#13745": [
+"2024-12-12",
+"2024-12-16",
+"completed"
+],
+"gh:apache/datafusion#18083": [
+"2025-10-15",
+"",
+null
+],
+"gh:apache/datafusion#19096": [
+"2025-12-04",
+"2025-12-20",
+"completed"
+],
+"gh:apache/datafusion#25239": [
+"2026-09-12",
+"2026-09-14",
+"completed"
+],
+"gh:apache/datafusion#25433": [
+"2026-09-17",
+"",
+null
+],
+"gh:apache/datafusion#8342": [
+"2023-11-28",
+"",
+"reopened"
+],
+"gh:apache/doris#68118": [
+"2026-09-17",
+"2026-09-25",
+"not_planned"
+],
+"gh:apache/hudi#19487": [
+"2026-08-03",
+"2026-08-14",
+"completed"
+],
+"gh:apache/iceberg#1635": [
+"2020-10-19",
+"2020-10-28",
+"completed"
+],
+"gh:apache/iceberg#18111": [
+"2026-09-15",
+"",
+null
+],
+"gh:apache/iceberg#4513": [
+"2022-04-06",
+"2022-04-27",
+"completed"
+],
+"gh:apache/iceberg#9130": [
+"2023-11-22",
+"2025-01-16",
+"not_planned"
+],
+"gh:apache/iceberg-rust#2148": [
+"2026-02-16",
+"2026-06-02",
+"completed"
+],
+"gh:apache/iceberg-rust#976": [
+"2025-02-18",
+"2025-02-19",
+"completed"
+],
+"gh:apache/parquet-java#3639": [
+"2026-07-01",
+"2026-07-08",
+"completed"
+],
+"gh:dask/fastparquet#624": [
+"2021-06-22",
+"2021-06-22",
+"completed"
+],
+"gh:delta-io/delta-rs#1063": [
+"2023-01-13",
+"2023-01-17",
+"completed"
+],
+"gh:delta-io/delta-rs#1670": [
+"2023-09-26",
+"2023-09-27",
+"completed"
+],
+"gh:delta-io/delta-rs#2571": [
+"2024-06-04",
+"2025-03-02",
+"completed"
+],
+"gh:duckdb/duckdb-iceberg#1308": [
+"2026-08-09",
+"2026-08-11",
+"completed"
+],
+"gh:duckdb/duckdb-iceberg#555": [
+"2025-10-27",
+"2025-11-04",
+"completed"
+],
+"gh:facebookincubator/velox#10747": [
+"2024-08-14",
+"",
+null
+],
+"gh:pola-rs/polars#15323": [
+"2024-03-27",
+"2024-06-07",
+"completed"
+],
+"gh:pola-rs/polars#18136": [
+"2024-08-12",
+"2024-08-14",
+"completed"
+],
+"gh:pola-rs/polars#20281": [
+"2024-12-13",
+"2025-10-31",
+"completed"
+],
+"gh:pola-rs/polars#25965": [
+"2026-01-06",
+"2026-01-08",
+"completed"
+],
+"gh:pola-rs/polars#29347": [
+"2026-09-17",
+"2026-09-17",
+"completed"
+],
+"gh:pola-rs/polars#7842": [
+"2023-03-28",
+"2023-03-29",
+"completed"
+],
+"gh:prestodb/presto#13533": [
+"2019-10-10",
+"2019-10-30",
+"completed"
+],
+"jira:ORC-1151": [
+"2022-04-17",
+"2022-04-22",
+"Fixed"
+],
+"jira:ORC-422": [
+"2018-10-24",
+"2019-04-04",
+"Fixed"
+],
+"jira:ORC-517": [
+"2019-06-21",
+"2019-06-22",
+"Fixed"
+],
+"jira:ORC-611": [
+"2020-03-16",
+"2020-08-31",
+"Fixed"
+],
+"jira:PARQUET-1217": [
+"2018-02-15",
+"2018-02-27",
+"Fixed"
+],
+"jira:PARQUET-2244": [
+"2023-02-15",
+"2023-02-15",
+"Fixed"
+],
+"jira:SPARK-32611": [
+"2020-08-13",
+"2020-08-17",
+"Cannot Reproduce"
+],
+"jira:SPARK-52032": [
+"2025-05-08",
+"2025-09-08",
+"Fixed"
+],
+"jira:SPARK-59609": [
+"2026-09-17",
+"",
+null
+]
+}

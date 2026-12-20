@@ -1,0 +1,1156 @@
+# started 2026-12-13T07:26:01Z
+table polars#7842 replaying polars 0.16.16 released 2023-03-25 fix 2023-03-29
+table polars#7842 generic writer -
+SETUP_FAIL polars#7842 generic write: exceptions.ArrowErrorException: OutOfSpec("buffer not aligned for mmap")
+table polars#7842 targeted writer WROTE {"dropped": []}
+table polars#7842/targeted created_by Arrow2 - Native Rust implementation of Arrow row_groups 1 cols 1
+FINDING polars#7842/targeted polars#7842/targeted/rg0/c max_encloses got False want True
+FINDING detail polars#7842/targeted/rg0/c max_value 116508 true_max 150000
+table polars#7842/targeted coverage {'exact_flags': 0, 'col_index': 1, 'bloom': 0, 'distinct': 0}
+table polars#15323 replaying polars 0.20.31 released 2024-06-01 fix 2024-06-07
+table polars#15323 generic writer WROTE {"dropped": []}
+table polars#15323/generic value_changed_vs_input dec9 double
+table polars#15323/generic value_changed_vs_input dec18 double
+table polars#15323/generic value_changed_vs_input dec38 double
+table polars#15323/generic created_by Polars row_groups 3 cols 23
+FINDING polars#15323/generic polars#15323/generic/rg0/u32 min_encloses got False want True
+FINDING detail polars#15323/generic/rg0/u32 min_value 2148933042 true_min 4418082
+FINDING polars#15323/generic polars#15323/generic/rg0/u32 max_encloses got False want True
+FINDING detail polars#15323/generic/rg0/u32 max_value 2145951024 true_max 4294967295
+FINDING polars#15323/generic polars#15323/generic/rg0/u32/p0 page_min_encloses got False want True
+FINDING detail polars#15323/generic/rg0/u32/p0 page_min 2148933042 true 4418082
+FINDING polars#15323/generic polars#15323/generic/rg0/u32/p0 page_max_encloses got False want True
+FINDING detail polars#15323/generic/rg0/u32/p0 page_max 2145951024 true 4294967295
+FINDING polars#15323/generic polars#15323/generic/rg0/u64 min_encloses got False want True
+FINDING detail polars#15323/generic/rg0/u64 min_value 9226101093007536909 true_min 838433678449076
+FINDING polars#15323/generic polars#15323/generic/rg0/u64 max_encloses got False want True
+FINDING detail polars#15323/generic/rg0/u64 max_value 9207408440510934184 true_max 18446744073709551615
+FINDING polars#15323/generic polars#15323/generic/rg0/u64/p0 page_min_encloses got False want True
+FINDING detail polars#15323/generic/rg0/u64/p0 page_min 9226101093007536909 true 838433678449076
+FINDING polars#15323/generic polars#15323/generic/rg0/u64/p0 page_max_encloses got False want True
+FINDING detail polars#15323/generic/rg0/u64/p0 page_max 9207408440510934184 true 18446744073709551615
+FINDING polars#15323/generic polars#15323/generic/rg0/f64 max_encloses got False want True
+FINDING detail polars#15323/generic/rg0/f64 max_value 3215.208467664781 true_max inf
+FINDING polars#15323/generic polars#15323/generic/rg0/f64/p0 page_max_encloses got False want True
+FINDING detail polars#15323/generic/rg0/f64/p0 page_max 3215.208467664781 true inf
+FINDING polars#15323/generic polars#15323/generic/rg0/f32 max_encloses got False want True
+FINDING detail polars#15323/generic/rg0/f32 max_value 3579.14892578125 true_max inf
+FINDING polars#15323/generic polars#15323/generic/rg0/f32/p0 page_max_encloses got False want True
+FINDING detail polars#15323/generic/rg0/f32/p0 page_max 3579.14892578125 true inf
+FINDING polars#15323/generic polars#15323/generic/rg1/u32 min_encloses got False want True
+FINDING detail polars#15323/generic/rg1/u32 min_value 2147483648 true_min 2531460
+FINDING polars#15323/generic polars#15323/generic/rg1/u32 max_encloses got False want True
+FINDING detail polars#15323/generic/rg1/u32 max_value 2145831350 true_max 4291298604
+FINDING polars#15323/generic polars#15323/generic/rg1/u32/p0 page_min_encloses got False want True
+FINDING detail polars#15323/generic/rg1/u32/p0 page_min 2147483648 true 2531460
+FINDING polars#15323/generic polars#15323/generic/rg1/u32/p0 page_max_encloses got False want True
+FINDING detail polars#15323/generic/rg1/u32/p0 page_max 2145831350 true 4291298604
+FINDING polars#15323/generic polars#15323/generic/rg1/u64 min_encloses got False want True
+FINDING detail polars#15323/generic/rg1/u64 min_value 9223372036854775808 true_min 925326308354917
+FINDING polars#15323/generic polars#15323/generic/rg1/u64 max_encloses got False want True
+FINDING detail polars#15323/generic/rg1/u64 max_value 9218911392266487973 true_max 18432064392619702784
+FINDING polars#15323/generic polars#15323/generic/rg1/u64/p0 page_min_encloses got False want True
+FINDING detail polars#15323/generic/rg1/u64/p0 page_min 9223372036854775808 true 925326308354917
+FINDING polars#15323/generic polars#15323/generic/rg1/u64/p0 page_max_encloses got False want True
+FINDING detail polars#15323/generic/rg1/u64/p0 page_max 9218911392266487973 true 18432064392619702784
+FINDING polars#15323/generic polars#15323/generic/rg2/u32 min_encloses got False want True
+FINDING detail polars#15323/generic/rg2/u32 min_value 2149499303 true_min 0
+FINDING polars#15323/generic polars#15323/generic/rg2/u32 max_encloses got False want True
+FINDING detail polars#15323/generic/rg2/u32 max_value 2146285986 true_max 4294541587
+FINDING polars#15323/generic polars#15323/generic/rg2/u32/p0 page_min_encloses got False want True
+FINDING detail polars#15323/generic/rg2/u32/p0 page_min 2149499303 true 0
+FINDING polars#15323/generic polars#15323/generic/rg2/u32/p0 page_max_encloses got False want True
+FINDING detail polars#15323/generic/rg2/u32/p0 page_max 2146285986 true 4294541587
+FINDING polars#15323/generic polars#15323/generic/rg2/u64 min_encloses got False want True
+FINDING detail polars#15323/generic/rg2/u64 min_value 9272636116695373984 true_min 0
+FINDING polars#15323/generic polars#15323/generic/rg2/u64 max_encloses got False want True
+FINDING detail polars#15323/generic/rg2/u64 max_value 9221026544195728405 true_max 18436948748072382232
+FINDING polars#15323/generic polars#15323/generic/rg2/u64/p0 page_min_encloses got False want True
+FINDING detail polars#15323/generic/rg2/u64/p0 page_min 9272636116695373984 true 0
+FINDING polars#15323/generic polars#15323/generic/rg2/u64/p0 page_max_encloses got False want True
+FINDING detail polars#15323/generic/rg2/u64/p0 page_max 9221026544195728405 true 18436948748072382232
+table polars#15323/generic coverage {'exact_flags': 0, 'col_index': 69, 'bloom': 0, 'distinct': 0}
+table polars#15323 targeted writer WROTE {"dropped": []}
+table polars#15323/targeted created_by Polars row_groups 100 cols 2
+FINDING polars#15323/targeted polars#15323/targeted/rg0/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg0/c2 min_value 9244805737396296913 true_min 17925870367301906
+FINDING polars#15323/targeted polars#15323/targeted/rg0/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg0/c2 max_value 9189169936937984492 true_max 18415893283335556699
+FINDING polars#15323/targeted polars#15323/targeted/rg0/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg0/c2/p0 page_min 9244805737396296913 true 17925870367301906
+FINDING polars#15323/targeted polars#15323/targeted/rg0/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg0/c2/p0 page_max 9189169936937984492 true 18415893283335556699
+FINDING polars#15323/targeted polars#15323/targeted/rg1/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg1/c2 min_value 9229058628324876564 true_min 2912442392961270
+FINDING polars#15323/targeted polars#15323/targeted/rg1/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg1/c2 max_value 9188629413553759155 true_max 18396823518791570108
+FINDING polars#15323/targeted polars#15323/targeted/rg1/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg1/c2/p0 page_min 9229058628324876564 true 2912442392961270
+FINDING polars#15323/targeted polars#15323/targeted/rg1/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg1/c2/p0 page_max 9188629413553759155 true 18396823518791570108
+FINDING polars#15323/targeted polars#15323/targeted/rg2/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg2/c2 min_value 9227597638874865229 true_min 18468251579339909
+FINDING polars#15323/targeted polars#15323/targeted/rg2/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg2/c2 max_value 9182176685665086354 true_max 18439861609716449242
+FINDING polars#15323/targeted polars#15323/targeted/rg2/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg2/c2/p0 page_min 9227597638874865229 true 18468251579339909
+FINDING polars#15323/targeted polars#15323/targeted/rg2/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg2/c2/p0 page_max 9182176685665086354 true 18439861609716449242
+FINDING polars#15323/targeted polars#15323/targeted/rg3/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg3/c2 min_value 9227596095291963131 true_min 6433567993565525
+FINDING polars#15323/targeted polars#15323/targeted/rg3/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg3/c2 max_value 9214886724539949486 true_max 18403397727079648796
+FINDING polars#15323/targeted polars#15323/targeted/rg3/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg3/c2/p0 page_min 9227596095291963131 true 6433567993565525
+FINDING polars#15323/targeted polars#15323/targeted/rg3/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg3/c2/p0 page_max 9214886724539949486 true 18403397727079648796
+FINDING polars#15323/targeted polars#15323/targeted/rg4/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg4/c2 min_value 9224061272056333024 true_min 27826580031263258
+FINDING polars#15323/targeted polars#15323/targeted/rg4/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg4/c2 max_value 9166113295838737345 true_max 18445258711689821047
+FINDING polars#15323/targeted polars#15323/targeted/rg4/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg4/c2/p0 page_min 9224061272056333024 true 27826580031263258
+FINDING polars#15323/targeted polars#15323/targeted/rg4/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg4/c2/p0 page_max 9166113295838737345 true 18445258711689821047
+FINDING polars#15323/targeted polars#15323/targeted/rg5/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg5/c2 min_value 9252317253720751889 true_min 14053260589910486
+FINDING polars#15323/targeted polars#15323/targeted/rg5/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg5/c2 max_value 9211036214420988968 true_max 18417118088594437979
+FINDING polars#15323/targeted polars#15323/targeted/rg5/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg5/c2/p0 page_min 9252317253720751889 true 14053260589910486
+FINDING polars#15323/targeted polars#15323/targeted/rg5/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg5/c2/p0 page_max 9211036214420988968 true 18417118088594437979
+FINDING polars#15323/targeted polars#15323/targeted/rg6/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg6/c2 min_value 9262176372982508169 true_min 39949091732034958
+FINDING polars#15323/targeted polars#15323/targeted/rg6/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg6/c2 max_value 9213669159241939775 true_max 18442877809604198976
+FINDING polars#15323/targeted polars#15323/targeted/rg6/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg6/c2/p0 page_min 9262176372982508169 true 39949091732034958
+FINDING polars#15323/targeted polars#15323/targeted/rg6/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg6/c2/p0 page_max 9213669159241939775 true 18442877809604198976
+FINDING polars#15323/targeted polars#15323/targeted/rg7/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg7/c2 min_value 9299369686430836394 true_min 40907320753949225
+FINDING polars#15323/targeted polars#15323/targeted/rg7/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg7/c2 max_value 9221481041360571183 true_max 18438275782383828668
+FINDING polars#15323/targeted polars#15323/targeted/rg7/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg7/c2/p0 page_min 9299369686430836394 true 40907320753949225
+FINDING polars#15323/targeted polars#15323/targeted/rg7/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg7/c2/p0 page_max 9221481041360571183 true 18438275782383828668
+FINDING polars#15323/targeted polars#15323/targeted/rg8/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg8/c2 min_value 9285840137727320286 true_min 23835505750050378
+FINDING polars#15323/targeted polars#15323/targeted/rg8/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg8/c2 max_value 9216609433559872916 true_max 18446611867108605921
+FINDING polars#15323/targeted polars#15323/targeted/rg8/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg8/c2/p0 page_min 9285840137727320286 true 23835505750050378
+FINDING polars#15323/targeted polars#15323/targeted/rg8/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg8/c2/p0 page_max 9216609433559872916 true 18446611867108605921
+FINDING polars#15323/targeted polars#15323/targeted/rg9/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg9/c2 min_value 9224778737646572022 true_min 19890406873785695
+FINDING polars#15323/targeted polars#15323/targeted/rg9/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg9/c2 max_value 9216281034863742309 true_max 18441141757314157421
+FINDING polars#15323/targeted polars#15323/targeted/rg9/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg9/c2/p0 page_min 9224778737646572022 true 19890406873785695
+FINDING polars#15323/targeted polars#15323/targeted/rg9/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg9/c2/p0 page_max 9216281034863742309 true 18441141757314157421
+FINDING polars#15323/targeted polars#15323/targeted/rg10/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg10/c2 min_value 9230524505228176836 true_min 29187580562783208
+FINDING polars#15323/targeted polars#15323/targeted/rg10/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg10/c2 max_value 9207531086078807390 true_max 18382907429131839695
+FINDING polars#15323/targeted polars#15323/targeted/rg10/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg10/c2/p0 page_min 9230524505228176836 true 29187580562783208
+FINDING polars#15323/targeted polars#15323/targeted/rg10/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg10/c2/p0 page_max 9207531086078807390 true 18382907429131839695
+FINDING polars#15323/targeted polars#15323/targeted/rg11/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg11/c2 min_value 9236389748607526162 true_min 2472345350316618
+FINDING polars#15323/targeted polars#15323/targeted/rg11/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg11/c2 max_value 9218490336494320786 true_max 18443772320841772451
+FINDING polars#15323/targeted polars#15323/targeted/rg11/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg11/c2/p0 page_min 9236389748607526162 true 2472345350316618
+FINDING polars#15323/targeted polars#15323/targeted/rg11/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg11/c2/p0 page_max 9218490336494320786 true 18443772320841772451
+FINDING polars#15323/targeted polars#15323/targeted/rg12/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg12/c2 min_value 9230583683548244408 true_min 55570133234769268
+FINDING polars#15323/targeted polars#15323/targeted/rg12/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg12/c2 max_value 9218923401130748714 true_max 18436748933012399102
+FINDING polars#15323/targeted polars#15323/targeted/rg12/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg12/c2/p0 page_min 9230583683548244408 true 55570133234769268
+FINDING polars#15323/targeted polars#15323/targeted/rg12/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg12/c2/p0 page_max 9218923401130748714 true 18436748933012399102
+FINDING polars#15323/targeted polars#15323/targeted/rg13/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg13/c2 min_value 9241206269757048356 true_min 2042467879204188
+FINDING polars#15323/targeted polars#15323/targeted/rg13/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg13/c2 max_value 9205522624108521960 true_max 18417687244969993244
+FINDING polars#15323/targeted polars#15323/targeted/rg13/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg13/c2/p0 page_min 9241206269757048356 true 2042467879204188
+FINDING polars#15323/targeted polars#15323/targeted/rg13/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg13/c2/p0 page_max 9205522624108521960 true 18417687244969993244
+FINDING polars#15323/targeted polars#15323/targeted/rg14/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg14/c2 min_value 9223630160119187733 true_min 64728836092792219
+FINDING polars#15323/targeted polars#15323/targeted/rg14/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg14/c2 max_value 9221695206471291408 true_max 18418504781108573143
+FINDING polars#15323/targeted polars#15323/targeted/rg14/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg14/c2/p0 page_min 9223630160119187733 true 64728836092792219
+FINDING polars#15323/targeted polars#15323/targeted/rg14/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg14/c2/p0 page_max 9221695206471291408 true 18418504781108573143
+FINDING polars#15323/targeted polars#15323/targeted/rg15/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg15/c2 min_value 9259372456718703651 true_min 4236547271248406
+FINDING polars#15323/targeted polars#15323/targeted/rg15/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg15/c2 max_value 9203548441685427949 true_max 18435855941327613271
+FINDING polars#15323/targeted polars#15323/targeted/rg15/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg15/c2/p0 page_min 9259372456718703651 true 4236547271248406
+FINDING polars#15323/targeted polars#15323/targeted/rg15/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg15/c2/p0 page_max 9203548441685427949 true 18435855941327613271
+FINDING polars#15323/targeted polars#15323/targeted/rg16/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg16/c2 min_value 9232283398139746558 true_min 8368778817289066
+FINDING polars#15323/targeted polars#15323/targeted/rg16/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg16/c2 max_value 9221521388326254834 true_max 18413999952112672313
+FINDING polars#15323/targeted polars#15323/targeted/rg16/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg16/c2/p0 page_min 9232283398139746558 true 8368778817289066
+FINDING polars#15323/targeted polars#15323/targeted/rg16/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg16/c2/p0 page_max 9221521388326254834 true 18413999952112672313
+FINDING polars#15323/targeted polars#15323/targeted/rg17/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg17/c2 min_value 9254429866719674872 true_min 58742332484922627
+FINDING polars#15323/targeted polars#15323/targeted/rg17/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg17/c2 max_value 9213182275569641992 true_max 18402956844805935783
+FINDING polars#15323/targeted polars#15323/targeted/rg17/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg17/c2/p0 page_min 9254429866719674872 true 58742332484922627
+FINDING polars#15323/targeted polars#15323/targeted/rg17/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg17/c2/p0 page_max 9213182275569641992 true 18402956844805935783
+FINDING polars#15323/targeted polars#15323/targeted/rg18/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg18/c2 min_value 9246163121982683658 true_min 1836102379307409
+FINDING polars#15323/targeted polars#15323/targeted/rg18/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg18/c2 max_value 9207923600083144496 true_max 18431770687190441069
+FINDING polars#15323/targeted polars#15323/targeted/rg18/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg18/c2/p0 page_min 9246163121982683658 true 1836102379307409
+FINDING polars#15323/targeted polars#15323/targeted/rg18/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg18/c2/p0 page_max 9207923600083144496 true 18431770687190441069
+FINDING polars#15323/targeted polars#15323/targeted/rg19/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg19/c2 min_value 9231049364496754225 true_min 25319605181320949
+FINDING polars#15323/targeted polars#15323/targeted/rg19/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg19/c2 max_value 9210393379951960679 true_max 18442955673165642724
+FINDING polars#15323/targeted polars#15323/targeted/rg19/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg19/c2/p0 page_min 9231049364496754225 true 25319605181320949
+FINDING polars#15323/targeted polars#15323/targeted/rg19/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg19/c2/p0 page_max 9210393379951960679 true 18442955673165642724
+FINDING polars#15323/targeted polars#15323/targeted/rg20/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg20/c2 min_value 9236603291285960305 true_min 10165529071422029
+FINDING polars#15323/targeted polars#15323/targeted/rg20/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg20/c2 max_value 9199064480267135986 true_max 18443779616154295443
+FINDING polars#15323/targeted polars#15323/targeted/rg20/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg20/c2/p0 page_min 9236603291285960305 true 10165529071422029
+FINDING polars#15323/targeted polars#15323/targeted/rg20/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg20/c2/p0 page_max 9199064480267135986 true 18443779616154295443
+FINDING polars#15323/targeted polars#15323/targeted/rg21/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg21/c2 min_value 9223886377005103377 true_min 74876284433411
+FINDING polars#15323/targeted polars#15323/targeted/rg21/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg21/c2 max_value 9214772866374855554 true_max 18446442807939557565
+FINDING polars#15323/targeted polars#15323/targeted/rg21/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg21/c2/p0 page_min 9223886377005103377 true 74876284433411
+FINDING polars#15323/targeted polars#15323/targeted/rg21/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg21/c2/p0 page_max 9214772866374855554 true 18446442807939557565
+FINDING polars#15323/targeted polars#15323/targeted/rg22/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg22/c2 min_value 9226113664738213256 true_min 8550701665538194
+FINDING polars#15323/targeted polars#15323/targeted/rg22/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg22/c2 max_value 9190649808764003220 true_max 18439915260595923658
+FINDING polars#15323/targeted polars#15323/targeted/rg22/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg22/c2/p0 page_min 9226113664738213256 true 8550701665538194
+FINDING polars#15323/targeted polars#15323/targeted/rg22/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg22/c2/p0 page_max 9190649808764003220 true 18439915260595923658
+FINDING polars#15323/targeted polars#15323/targeted/rg23/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg23/c2 min_value 9233076766483049874 true_min 11879034067840696
+FINDING polars#15323/targeted polars#15323/targeted/rg23/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg23/c2 max_value 9190941960468669722 true_max 18439090497305436350
+FINDING polars#15323/targeted polars#15323/targeted/rg23/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg23/c2/p0 page_min 9233076766483049874 true 11879034067840696
+FINDING polars#15323/targeted polars#15323/targeted/rg23/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg23/c2/p0 page_max 9190941960468669722 true 18439090497305436350
+FINDING polars#15323/targeted polars#15323/targeted/rg24/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg24/c2 min_value 9231760487079813743 true_min 42991015976302546
+FINDING polars#15323/targeted polars#15323/targeted/rg24/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg24/c2 max_value 9216987386679829510 true_max 18438336981721725049
+FINDING polars#15323/targeted polars#15323/targeted/rg24/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg24/c2/p0 page_min 9231760487079813743 true 42991015976302546
+FINDING polars#15323/targeted polars#15323/targeted/rg24/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg24/c2/p0 page_max 9216987386679829510 true 18438336981721725049
+FINDING polars#15323/targeted polars#15323/targeted/rg25/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg25/c2 min_value 9227671714068975970 true_min 8497631193133381
+FINDING polars#15323/targeted polars#15323/targeted/rg25/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg25/c2 max_value 9220083861817716465 true_max 18400548126889662703
+FINDING polars#15323/targeted polars#15323/targeted/rg25/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg25/c2/p0 page_min 9227671714068975970 true 8497631193133381
+FINDING polars#15323/targeted polars#15323/targeted/rg25/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg25/c2/p0 page_max 9220083861817716465 true 18400548126889662703
+FINDING polars#15323/targeted polars#15323/targeted/rg26/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg26/c2 min_value 9227465102187892021 true_min 6168080470730777
+FINDING polars#15323/targeted polars#15323/targeted/rg26/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg26/c2 max_value 9215954056444536640 true_max 18446375709114919322
+FINDING polars#15323/targeted polars#15323/targeted/rg26/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg26/c2/p0 page_min 9227465102187892021 true 6168080470730777
+FINDING polars#15323/targeted polars#15323/targeted/rg26/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg26/c2/p0 page_max 9215954056444536640 true 18446375709114919322
+FINDING polars#15323/targeted polars#15323/targeted/rg27/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg27/c2 min_value 9237701112005445438 true_min 13955007293271069
+FINDING polars#15323/targeted polars#15323/targeted/rg27/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg27/c2 max_value 9208057366879582228 true_max 18425341373355002725
+FINDING polars#15323/targeted polars#15323/targeted/rg27/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg27/c2/p0 page_min 9237701112005445438 true 13955007293271069
+FINDING polars#15323/targeted polars#15323/targeted/rg27/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg27/c2/p0 page_max 9208057366879582228 true 18425341373355002725
+FINDING polars#15323/targeted polars#15323/targeted/rg28/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg28/c2 min_value 9227126864960619698 true_min 19272143988327272
+FINDING polars#15323/targeted polars#15323/targeted/rg28/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg28/c2 max_value 9207024206275429616 true_max 18439090156263299719
+FINDING polars#15323/targeted polars#15323/targeted/rg28/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg28/c2/p0 page_min 9227126864960619698 true 19272143988327272
+FINDING polars#15323/targeted polars#15323/targeted/rg28/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg28/c2/p0 page_max 9207024206275429616 true 18439090156263299719
+FINDING polars#15323/targeted polars#15323/targeted/rg29/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg29/c2 min_value 9253535159590469727 true_min 6658268497078182
+FINDING polars#15323/targeted polars#15323/targeted/rg29/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg29/c2 max_value 9177036126146578249 true_max 18436563709450470515
+FINDING polars#15323/targeted polars#15323/targeted/rg29/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg29/c2/p0 page_min 9253535159590469727 true 6658268497078182
+FINDING polars#15323/targeted polars#15323/targeted/rg29/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg29/c2/p0 page_max 9177036126146578249 true 18436563709450470515
+FINDING polars#15323/targeted polars#15323/targeted/rg30/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg30/c2 min_value 9233083195365122014 true_min 12120454281812206
+FINDING polars#15323/targeted polars#15323/targeted/rg30/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg30/c2 max_value 9137605100543453792 true_max 18440316748411348681
+FINDING polars#15323/targeted polars#15323/targeted/rg30/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg30/c2/p0 page_min 9233083195365122014 true 12120454281812206
+FINDING polars#15323/targeted polars#15323/targeted/rg30/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg30/c2/p0 page_max 9137605100543453792 true 18440316748411348681
+FINDING polars#15323/targeted polars#15323/targeted/rg31/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg31/c2 min_value 9229329467491671532 true_min 26312977947827884
+FINDING polars#15323/targeted polars#15323/targeted/rg31/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg31/c2 max_value 9216014407683757119 true_max 18406701230172869209
+FINDING polars#15323/targeted polars#15323/targeted/rg31/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg31/c2/p0 page_min 9229329467491671532 true 26312977947827884
+FINDING polars#15323/targeted polars#15323/targeted/rg31/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg31/c2/p0 page_max 9216014407683757119 true 18406701230172869209
+FINDING polars#15323/targeted polars#15323/targeted/rg32/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg32/c2 min_value 9259339165276622263 true_min 48809974840569142
+FINDING polars#15323/targeted polars#15323/targeted/rg32/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg32/c2 max_value 9203256138497304633 true_max 18438661589723778785
+FINDING polars#15323/targeted polars#15323/targeted/rg32/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg32/c2/p0 page_min 9259339165276622263 true 48809974840569142
+FINDING polars#15323/targeted polars#15323/targeted/rg32/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg32/c2/p0 page_max 9203256138497304633 true 18438661589723778785
+FINDING polars#15323/targeted polars#15323/targeted/rg33/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg33/c2 min_value 9230125648269062635 true_min 26835475531856516
+FINDING polars#15323/targeted polars#15323/targeted/rg33/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg33/c2 max_value 9216574257489286726 true_max 18441270919376915195
+FINDING polars#15323/targeted polars#15323/targeted/rg33/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg33/c2/p0 page_min 9230125648269062635 true 26835475531856516
+FINDING polars#15323/targeted polars#15323/targeted/rg33/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg33/c2/p0 page_max 9216574257489286726 true 18441270919376915195
+FINDING polars#15323/targeted polars#15323/targeted/rg34/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg34/c2 min_value 9227959968294509012 true_min 38917691903883718
+FINDING polars#15323/targeted polars#15323/targeted/rg34/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg34/c2 max_value 9202663074236480291 true_max 18433982713567997688
+FINDING polars#15323/targeted polars#15323/targeted/rg34/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg34/c2/p0 page_min 9227959968294509012 true 38917691903883718
+FINDING polars#15323/targeted polars#15323/targeted/rg34/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg34/c2/p0 page_max 9202663074236480291 true 18433982713567997688
+FINDING polars#15323/targeted polars#15323/targeted/rg35/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg35/c2 min_value 9234843123813424714 true_min 33278968021179512
+FINDING polars#15323/targeted polars#15323/targeted/rg35/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg35/c2 max_value 9216623488282588415 true_max 18427626546452168230
+FINDING polars#15323/targeted polars#15323/targeted/rg35/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg35/c2/p0 page_min 9234843123813424714 true 33278968021179512
+FINDING polars#15323/targeted polars#15323/targeted/rg35/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg35/c2/p0 page_max 9216623488282588415 true 18427626546452168230
+FINDING polars#15323/targeted polars#15323/targeted/rg36/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg36/c2 min_value 9283133927908663184 true_min 8655373456438089
+FINDING polars#15323/targeted polars#15323/targeted/rg36/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg36/c2 max_value 9210098662754649987 true_max 18441646245099896267
+FINDING polars#15323/targeted polars#15323/targeted/rg36/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg36/c2/p0 page_min 9283133927908663184 true 8655373456438089
+FINDING polars#15323/targeted polars#15323/targeted/rg36/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg36/c2/p0 page_max 9210098662754649987 true 18441646245099896267
+FINDING polars#15323/targeted polars#15323/targeted/rg37/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg37/c2 min_value 9260506499853635431 true_min 12199995874990735
+FINDING polars#15323/targeted polars#15323/targeted/rg37/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg37/c2 max_value 9215351344446478091 true_max 18404802668941600841
+FINDING polars#15323/targeted polars#15323/targeted/rg37/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg37/c2/p0 page_min 9260506499853635431 true 12199995874990735
+FINDING polars#15323/targeted polars#15323/targeted/rg37/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg37/c2/p0 page_max 9215351344446478091 true 18404802668941600841
+FINDING polars#15323/targeted polars#15323/targeted/rg38/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg38/c2 min_value 9225437927027741482 true_min 37022591199296358
+FINDING polars#15323/targeted polars#15323/targeted/rg38/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg38/c2 max_value 9214525934216497294 true_max 18440123164065207058
+FINDING polars#15323/targeted polars#15323/targeted/rg38/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg38/c2/p0 page_min 9225437927027741482 true 37022591199296358
+FINDING polars#15323/targeted polars#15323/targeted/rg38/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg38/c2/p0 page_max 9214525934216497294 true 18440123164065207058
+FINDING polars#15323/targeted polars#15323/targeted/rg39/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg39/c2 min_value 9226301006699759557 true_min 31491945367217587
+FINDING polars#15323/targeted polars#15323/targeted/rg39/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg39/c2 max_value 9214397509638060147 true_max 18413357810329193980
+FINDING polars#15323/targeted polars#15323/targeted/rg39/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg39/c2/p0 page_min 9226301006699759557 true 31491945367217587
+FINDING polars#15323/targeted polars#15323/targeted/rg39/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg39/c2/p0 page_max 9214397509638060147 true 18413357810329193980
+FINDING polars#15323/targeted polars#15323/targeted/rg40/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg40/c2 min_value 9234624671172989775 true_min 60858669296249276
+FINDING polars#15323/targeted polars#15323/targeted/rg40/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg40/c2 max_value 9206566719043362794 true_max 18402056479085930568
+FINDING polars#15323/targeted polars#15323/targeted/rg40/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg40/c2/p0 page_min 9234624671172989775 true 60858669296249276
+FINDING polars#15323/targeted polars#15323/targeted/rg40/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg40/c2/p0 page_max 9206566719043362794 true 18402056479085930568
+FINDING polars#15323/targeted polars#15323/targeted/rg41/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg41/c2 min_value 9280655233880211442 true_min 7880144159354664
+FINDING polars#15323/targeted polars#15323/targeted/rg41/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg41/c2 max_value 9205783532970234730 true_max 18399257768898169241
+FINDING polars#15323/targeted polars#15323/targeted/rg41/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg41/c2/p0 page_min 9280655233880211442 true 7880144159354664
+FINDING polars#15323/targeted polars#15323/targeted/rg41/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg41/c2/p0 page_max 9205783532970234730 true 18399257768898169241
+FINDING polars#15323/targeted polars#15323/targeted/rg42/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg42/c2 min_value 9268855876432105716 true_min 23531344684052291
+FINDING polars#15323/targeted polars#15323/targeted/rg42/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg42/c2 max_value 9217053147946264771 true_max 18440408015359991608
+FINDING polars#15323/targeted polars#15323/targeted/rg42/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg42/c2/p0 page_min 9268855876432105716 true 23531344684052291
+FINDING polars#15323/targeted polars#15323/targeted/rg42/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg42/c2/p0 page_max 9217053147946264771 true 18440408015359991608
+FINDING polars#15323/targeted polars#15323/targeted/rg43/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg43/c2 min_value 9227737150161451184 true_min 3061850131127791
+FINDING polars#15323/targeted polars#15323/targeted/rg43/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg43/c2 max_value 9220308068023395370 true_max 18441898851683931370
+FINDING polars#15323/targeted polars#15323/targeted/rg43/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg43/c2/p0 page_min 9227737150161451184 true 3061850131127791
+FINDING polars#15323/targeted polars#15323/targeted/rg43/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg43/c2/p0 page_max 9220308068023395370 true 18441898851683931370
+FINDING polars#15323/targeted polars#15323/targeted/rg44/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg44/c2 min_value 9286523715368429978 true_min 42449333403340026
+FINDING polars#15323/targeted polars#15323/targeted/rg44/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg44/c2 max_value 9217364209755964595 true_max 18427291215250400275
+FINDING polars#15323/targeted polars#15323/targeted/rg44/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg44/c2/p0 page_min 9286523715368429978 true 42449333403340026
+FINDING polars#15323/targeted polars#15323/targeted/rg44/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg44/c2/p0 page_max 9217364209755964595 true 18427291215250400275
+FINDING polars#15323/targeted polars#15323/targeted/rg45/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg45/c2 min_value 9249589698098832141 true_min 4685125652072337
+FINDING polars#15323/targeted polars#15323/targeted/rg45/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg45/c2 max_value 9212112811201005347 true_max 18426315950149582874
+FINDING polars#15323/targeted polars#15323/targeted/rg45/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg45/c2/p0 page_min 9249589698098832141 true 4685125652072337
+FINDING polars#15323/targeted polars#15323/targeted/rg45/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg45/c2/p0 page_max 9212112811201005347 true 18426315950149582874
+FINDING polars#15323/targeted polars#15323/targeted/rg46/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg46/c2 min_value 9231622197602555355 true_min 2063586218814181
+FINDING polars#15323/targeted polars#15323/targeted/rg46/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg46/c2 max_value 9188010334451363165 true_max 18396821856798242948
+FINDING polars#15323/targeted polars#15323/targeted/rg46/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg46/c2/p0 page_min 9231622197602555355 true 2063586218814181
+FINDING polars#15323/targeted polars#15323/targeted/rg46/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg46/c2/p0 page_max 9188010334451363165 true 18396821856798242948
+FINDING polars#15323/targeted polars#15323/targeted/rg47/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg47/c2 min_value 9242316293968084905 true_min 4058705803433080
+FINDING polars#15323/targeted polars#15323/targeted/rg47/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg47/c2 max_value 9211255067111846658 true_max 18437510950852940896
+FINDING polars#15323/targeted polars#15323/targeted/rg47/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg47/c2/p0 page_min 9242316293968084905 true 4058705803433080
+FINDING polars#15323/targeted polars#15323/targeted/rg47/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg47/c2/p0 page_max 9211255067111846658 true 18437510950852940896
+FINDING polars#15323/targeted polars#15323/targeted/rg48/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg48/c2 min_value 9262744480034005963 true_min 1054708117999205
+FINDING polars#15323/targeted polars#15323/targeted/rg48/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg48/c2 max_value 9222747070004304340 true_max 18437842869490872766
+FINDING polars#15323/targeted polars#15323/targeted/rg48/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg48/c2/p0 page_min 9262744480034005963 true 1054708117999205
+FINDING polars#15323/targeted polars#15323/targeted/rg48/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg48/c2/p0 page_max 9222747070004304340 true 18437842869490872766
+FINDING polars#15323/targeted polars#15323/targeted/rg49/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg49/c2 min_value 9271123755212359288 true_min 6415909983176679
+FINDING polars#15323/targeted polars#15323/targeted/rg49/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg49/c2 max_value 9207093114634625509 true_max 18406008761436568960
+FINDING polars#15323/targeted polars#15323/targeted/rg49/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg49/c2/p0 page_min 9271123755212359288 true 6415909983176679
+FINDING polars#15323/targeted polars#15323/targeted/rg49/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg49/c2/p0 page_max 9207093114634625509 true 18406008761436568960
+FINDING polars#15323/targeted polars#15323/targeted/rg50/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg50/c2 min_value 9265594926648897297 true_min 37134567283843938
+FINDING polars#15323/targeted polars#15323/targeted/rg50/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg50/c2 max_value 9223079066021838439 true_max 18445930469808446903
+FINDING polars#15323/targeted polars#15323/targeted/rg50/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg50/c2/p0 page_min 9265594926648897297 true 37134567283843938
+FINDING polars#15323/targeted polars#15323/targeted/rg50/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg50/c2/p0 page_max 9223079066021838439 true 18445930469808446903
+FINDING polars#15323/targeted polars#15323/targeted/rg51/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg51/c2 min_value 9261973945534879177 true_min 6251050281733570
+FINDING polars#15323/targeted polars#15323/targeted/rg51/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg51/c2 max_value 9191399732722375721 true_max 18420971409078446111
+FINDING polars#15323/targeted polars#15323/targeted/rg51/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg51/c2/p0 page_min 9261973945534879177 true 6251050281733570
+FINDING polars#15323/targeted polars#15323/targeted/rg51/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg51/c2/p0 page_max 9191399732722375721 true 18420971409078446111
+FINDING polars#15323/targeted polars#15323/targeted/rg52/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg52/c2 min_value 9233342272650857056 true_min 21150298350721501
+FINDING polars#15323/targeted polars#15323/targeted/rg52/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg52/c2 max_value 9215386981822331164 true_max 18442623868817851257
+FINDING polars#15323/targeted polars#15323/targeted/rg52/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg52/c2/p0 page_min 9233342272650857056 true 21150298350721501
+FINDING polars#15323/targeted polars#15323/targeted/rg52/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg52/c2/p0 page_max 9215386981822331164 true 18442623868817851257
+FINDING polars#15323/targeted polars#15323/targeted/rg53/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg53/c2 min_value 9248193923715715659 true_min 16855513887082242
+FINDING polars#15323/targeted polars#15323/targeted/rg53/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg53/c2 max_value 9212920011141576461 true_max 18429448140051133346
+FINDING polars#15323/targeted polars#15323/targeted/rg53/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg53/c2/p0 page_min 9248193923715715659 true 16855513887082242
+FINDING polars#15323/targeted polars#15323/targeted/rg53/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg53/c2/p0 page_max 9212920011141576461 true 18429448140051133346
+FINDING polars#15323/targeted polars#15323/targeted/rg54/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg54/c2 min_value 9229939495800468306 true_min 19701293508683692
+FINDING polars#15323/targeted polars#15323/targeted/rg54/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg54/c2 max_value 9212660166276873961 true_max 18394782058106713220
+FINDING polars#15323/targeted polars#15323/targeted/rg54/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg54/c2/p0 page_min 9229939495800468306 true 19701293508683692
+FINDING polars#15323/targeted polars#15323/targeted/rg54/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg54/c2/p0 page_max 9212660166276873961 true 18394782058106713220
+FINDING polars#15323/targeted polars#15323/targeted/rg55/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg55/c2 min_value 9241850077009629149 true_min 14315509675126528
+FINDING polars#15323/targeted polars#15323/targeted/rg55/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg55/c2 max_value 9209810052837501872 true_max 18446033114570969105
+FINDING polars#15323/targeted polars#15323/targeted/rg55/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg55/c2/p0 page_min 9241850077009629149 true 14315509675126528
+FINDING polars#15323/targeted polars#15323/targeted/rg55/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg55/c2/p0 page_max 9209810052837501872 true 18446033114570969105
+FINDING polars#15323/targeted polars#15323/targeted/rg56/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg56/c2 min_value 9281860568982614294 true_min 7777301887144651
+FINDING polars#15323/targeted polars#15323/targeted/rg56/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg56/c2 max_value 9190735074060336262 true_max 18444164243178457892
+FINDING polars#15323/targeted polars#15323/targeted/rg56/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg56/c2/p0 page_min 9281860568982614294 true 7777301887144651
+FINDING polars#15323/targeted polars#15323/targeted/rg56/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg56/c2/p0 page_max 9190735074060336262 true 18444164243178457892
+FINDING polars#15323/targeted polars#15323/targeted/rg57/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg57/c2 min_value 9233132819462725080 true_min 319559515841297
+FINDING polars#15323/targeted polars#15323/targeted/rg57/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg57/c2 max_value 9197018018934157236 true_max 18431929424039749162
+FINDING polars#15323/targeted polars#15323/targeted/rg57/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg57/c2/p0 page_min 9233132819462725080 true 319559515841297
+FINDING polars#15323/targeted polars#15323/targeted/rg57/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg57/c2/p0 page_max 9197018018934157236 true 18431929424039749162
+FINDING polars#15323/targeted polars#15323/targeted/rg58/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg58/c2 min_value 9227640652698062757 true_min 32449486004312485
+FINDING polars#15323/targeted polars#15323/targeted/rg58/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg58/c2 max_value 9209203529347304798 true_max 18439875043830405074
+FINDING polars#15323/targeted polars#15323/targeted/rg58/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg58/c2/p0 page_min 9227640652698062757 true 32449486004312485
+FINDING polars#15323/targeted polars#15323/targeted/rg58/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg58/c2/p0 page_max 9209203529347304798 true 18439875043830405074
+FINDING polars#15323/targeted polars#15323/targeted/rg59/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg59/c2 min_value 9229345840286018432 true_min 63463994683390366
+FINDING polars#15323/targeted polars#15323/targeted/rg59/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg59/c2 max_value 9217071689187288277 true_max 18441486646661687697
+FINDING polars#15323/targeted polars#15323/targeted/rg59/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg59/c2/p0 page_min 9229345840286018432 true 63463994683390366
+FINDING polars#15323/targeted polars#15323/targeted/rg59/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg59/c2/p0 page_max 9217071689187288277 true 18441486646661687697
+FINDING polars#15323/targeted polars#15323/targeted/rg60/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg60/c2 min_value 9233524408954619774 true_min 69826013640876560
+FINDING polars#15323/targeted polars#15323/targeted/rg60/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg60/c2 max_value 9219020963129152819 true_max 18407235984414187794
+FINDING polars#15323/targeted polars#15323/targeted/rg60/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg60/c2/p0 page_min 9233524408954619774 true 69826013640876560
+FINDING polars#15323/targeted polars#15323/targeted/rg60/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg60/c2/p0 page_max 9219020963129152819 true 18407235984414187794
+FINDING polars#15323/targeted polars#15323/targeted/rg61/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg61/c2 min_value 9223642034123145988 true_min 3362465153468485
+FINDING polars#15323/targeted polars#15323/targeted/rg61/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg61/c2 max_value 9166084724630729616 true_max 18433096817947250327
+FINDING polars#15323/targeted polars#15323/targeted/rg61/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg61/c2/p0 page_min 9223642034123145988 true 3362465153468485
+FINDING polars#15323/targeted polars#15323/targeted/rg61/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg61/c2/p0 page_max 9166084724630729616 true 18433096817947250327
+FINDING polars#15323/targeted polars#15323/targeted/rg62/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg62/c2 min_value 9235748829679308693 true_min 3470123964742074
+FINDING polars#15323/targeted polars#15323/targeted/rg62/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg62/c2 max_value 9207570913560428539 true_max 18425693142622954680
+FINDING polars#15323/targeted polars#15323/targeted/rg62/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg62/c2/p0 page_min 9235748829679308693 true 3470123964742074
+FINDING polars#15323/targeted polars#15323/targeted/rg62/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg62/c2/p0 page_max 9207570913560428539 true 18425693142622954680
+FINDING polars#15323/targeted polars#15323/targeted/rg63/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg63/c2 min_value 9256572761802586170 true_min 2575540838104572
+FINDING polars#15323/targeted polars#15323/targeted/rg63/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg63/c2 max_value 9218977447315361215 true_max 18432779567533201313
+FINDING polars#15323/targeted polars#15323/targeted/rg63/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg63/c2/p0 page_min 9256572761802586170 true 2575540838104572
+FINDING polars#15323/targeted polars#15323/targeted/rg63/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg63/c2/p0 page_max 9218977447315361215 true 18432779567533201313
+FINDING polars#15323/targeted polars#15323/targeted/rg64/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg64/c2 min_value 9236181329842594656 true_min 260092094446407
+FINDING polars#15323/targeted polars#15323/targeted/rg64/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg64/c2 max_value 9201914828146139687 true_max 18436117822304043410
+FINDING polars#15323/targeted polars#15323/targeted/rg64/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg64/c2/p0 page_min 9236181329842594656 true 260092094446407
+FINDING polars#15323/targeted polars#15323/targeted/rg64/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg64/c2/p0 page_max 9201914828146139687 true 18436117822304043410
+FINDING polars#15323/targeted polars#15323/targeted/rg65/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg65/c2 min_value 9255018351995304339 true_min 55952817121584137
+FINDING polars#15323/targeted polars#15323/targeted/rg65/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg65/c2 max_value 9219745960996981126 true_max 18437133126111171393
+FINDING polars#15323/targeted polars#15323/targeted/rg65/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg65/c2/p0 page_min 9255018351995304339 true 55952817121584137
+FINDING polars#15323/targeted polars#15323/targeted/rg65/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg65/c2/p0 page_max 9219745960996981126 true 18437133126111171393
+FINDING polars#15323/targeted polars#15323/targeted/rg66/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg66/c2 min_value 9280352442029059306 true_min 7113879245199760
+FINDING polars#15323/targeted polars#15323/targeted/rg66/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg66/c2 max_value 9209532861700238048 true_max 18441951629354551916
+FINDING polars#15323/targeted polars#15323/targeted/rg66/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg66/c2/p0 page_min 9280352442029059306 true 7113879245199760
+FINDING polars#15323/targeted polars#15323/targeted/rg66/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg66/c2/p0 page_max 9209532861700238048 true 18441951629354551916
+FINDING polars#15323/targeted polars#15323/targeted/rg67/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg67/c2 min_value 9227258933478671174 true_min 19759532989245398
+FINDING polars#15323/targeted polars#15323/targeted/rg67/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg67/c2 max_value 9218149303767368847 true_max 18433894491109455265
+FINDING polars#15323/targeted polars#15323/targeted/rg67/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg67/c2/p0 page_min 9227258933478671174 true 19759532989245398
+FINDING polars#15323/targeted polars#15323/targeted/rg67/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg67/c2/p0 page_max 9218149303767368847 true 18433894491109455265
+FINDING polars#15323/targeted polars#15323/targeted/rg68/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg68/c2 min_value 9229338291477579181 true_min 1731788740205508
+FINDING polars#15323/targeted polars#15323/targeted/rg68/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg68/c2 max_value 9219496989378242032 true_max 18444247797171148763
+FINDING polars#15323/targeted polars#15323/targeted/rg68/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg68/c2/p0 page_min 9229338291477579181 true 1731788740205508
+FINDING polars#15323/targeted polars#15323/targeted/rg68/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg68/c2/p0 page_max 9219496989378242032 true 18444247797171148763
+FINDING polars#15323/targeted polars#15323/targeted/rg69/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg69/c2 min_value 9255592997676472274 true_min 16057908641445103
+FINDING polars#15323/targeted polars#15323/targeted/rg69/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg69/c2 max_value 9134535231094271405 true_max 18434636208050807181
+FINDING polars#15323/targeted polars#15323/targeted/rg69/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg69/c2/p0 page_min 9255592997676472274 true 16057908641445103
+FINDING polars#15323/targeted polars#15323/targeted/rg69/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg69/c2/p0 page_max 9134535231094271405 true 18434636208050807181
+FINDING polars#15323/targeted polars#15323/targeted/rg70/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg70/c2 min_value 9260139520784780920 true_min 724326001477669
+FINDING polars#15323/targeted polars#15323/targeted/rg70/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg70/c2 max_value 9201865197937282073 true_max 18446639284645708660
+FINDING polars#15323/targeted polars#15323/targeted/rg70/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg70/c2/p0 page_min 9260139520784780920 true 724326001477669
+FINDING polars#15323/targeted polars#15323/targeted/rg70/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg70/c2/p0 page_max 9201865197937282073 true 18446639284645708660
+FINDING polars#15323/targeted polars#15323/targeted/rg71/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg71/c2 min_value 9230799807132283608 true_min 48204854282882700
+FINDING polars#15323/targeted polars#15323/targeted/rg71/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg71/c2 max_value 9188037929169640229 true_max 18444376342844206945
+FINDING polars#15323/targeted polars#15323/targeted/rg71/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg71/c2/p0 page_min 9230799807132283608 true 48204854282882700
+FINDING polars#15323/targeted polars#15323/targeted/rg71/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg71/c2/p0 page_max 9188037929169640229 true 18444376342844206945
+FINDING polars#15323/targeted polars#15323/targeted/rg72/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg72/c2 min_value 9236859384868690219 true_min 5962220863915921
+FINDING polars#15323/targeted polars#15323/targeted/rg72/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg72/c2 max_value 9200371207088963429 true_max 18445202422840509962
+FINDING polars#15323/targeted polars#15323/targeted/rg72/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg72/c2/p0 page_min 9236859384868690219 true 5962220863915921
+FINDING polars#15323/targeted polars#15323/targeted/rg72/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg72/c2/p0 page_max 9200371207088963429 true 18445202422840509962
+FINDING polars#15323/targeted polars#15323/targeted/rg73/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg73/c2 min_value 9260897481394972871 true_min 3908900873982877
+FINDING polars#15323/targeted polars#15323/targeted/rg73/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg73/c2 max_value 9203912406775243384 true_max 18445852190865785563
+FINDING polars#15323/targeted polars#15323/targeted/rg73/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg73/c2/p0 page_min 9260897481394972871 true 3908900873982877
+FINDING polars#15323/targeted polars#15323/targeted/rg73/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg73/c2/p0 page_max 9203912406775243384 true 18445852190865785563
+FINDING polars#15323/targeted polars#15323/targeted/rg74/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg74/c2 min_value 9226521684511047795 true_min 25134224099556366
+FINDING polars#15323/targeted polars#15323/targeted/rg74/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg74/c2 max_value 9222338043575920109 true_max 18442779992783551186
+FINDING polars#15323/targeted polars#15323/targeted/rg74/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg74/c2/p0 page_min 9226521684511047795 true 25134224099556366
+FINDING polars#15323/targeted polars#15323/targeted/rg74/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg74/c2/p0 page_max 9222338043575920109 true 18442779992783551186
+FINDING polars#15323/targeted polars#15323/targeted/rg75/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg75/c2 min_value 9263514677698354755 true_min 21281514014764802
+FINDING polars#15323/targeted polars#15323/targeted/rg75/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg75/c2 max_value 9203825386603089607 true_max 18441829691575513717
+FINDING polars#15323/targeted polars#15323/targeted/rg75/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg75/c2/p0 page_min 9263514677698354755 true 21281514014764802
+FINDING polars#15323/targeted polars#15323/targeted/rg75/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg75/c2/p0 page_max 9203825386603089607 true 18441829691575513717
+FINDING polars#15323/targeted polars#15323/targeted/rg76/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg76/c2 min_value 9297414861296700760 true_min 35268193270929752
+FINDING polars#15323/targeted polars#15323/targeted/rg76/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg76/c2 max_value 9219889701296405089 true_max 18400511682800519378
+FINDING polars#15323/targeted polars#15323/targeted/rg76/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg76/c2/p0 page_min 9297414861296700760 true 35268193270929752
+FINDING polars#15323/targeted polars#15323/targeted/rg76/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg76/c2/p0 page_max 9219889701296405089 true 18400511682800519378
+FINDING polars#15323/targeted polars#15323/targeted/rg77/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg77/c2 min_value 9246558131389989648 true_min 8300146571255879
+FINDING polars#15323/targeted polars#15323/targeted/rg77/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg77/c2 max_value 9199512569191509557 true_max 18436852463172939533
+FINDING polars#15323/targeted polars#15323/targeted/rg77/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg77/c2/p0 page_min 9246558131389989648 true 8300146571255879
+FINDING polars#15323/targeted polars#15323/targeted/rg77/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg77/c2/p0 page_max 9199512569191509557 true 18436852463172939533
+FINDING polars#15323/targeted polars#15323/targeted/rg78/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg78/c2 min_value 9240789913710126268 true_min 5766015967695157
+FINDING polars#15323/targeted polars#15323/targeted/rg78/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg78/c2 max_value 9185410776025232958 true_max 18372282579224635705
+FINDING polars#15323/targeted polars#15323/targeted/rg78/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg78/c2/p0 page_min 9240789913710126268 true 5766015967695157
+FINDING polars#15323/targeted polars#15323/targeted/rg78/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg78/c2/p0 page_max 9185410776025232958 true 18372282579224635705
+FINDING polars#15323/targeted polars#15323/targeted/rg79/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg79/c2 min_value 9249385687021162775 true_min 21794553567763788
+FINDING polars#15323/targeted polars#15323/targeted/rg79/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg79/c2 max_value 9165580908307685281 true_max 18438002455969389041
+FINDING polars#15323/targeted polars#15323/targeted/rg79/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg79/c2/p0 page_min 9249385687021162775 true 21794553567763788
+FINDING polars#15323/targeted polars#15323/targeted/rg79/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg79/c2/p0 page_max 9165580908307685281 true 18438002455969389041
+FINDING polars#15323/targeted polars#15323/targeted/rg80/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg80/c2 min_value 9273606463951485261 true_min 15184175313582426
+FINDING polars#15323/targeted polars#15323/targeted/rg80/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg80/c2 max_value 9219149102587621208 true_max 18435190947548714577
+FINDING polars#15323/targeted polars#15323/targeted/rg80/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg80/c2/p0 page_min 9273606463951485261 true 15184175313582426
+FINDING polars#15323/targeted polars#15323/targeted/rg80/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg80/c2/p0 page_max 9219149102587621208 true 18435190947548714577
+FINDING polars#15323/targeted polars#15323/targeted/rg81/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg81/c2 min_value 9251889874465960032 true_min 33551338227985560
+FINDING polars#15323/targeted polars#15323/targeted/rg81/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg81/c2 max_value 9211869592617434299 true_max 18425270142807980887
+FINDING polars#15323/targeted polars#15323/targeted/rg81/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg81/c2/p0 page_min 9251889874465960032 true 33551338227985560
+FINDING polars#15323/targeted polars#15323/targeted/rg81/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg81/c2/p0 page_max 9211869592617434299 true 18425270142807980887
+FINDING polars#15323/targeted polars#15323/targeted/rg82/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg82/c2 min_value 9244529038430489589 true_min 3384610448659833
+FINDING polars#15323/targeted polars#15323/targeted/rg82/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg82/c2 max_value 9190050119361412056 true_max 18439299568750650514
+FINDING polars#15323/targeted polars#15323/targeted/rg82/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg82/c2/p0 page_min 9244529038430489589 true 3384610448659833
+FINDING polars#15323/targeted polars#15323/targeted/rg82/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg82/c2/p0 page_max 9190050119361412056 true 18439299568750650514
+FINDING polars#15323/targeted polars#15323/targeted/rg83/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg83/c2 min_value 9239233644577359448 true_min 11242082979371861
+FINDING polars#15323/targeted polars#15323/targeted/rg83/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg83/c2 max_value 9205807330201923231 true_max 18434563358371294793
+FINDING polars#15323/targeted polars#15323/targeted/rg83/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg83/c2/p0 page_min 9239233644577359448 true 11242082979371861
+FINDING polars#15323/targeted polars#15323/targeted/rg83/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg83/c2/p0 page_max 9205807330201923231 true 18434563358371294793
+FINDING polars#15323/targeted polars#15323/targeted/rg84/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg84/c2 min_value 9229883736254227861 true_min 57797561939241926
+FINDING polars#15323/targeted polars#15323/targeted/rg84/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg84/c2 max_value 9177812890713324060 true_max 18437029172089944242
+FINDING polars#15323/targeted polars#15323/targeted/rg84/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg84/c2/p0 page_min 9229883736254227861 true 57797561939241926
+FINDING polars#15323/targeted polars#15323/targeted/rg84/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg84/c2/p0 page_max 9177812890713324060 true 18437029172089944242
+FINDING polars#15323/targeted polars#15323/targeted/rg85/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg85/c2 min_value 9225326908595174816 true_min 23528274171406172
+FINDING polars#15323/targeted polars#15323/targeted/rg85/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg85/c2 max_value 9176777964269657606 true_max 18407770801703072458
+FINDING polars#15323/targeted polars#15323/targeted/rg85/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg85/c2/p0 page_min 9225326908595174816 true 23528274171406172
+FINDING polars#15323/targeted polars#15323/targeted/rg85/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg85/c2/p0 page_max 9176777964269657606 true 18407770801703072458
+FINDING polars#15323/targeted polars#15323/targeted/rg86/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg86/c2 min_value 9258056105962833510 true_min 9745740493700268
+FINDING polars#15323/targeted polars#15323/targeted/rg86/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg86/c2 max_value 9170581432950073787 true_max 18406503977648006903
+FINDING polars#15323/targeted polars#15323/targeted/rg86/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg86/c2/p0 page_min 9258056105962833510 true 9745740493700268
+FINDING polars#15323/targeted polars#15323/targeted/rg86/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg86/c2/p0 page_max 9170581432950073787 true 18406503977648006903
+FINDING polars#15323/targeted polars#15323/targeted/rg87/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg87/c2 min_value 9248912349352465487 true_min 9846286910056359
+FINDING polars#15323/targeted polars#15323/targeted/rg87/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg87/c2 max_value 9215207441484994080 true_max 18446144204522093959
+FINDING polars#15323/targeted polars#15323/targeted/rg87/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg87/c2/p0 page_min 9248912349352465487 true 9846286910056359
+FINDING polars#15323/targeted polars#15323/targeted/rg87/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg87/c2/p0 page_max 9215207441484994080 true 18446144204522093959
+FINDING polars#15323/targeted polars#15323/targeted/rg88/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg88/c2 min_value 9275227402203677171 true_min 11082808528213440
+FINDING polars#15323/targeted polars#15323/targeted/rg88/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg88/c2 max_value 9200883841741839125 true_max 18442215376803700706
+FINDING polars#15323/targeted polars#15323/targeted/rg88/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg88/c2/p0 page_min 9275227402203677171 true 11082808528213440
+FINDING polars#15323/targeted polars#15323/targeted/rg88/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg88/c2/p0 page_max 9200883841741839125 true 18442215376803700706
+FINDING polars#15323/targeted polars#15323/targeted/rg89/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg89/c2 min_value 9232838411874278393 true_min 9688133587916704
+FINDING polars#15323/targeted polars#15323/targeted/rg89/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg89/c2 max_value 9176208849029386109 true_max 18444333462800583273
+FINDING polars#15323/targeted polars#15323/targeted/rg89/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg89/c2/p0 page_min 9232838411874278393 true 9688133587916704
+FINDING polars#15323/targeted polars#15323/targeted/rg89/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg89/c2/p0 page_max 9176208849029386109 true 18444333462800583273
+FINDING polars#15323/targeted polars#15323/targeted/rg90/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg90/c2 min_value 9225068664727328226 true_min 37064738789259864
+FINDING polars#15323/targeted polars#15323/targeted/rg90/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg90/c2 max_value 9218083877297662122 true_max 18442648653531813381
+FINDING polars#15323/targeted polars#15323/targeted/rg90/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg90/c2/p0 page_min 9225068664727328226 true 37064738789259864
+FINDING polars#15323/targeted polars#15323/targeted/rg90/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg90/c2/p0 page_max 9218083877297662122 true 18442648653531813381
+FINDING polars#15323/targeted polars#15323/targeted/rg91/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg91/c2 min_value 9231939603154378252 true_min 5511141073135573
+FINDING polars#15323/targeted polars#15323/targeted/rg91/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg91/c2 max_value 9211341576986336720 true_max 18438541871737323838
+FINDING polars#15323/targeted polars#15323/targeted/rg91/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg91/c2/p0 page_min 9231939603154378252 true 5511141073135573
+FINDING polars#15323/targeted polars#15323/targeted/rg91/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg91/c2/p0 page_max 9211341576986336720 true 18438541871737323838
+FINDING polars#15323/targeted polars#15323/targeted/rg92/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg92/c2 min_value 9237659045153698159 true_min 38318396157143252
+FINDING polars#15323/targeted polars#15323/targeted/rg92/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg92/c2 max_value 9179758521072872778 true_max 18439910580259953034
+FINDING polars#15323/targeted polars#15323/targeted/rg92/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg92/c2/p0 page_min 9237659045153698159 true 38318396157143252
+FINDING polars#15323/targeted polars#15323/targeted/rg92/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg92/c2/p0 page_max 9179758521072872778 true 18439910580259953034
+FINDING polars#15323/targeted polars#15323/targeted/rg93/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg93/c2 min_value 9230380497511284479 true_min 67381569970279743
+FINDING polars#15323/targeted polars#15323/targeted/rg93/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg93/c2 max_value 9218425458159701515 true_max 18375158269092970793
+FINDING polars#15323/targeted polars#15323/targeted/rg93/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg93/c2/p0 page_min 9230380497511284479 true 67381569970279743
+FINDING polars#15323/targeted polars#15323/targeted/rg93/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg93/c2/p0 page_max 9218425458159701515 true 18375158269092970793
+FINDING polars#15323/targeted polars#15323/targeted/rg94/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg94/c2 min_value 9230437073529020159 true_min 4749794576787558
+FINDING polars#15323/targeted polars#15323/targeted/rg94/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg94/c2 max_value 9181128469673409990 true_max 18435963013443133776
+FINDING polars#15323/targeted polars#15323/targeted/rg94/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg94/c2/p0 page_min 9230437073529020159 true 4749794576787558
+FINDING polars#15323/targeted polars#15323/targeted/rg94/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg94/c2/p0 page_max 9181128469673409990 true 18435963013443133776
+FINDING polars#15323/targeted polars#15323/targeted/rg95/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg95/c2 min_value 9225398472621012352 true_min 18894147482573042
+FINDING polars#15323/targeted polars#15323/targeted/rg95/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg95/c2 max_value 9197682283175420596 true_max 18427240562635939906
+FINDING polars#15323/targeted polars#15323/targeted/rg95/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg95/c2/p0 page_min 9225398472621012352 true 18894147482573042
+FINDING polars#15323/targeted polars#15323/targeted/rg95/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg95/c2/p0 page_max 9197682283175420596 true 18427240562635939906
+FINDING polars#15323/targeted polars#15323/targeted/rg96/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg96/c2 min_value 9237542155267650720 true_min 10539630089292066
+FINDING polars#15323/targeted polars#15323/targeted/rg96/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg96/c2 max_value 9222801643159181510 true_max 18441028745203077288
+FINDING polars#15323/targeted polars#15323/targeted/rg96/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg96/c2/p0 page_min 9237542155267650720 true 10539630089292066
+FINDING polars#15323/targeted polars#15323/targeted/rg96/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg96/c2/p0 page_max 9222801643159181510 true 18441028745203077288
+FINDING polars#15323/targeted polars#15323/targeted/rg97/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg97/c2 min_value 9227939939342515487 true_min 2130167039976480
+FINDING polars#15323/targeted polars#15323/targeted/rg97/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg97/c2 max_value 9212915016792042295 true_max 18432142970683839172
+FINDING polars#15323/targeted polars#15323/targeted/rg97/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg97/c2/p0 page_min 9227939939342515487 true 2130167039976480
+FINDING polars#15323/targeted polars#15323/targeted/rg97/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg97/c2/p0 page_max 9212915016792042295 true 18432142970683839172
+FINDING polars#15323/targeted polars#15323/targeted/rg98/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg98/c2 min_value 9231788786060325171 true_min 15623410744159369
+FINDING polars#15323/targeted polars#15323/targeted/rg98/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg98/c2 max_value 9140432622874655555 true_max 18439308009997941161
+FINDING polars#15323/targeted polars#15323/targeted/rg98/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg98/c2/p0 page_min 9231788786060325171 true 15623410744159369
+FINDING polars#15323/targeted polars#15323/targeted/rg98/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg98/c2/p0 page_max 9140432622874655555 true 18439308009997941161
+FINDING polars#15323/targeted polars#15323/targeted/rg99/c2 min_encloses got False want True
+FINDING detail polars#15323/targeted/rg99/c2 min_value 9232513203822146145 true_min 827123159511985
+FINDING polars#15323/targeted polars#15323/targeted/rg99/c2 max_encloses got False want True
+FINDING detail polars#15323/targeted/rg99/c2 max_value 9195545272084334396 true_max 18440110737557844019
+FINDING polars#15323/targeted polars#15323/targeted/rg99/c2/p0 page_min_encloses got False want True
+FINDING detail polars#15323/targeted/rg99/c2/p0 page_min 9232513203822146145 true 827123159511985
+FINDING polars#15323/targeted polars#15323/targeted/rg99/c2/p0 page_max_encloses got False want True
+FINDING detail polars#15323/targeted/rg99/c2/p0 page_max 9195545272084334396 true 18440110737557844019
+table polars#15323/targeted coverage {'exact_flags': 0, 'col_index': 200, 'bloom': 0, 'distinct': 0}
+table polars#25965 replaying polars 1.36.1 released 2025-12-10 fix 2026-01-08
+table polars#25965 generic writer WROTE {"dropped": []}
+table polars#25965/generic created_by Polars row_groups 3 cols 23
+FINDING polars#25965/generic polars#25965/generic/rg0/f64/p0 null_page got True want False
+FINDING polars#25965/generic polars#25965/generic/rg0/f32/p0 null_page got True want False
+FINDING polars#25965/generic polars#25965/generic/rg1/f64/p0 null_page got True want False
+FINDING polars#25965/generic polars#25965/generic/rg1/f32/p0 null_page got True want False
+table polars#25965/generic coverage {'exact_flags': 0, 'col_index': 69, 'bloom': 0, 'distinct': 0}
+table polars#25965 targeted writer WROTE {"dropped": []}
+SETUP_FAIL polars#25965/targeted audit:   File "pyarrow/_dataset.pyx", line 1479, in pyarrow._dataset.Fragment.physical_schema.__get__ ||   File "pyarrow/error.pxi", line 155, in pyarrow.lib.pyarrow_internal_check_status ||   File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status || pyarrow.lib.ArrowNotImplementedError: Integers with more than 64 bits not implemented
+table polars#29347 replaying polars 1.44.2 released 2026-09-09 fix 2026-09-17
+table polars#29347 generic writer WROTE {"dropped": []}
+table polars#29347/generic created_by Polars row_groups 3 cols 23
+FINDING polars#29347/generic polars#29347/generic/rg0/f64/p0 null_page got True want False
+FINDING polars#29347/generic polars#29347/generic/rg0/f32/p0 null_page got True want False
+FINDING polars#29347/generic polars#29347/generic/rg1/f64/p0 null_page got True want False
+FINDING polars#29347/generic polars#29347/generic/rg1/f32/p0 null_page got True want False
+table polars#29347/generic coverage {'exact_flags': 0, 'col_index': 69, 'bloom': 0, 'distinct': 0}
+table polars#29347 targeted writer WROTE {"dropped": []}
+table polars#29347/targeted created_by Polars row_groups 1 cols 1
+FINDING polars#29347/targeted polars#29347/targeted/rg0/d min_encloses got False want True
+FINDING detail polars#29347/targeted/rg0/d min_value 233600000000 true_min -1000000000000
+FINDING polars#29347/targeted polars#29347/targeted/rg0/d max_encloses got False want True
+FINDING detail polars#29347/targeted/rg0/d max_value -383210000000 true_max 999990000000
+table polars#29347/targeted coverage {'exact_flags': 0, 'col_index': 1, 'bloom': 0, 'distinct': 0}
+table arrow#15042 replaying pyarrow 10.0.1 released 2022-11-22 fix 2023-01-11
+table arrow#15042 generic writer WROTE {"dropped": ["f16", "ts_ns"]}
+table arrow#15042/generic created_by parquet-cpp-arrow version 10.0.1 row_groups 3 cols 21
+table arrow#15042/generic coverage {'exact_flags': 0, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+table arrow#15042 targeted writer WROTE {"dropped": []}
+table arrow#15042/targeted created_by parquet-cpp-arrow version 10.0.1 row_groups 1 cols 1
+table arrow#15042/targeted coverage {'exact_flags': 0, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+table delta-rs#1670 replaying deltalake 0.11.0 released 2023-09-26 fix 2023-09-27
+SETUP_FAIL delta-rs#1670: install deltalake==0.11.0: pip: ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+table duckdb#23504 replaying duckdb 1.5.5 released 2026-07-22 fix 2026-07-28
+table duckdb#23504 generic writer WROTE {"dropped": []}
+table duckdb#23504/generic created_by DuckDB version v1.5.5 (build d8cdaa33fd) row_groups 1 cols 23
+table duckdb#23504/generic coverage {'exact_flags': 42, 'col_index': 0, 'bloom': 4, 'distinct': 4}
+table duckdb#23504/generic return_stats {"cols": ["filename", "count", "file_size_bytes", "footer_size_bytes", "column_statistics", "partition_keys"], "rows": [["<tmp>/replay_pq/duckdb_23504_generic.parquet", "6000", "747642", "3540", "{'\"b\"': {'column_size_bytes': '1308', 'max': '1', 'min': '0', 'null_count': '300', 'num_values': '6000'}, '\"bin\"': {'column_size_bytes': '57038', 'max': 'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF', 'min': 'FDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDFDF
+table duckdb#23504 targeted writer WROTE {"dropped": []}
+table duckdb#23504/targeted created_by DuckDB version v1.5.5 (build d8cdaa33fd) row_groups 3 cols 2
+table duckdb#23504/targeted coverage {'exact_flags': 12, 'col_index': 0, 'bloom': 0, 'distinct': 0}
+table duckdb#23504/targeted return_stats {"cols": ["filename", "count", "file_size_bytes", "footer_size_bytes", "column_statistics", "partition_keys"], "rows": [["<tmp>/replay_pq/duckdb_23504_targeted.parquet", "300000", "1429917", "738", "{'\"d\"': {'column_size_bytes': '227679', 'max': '5.0000000000', 'min': '-123456789.0123456789', 'null_count': '0', 'num_values': '300000'}, '\"i\"': {'column_size_bytes': '1201488', 'max': '299999', 'min': '0', 'null_count': '0', 'num_values': '300000'}}", "None"]]}
+SUMMARY replay polars#7842 polars 0.16.16 write-fail DETECTED
+SUMMARY replay polars#15323 polars 0.20.31 DETECTED DETECTED
+SUMMARY replay polars#25965 polars 1.36.1 DETECTED clean
+SUMMARY replay polars#29347 polars 1.44.2 DETECTED DETECTED
+SUMMARY replay arrow#15042 pyarrow 10.0.1 clean clean
+SUMMARY replay delta-rs#1670 deltalake 0.11.0 install-fail install-fail
+SUMMARY replay duckdb#23504 duckdb 1.5.5 clean clean
+SUMMARY checks 3686 wrong 439 errors 0 setup_fail 3
+SUMMARY group polars#15323/generic polars#15323/generic/rg0/f32 1 max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg0/f32/p0 1 page_max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg0/f64 1 max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg0/f64/p0 1 page_max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg0/u32 2 min_encloses,max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg0/u32/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg0/u64 2 min_encloses,max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg0/u64/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg1/u32 2 min_encloses,max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg1/u32/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg1/u64 2 min_encloses,max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg1/u64/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg2/u32 2 min_encloses,max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg2/u32/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg2/u64 2 min_encloses,max_encloses
+SUMMARY group polars#15323/generic polars#15323/generic/rg2/u64/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg0/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg0/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg1/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg1/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg10/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg10/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg11/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg11/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg12/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg12/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg13/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg13/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg14/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg14/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg15/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg15/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg16/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg16/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg17/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg17/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg18/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg18/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg19/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg19/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg2/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg2/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg20/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg20/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg21/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg21/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg22/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg22/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg23/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg23/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg24/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg24/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg25/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg25/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg26/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg26/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg27/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg27/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg28/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg28/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg29/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg29/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg3/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg3/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg30/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg30/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg31/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg31/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg32/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg32/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg33/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg33/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg34/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg34/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg35/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg35/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg36/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg36/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg37/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg37/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg38/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg38/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg39/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg39/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg4/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg4/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg40/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg40/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg41/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg41/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg42/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg42/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg43/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg43/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg44/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg44/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg45/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg45/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg46/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg46/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg47/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg47/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg48/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg48/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg49/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg49/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg5/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg5/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg50/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg50/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg51/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg51/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg52/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg52/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg53/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg53/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg54/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg54/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg55/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg55/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg56/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg56/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg57/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg57/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg58/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg58/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg59/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg59/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg6/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg6/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg60/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg60/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg61/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg61/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg62/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg62/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg63/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg63/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg64/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg64/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg65/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg65/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg66/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg66/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg67/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg67/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg68/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg68/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg69/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg69/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg7/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg7/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg70/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg70/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg71/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg71/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg72/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg72/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg73/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg73/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg74/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg74/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg75/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg75/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg76/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg76/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg77/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg77/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg78/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg78/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg79/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg79/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg8/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg8/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg80/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg80/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg81/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg81/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg82/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg82/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg83/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg83/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg84/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg84/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg85/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg85/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg86/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg86/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg87/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg87/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg88/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg88/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg89/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg89/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg9/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg9/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg90/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg90/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg91/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg91/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg92/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg92/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg93/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg93/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg94/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg94/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg95/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg95/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg96/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg96/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg97/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg97/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg98/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg98/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg99/c2 2 min_encloses,max_encloses
+SUMMARY group polars#15323/targeted polars#15323/targeted/rg99/c2/p0 2 page_min_encloses,page_max_encloses
+SUMMARY group polars#25965/generic polars#25965/generic/rg0/f32/p0 1 null_page
+SUMMARY group polars#25965/generic polars#25965/generic/rg0/f64/p0 1 null_page
+SUMMARY group polars#25965/generic polars#25965/generic/rg1/f32/p0 1 null_page
+SUMMARY group polars#25965/generic polars#25965/generic/rg1/f64/p0 1 null_page
+SUMMARY group polars#29347/generic polars#29347/generic/rg0/f32/p0 1 null_page
+SUMMARY group polars#29347/generic polars#29347/generic/rg0/f64/p0 1 null_page
+SUMMARY group polars#29347/generic polars#29347/generic/rg1/f32/p0 1 null_page
+SUMMARY group polars#29347/generic polars#29347/generic/rg1/f64/p0 1 null_page
+SUMMARY group polars#29347/targeted polars#29347/targeted/rg0/d 2 min_encloses,max_encloses
+SUMMARY group polars#7842/targeted polars#7842/targeted/rg0/c 1 max_encloses
+SUMMARY setup_fail polars#7842 generic write: exceptions.ArrowErrorException: OutOfSpec("buffer not aligned for mmap")
+SUMMARY setup_fail polars#25965/targeted audit:   File "pyarrow/_dataset.pyx", line 1479, in pyarrow._dataset.Fragment.physical_schema.__get__ ||   File "pyarrow/error.pxi", line 155, in pyarrow.lib.pyarrow_internal_check_status ||   File "pyarrow/error.pxi", line 92, in pyarrow.lib.check_status || pyarrow.lib.ArrowNotImplementedError: Integers with more than 64 bits not implemented
+SUMMARY setup_fail delta-rs#1670: install deltalake==0.11.0: pip: ERROR: ResolutionImpossible: for help visit https://pip.pypa.io/en/latest/topics/dependency-resolution/#dealing-with-dependency-conflicts
+done

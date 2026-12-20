@@ -1,0 +1,134 @@
+{"idx": 1544, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic only"}
+{"idx": 1545, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic only"}
+{"idx": 1546, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic only"}
+{"idx": 1547, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "projection pushdown, not skipping"}
+{"idx": 1548, "include": true, "clause": "C4", "seam": "M", "side": "P", "confidence": "low", "why": "Int128 FLBA stats ignore signedness; min>max, skipping wrong"}
+{"idx": 1549, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "window aggregate bug"}
+{"idx": 1550, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "write error"}
+{"idx": 1551, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer panic"}
+{"idx": 1552, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance/OOM"}
+{"idx": 1553, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "bool stats wrong but conservative, no wrong answer"}
+{"idx": 1554, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "hang"}
+{"idx": 1555, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimization request"}
+{"idx": 1556, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic"}
+{"idx": 1557, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic"}
+{"idx": 1558, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "concat bug, not skipping"}
+{"idx": 1559, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "crash"}
+{"idx": 1560, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "merge_sorted ordering, not skipping"}
+{"idx": 1561, "include": true, "clause": "C4", "seam": "X", "side": "P", "confidence": "high", "why": "Decimal stats merged unsigned; pyarrow reader drops rows"}
+{"idx": 1562, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "error, not wrong answer"}
+{"idx": 1563, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic"}
+{"idx": 1564, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CI test failure"}
+{"idx": 1565, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic"}
+{"idx": 1566, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "invalid report"}
+{"idx": 1567, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error message"}
+{"idx": 1568, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1569, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "csv skip rows, not summary"}
+{"idx": 1570, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1571, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1572, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "csv parse error"}
+{"idx": 1573, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1574, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic"}
+{"idx": 1575, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CSE optimizer bug"}
+{"idx": 1576, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CSE error"}
+{"idx": 1577, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "projection pushdown error"}
+{"idx": 1578, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "csv inference error"}
+{"idx": 1579, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1580, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1581, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic"}
+{"idx": 1582, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1583, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "group_by_dynamic, not skipping"}
+{"idx": 1584, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1585, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "csv option"}
+{"idx": 1586, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "install"}
+{"idx": 1587, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1588, "include": true, "clause": "other", "seam": "X", "side": "P", "confidence": "low", "why": "Polars writes wrong max statistic; DuckDB reads it"}
+{"idx": 1589, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic"}
+{"idx": 1590, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "question"}
+{"idx": 1591, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1592, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1593, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "io error"}
+{"idx": 1594, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "question"}
+{"idx": 1595, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "panic"}
+{"idx": 1596, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "performance"}
+{"idx": 1597, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "release notes"}
+{"idx": 1598, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "release notes"}
+{"idx": 1599, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC pushdown, out of scope"}
+{"idx": 1600, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC MySQL pushdown, out of scope"}
+{"idx": 1601, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "roadmap"}
+{"idx": 1602, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "bloom filter lost pruning only"}
+{"idx": 1603, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "Always-false pushed predicate ignored, full scan rows returned"}
+{"idx": 1604, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "test failures, unclear"}
+{"idx": 1605, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "query failure"}
+{"idx": 1606, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO stats"}
+{"idx": 1607, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO stats"}
+{"idx": 1608, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "connector error"}
+{"idx": 1609, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "expression optimizer"}
+{"idx": 1610, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 1611, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "release notes"}
+{"idx": 1612, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "metadata table feature"}
+{"idx": 1613, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "release notes"}
+{"idx": 1614, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "commit failure"}
+{"idx": 1615, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC error"}
+{"idx": 1616, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "tests"}
+{"idx": 1617, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1618, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC pushdown, out of scope"}
+{"idx": 1619, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 1620, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "table corruption, not skipping"}
+{"idx": 1621, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 1622, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 1623, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 1624, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 1625, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "feature"}
+{"idx": 1626, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "exception"}
+{"idx": 1627, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1628, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "tests"}
+{"idx": 1629, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "overflow error"}
+{"idx": 1630, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "bloom filter lost pruning only"}
+{"idx": 1631, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "CBO table stats"}
+{"idx": 1632, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "parser"}
+{"idx": 1633, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "selectivity CBO"}
+{"idx": 1634, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "reader error with sarg"}
+{"idx": 1635, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "lost pruning only"}
+{"idx": 1636, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "conservative NaN check, lost pruning"}
+{"idx": 1637, "include": true, "clause": "C3", "seam": "M", "side": "P", "confidence": "low", "why": "C++ ORC writer timestamp stats shifted by writer time zone"}
+{"idx": 1638, "include": true, "clause": "C4", "seam": "M", "side": "C", "confidence": "low", "why": "Truncated string bounds give null min/max; PPD wrong"}
+{"idx": 1639, "include": true, "clause": "other", "seam": "M", "side": "P", "confidence": "low", "why": "ORC decimal max stat wrong for negatives"}
+{"idx": 1640, "include": true, "clause": "C2", "seam": "M", "side": "P", "confidence": "high", "why": "Timestamp stats rounded to millis; equality returns 0 rows"}
+{"idx": 1641, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "low", "why": "Stale reader buffer state after row-group skip seek"}
+{"idx": 1642, "include": true, "clause": "C6", "seam": "X", "side": "C", "confidence": "low", "why": "Missing min/max with null count read as all-null"}
+{"idx": 1643, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "config property swap"}
+{"idx": 1644, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "offset metadata, no wrong answer shown"}
+{"idx": 1645, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "write corruption"}
+{"idx": 1646, "include": true, "clause": "C5", "seam": "L", "side": "C", "confidence": "high", "why": "Dictionary filter notIn ignores nulls, skips row groups"}
+{"idx": 1647, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "stackoverflow"}
+{"idx": 1648, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO stats"}
+{"idx": 1649, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "scan reuse"}
+{"idx": 1650, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "ML metrics"}
+{"idx": 1651, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO stats"}
+{"idx": 1652, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1653, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error"}
+{"idx": 1654, "include": true, "clause": "C3", "seam": "X", "side": "C", "confidence": "low", "why": "Hive ORC impl timestamp predicate pushdown zone mismatch, empty result"}
+{"idx": 1655, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO stats"}
+{"idx": 1656, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "CBO stats"}
+{"idx": 1657, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "test cleanup"}
+{"idx": 1658, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "sampling stats, not skipping"}
+{"idx": 1659, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer aliasing"}
+{"idx": 1660, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer join pushdown"}
+{"idx": 1661, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "shuffle loss"}
+{"idx": 1662, "include": false, "clause": null, "seam": null, "side": null, "confidence": "low", "why": "wrong ORC stats but no wrong answer shown"}
+{"idx": 1663, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "streaming watermark"}
+{"idx": 1664, "include": true, "clause": "C5", "seam": "X", "side": "C", "confidence": "low", "why": "ORC pushdown of null-safe equality drops null rows"}
+{"idx": 1665, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "aggregate function"}
+{"idx": 1666, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC pushdown, out of scope"}
+{"idx": 1667, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "error, not wrong answer"}
+{"idx": 1668, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC SQL error"}
+{"idx": 1669, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "cache stats"}
+{"idx": 1670, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "JDBC pushdown, out of scope"}
+{"idx": 1671, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "checkpoint"}
+{"idx": 1672, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "streaming optimizer"}
+{"idx": 1673, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "validation"}
+{"idx": 1674, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "avro projection, not skipping"}
+{"idx": 1675, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "optimizer CTE pushdown"}
+{"idx": 1676, "include": false, "clause": null, "seam": null, "side": null, "confidence": "high", "why": "NPE"}
+{"idx": 1677, "include": true, "clause": "plumbing", "seam": "L", "side": "C", "confidence": "high", "why": "Aggregate pushdown reads stats from wrong column after merge"}
